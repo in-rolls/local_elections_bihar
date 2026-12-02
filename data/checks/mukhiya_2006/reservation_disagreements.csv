@@ -1,0 +1,12 @@
+source_path,source_sheet,source_row,district,block_official,gram_panchayat_official,source_document,reserved_caste_official,reserved_woman_official,ugp,caste_agrees,woman_agrees,official_match,block_roster,gram_panchayat_roster,reserved_caste_roster,reserved_woman_roster,pass_2006,score_2006
+data/raw/madhubani_bih_nic_in/PanchayatElection2006/Basopatti panchyat data.pdf,page 6,13,मधुबनी,बासोपट्टी,कटैया,result_notice,BC,1,3624,True,False,single_return,BASOPATTI,KATAIA,EBC,0,block,1.0
+data/raw/madhubani_bih_nic_in/PanchayatElection2006/Ghoghardha Panchyati Data.pdf,page 17,13,मधुबनी,घोघरडीहा,चिकना,result_notice,NONE,0,3696,False,True,single_return,GHOGHARDIHA,CHIKNA,SC,0,block,1.0
+data/raw/madhubani_bih_nic_in/PanchayatElection2006/Ghoghardha Panchyati Data.pdf,page 18,13,मधुबनी,घोघरडीहा,केवटना,result_notice,SC,0,3698,False,True,single_return,GHOGHARDIHA,KEOTANA,NONE,0,block,0.8071428571428573
+data/raw/madhubani_bih_nic_in/PanchayatElection2006/Ladania Panchyati Data.pdf,page 4,13,मधुबनी,लदनियाॅं,कुमरखत पश्चिम,result_notice,BC,0,3788,False,False,single_return,LADANIA,KUMARKHAT WEST,NONE,1,block,1.0
+data/raw/madhubani_bih_nic_in/PanchayatElection2006/Rahika Panchayat Data.pdf,page 16,13,मधुबनी,रहिका,भच्छी,result_notice,NONE,0,3876,True,False,single_return,MADHUBANI,BHACHHI,NONE,1,block,0.8888888888888888
+data/raw/madhubani_bih_nic_in/PanchayatElection2006/Rahika Panchayat Data.pdf,page 21,13,मधुबनी,रहिका,शंभुआर,result_notice,NONE,0,3892,False,True,single_return,MADHUBANI,SHAMBHUAR,SC,0,block,1.0
+data/raw/madhubani_bih_nic_in/PanchayatElection2006/Madhwapur Panchyati Data.pdf,page 15,13,मधुबनी,मधवापुर,पिरौखर,result_notice,SC,0,3902,True,False,single_return,MADHWAPUR,PIROKHAR,SC,1,block,0.95
+data/raw/madhubani_bih_nic_in/PanchayatElection2006/Pandaul panchyat Data.pdf,page 29,13,मधुबनी,पंडौल,विरौल,result_notice,NONE,0,3913,True,False,single_return,PANDAUL,BIRAUL,NONE,1,block,0.8333333333333335
+data/raw/madhubani_bih_nic_in/PanchayatElection2006/Pandaul panchyat Data.pdf,page 18,13,मधुबनी,पंडौल,सकरी पूर्वी,result_notice,BC,1,3924,False,True,single_return,PANDAUL,SAKRI EAST,NONE,1,block,1.0
+data/raw/madhubani_bih_nic_in/PanchayatElection2006/Pandaul panchyat Data.pdf,page 16,13,मधुबनी,पंडौल,सकरी पश्चिमी,result_notice,NONE,1,3925,False,True,single_return,PANDAUL,SAKRI WEST,EBC,1,block,1.0
+data/raw/madhubani_bih_nic_in/PanchayatElection2006/Phulparas Panchyati Data.pdf,page 13,13,मधुबनी,फुलपरास,कालापट्टी,result_notice,NONE,0,3940,True,False,repeated_place,PHULPARAS,KALAPATTI,NONE,1,block,1.0

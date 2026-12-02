@@ -26,6 +26,8 @@ to the mukhiya rows of `release/2006/seats.parquet` on `district, block, gram_pa
 The 2006 workbooks print some gram panchayats twice, so that join can return more than
 one seat.
 
+For comparisons of official 2006 returns with the research roster, use the [reviewed reconciliation](../../checks/mukhiya_2006/). It corrects four Madhubani endpoints and flags repeated returns and incomplete geography in these machine-generated links.
+
 ## How the links are made
 
 No GP identifier survives between elections. The 2016 form numbers GPs within a

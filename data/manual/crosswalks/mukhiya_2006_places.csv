@@ -1,0 +1,5 @@
+ugp,roster_gp,previous_gp,official_gp,source_path,source_sheet,source_row,reason
+3632,ARER NORTH,,अरे र उत्तरी,data/raw/madhubani_bih_nic_in/PanchayatElection2006/Benipatti Panchyat Election Data.pdf,page 29,10,Benipatti notice names Arer North. The 2016 frame independently calls it ARER UTTARI.
+3633,ARER SOUTH,,अरे र दक्षिण,data/raw/madhubani_bih_nic_in/PanchayatElection2006/Benipatti Panchyat Election Data.pdf,page 28,10,Benipatti notice names Arer South. The 2016 frame independently calls it ARER DAKSHANI.
+3666,BHAIRBA,अरे र दक्षिण,भैरवा,data/raw/madhubani_bih_nic_in/PanchayatElection2006/Bisfi Panchyat Data.pdf,page 24,13,Bhairba belongs to Bisfi. Its notice names Bhairwa and the 2016 frame uses Bhairva.
+3708,BORHAR,अरे र उत्तरी,वोरहर,data/raw/madhubani_bih_nic_in/PanchayatElection2006/Harlakhi Panchyat Data.pdf,page 22,8,Harlakhi notice names Vorhar in the roster block. The previous link points to Arer North in Benipatti.

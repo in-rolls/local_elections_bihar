@@ -6,6 +6,8 @@ Seat reservations, candidates and winners for Bihar's rural local governments.
 The published data cover the 2016 and 2021 general elections for all six panchayat
 offices, subsequent by-elections, and a partial 2011 Mukhiya collection.
 
+The [2006 mukhiya reconciliation](data/checks/mukhiya_2006/) traces the research roster to official returns and the 2016 frame, with notice-level evidence for differing reservations.
+
 ## Published datasets
 
 Use these Parquet files directly; no raw-data drive or parsing step is needed.
