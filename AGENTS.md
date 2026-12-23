@@ -9,3 +9,17 @@ This is a point-in-time data collection. Follow the [data-repository policy](htt
 - Do not add blanket CI, recurring dependency checks, version matrices, Docker/VM checks, pre-commit, Preen or package-release scaffolding. These collections do not need continuous package maintenance.
 - Use the existing environment and standard tools. Install missing dependencies only for the checks needed by the current change; do not provision a matrix of environments.
 - Ask when source meaning or credentials are unclear. Check official documentation for API questions. Preserve unrelated work and never infer substantive data values to make a check pass.
+
+## Year-first election catalog
+
+Keep state sources, local office names and parsing here. Use the
+[national definitions](https://github.com/in-rolls/local_elections/blob/c20d4bd0ac2968e41909dcdc6465c8820aeb99b2/docs/state_repositories.md)
+for `body_type`, `tier` and `record_type` in `data/release/catalog.csv`.
+Check the institution a local office belongs to before mapping its name.
+Propose new codes and rejection tests in the national repository first.
+
+Run `make year-first` with the national `src` on PYTHONPATH, PyArrow 23.0.1
+and a fresh output directory. The Election catalog workflow runs the national
+validator pinned in `.github/workflows/election-catalog.yml` on release changes.
+Inspect changed source rows before updating checksums. A passing check
+cannot establish that a valid office code was assigned to the right contest.
