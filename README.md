@@ -162,3 +162,23 @@ _Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
 ## Maintenance
 
 This is a point-in-time data collection; see the [shared maintenance policy](https://github.com/soodoku/data-repos#maintenance-policy). Run the affected parser tests when code changes and the relevant data validators when inputs or outputs change. Full-data checks and publication are explicit operations. Routine edits do not require hosted CI, Docker, a Python-version matrix, Preen or pre-commit.
+
+## Year-first export
+
+[The catalog](data/release/catalog.csv) lists one table per election year, office
+and record type. The `path` is relative to the export. The `source_table` is
+relative to this repository. See this repository's source descriptions for coverage.
+[Other published tables](data/release/supplements.csv) remain available with
+their checksums and reasons for separate treatment.
+
+Run `make year-first OUT=/path/to/new-directory` with the national
+`local_elections` package on the Python path. Use Python 3.12+ and the national
+PyArrow pin (23.0.1). For a source checkout, set
+`PYTHONPATH=/path/to/local_elections/src` before running Make.
+The export runs offline and requires a new output directory.
+The catalog's `where` column maps source fields to lists of accepted values.
+Every source row must be selected exactly once within its table. Where the local
+tier differs from the national code, `tier_source` retains the original value.
+See the national repository's `docs/state_repositories.md` for the vocabulary.
+The current-term feeds have no verified poll year. By-election years come from
+the phase field. Post 3 is Mukhiya and post 4 is Sarpanch of the village court.

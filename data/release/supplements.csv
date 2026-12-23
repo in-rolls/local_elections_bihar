@@ -1,0 +1,17 @@
+source_table,n_rows,reason,sha256
+data/release/2011/gaya_mukhiya/runner_up_records.parquet,337,"Alternate source, audit or profile",eb8720cf2d1285c57e53a8843237c42c9fdaa32bbe4127f1060c16a08b773b9e
+data/release/2011/gaya_mukhiya/spreadsheet_winner_records.parquet,330,"Alternate source, audit or profile",12b36732dca9b812b0c7fce9f5bb677d9644f8110e3d05683c032854d5ab4316
+data/release/2016/winner_list/winner_list_records.parquet,1682,"Alternate source, audit or profile",b6aead4fe8ca0827864f2c7d7e9dc76832753f3921847d8fbab76e13fa115a90
+data/release/2021/affidavits/affidavit_frame.parquet,64,"Alternate source, audit or profile",f0e3524036c84cfb0093768173e6404b43243a9b0bd05f8fc878675cc1b6aa31
+data/release/2021/affidavits/education.parquet,64,"Alternate source, audit or profile",c1315aec48ab0e58d94c74fe2f78a7c7ce1e4cfa30e01d13bdf2be4b00d2a0ec
+data/release/2021/byelection_result_rows.parquet,4643,"Source result rows per candidate, distinct from seat results",5f29cf8519c15e059a5e4c5d5975305807c1a5a6e9a9c162d922a396b65c9ce5
+data/release/2021/reservation_check/flagged_winners.parquet,35,"Alternate source, audit or profile",933918e33938be27ec4e55f7b3b1781d873a50ba7ffc51c2bfc1c8967f4f2150
+data/release/2021/result_rows.parquet,968562,"Source result rows per candidate, distinct from seat results",369c291ad1ae46eee60585f83480bbaa20474a5aec1bc9799fabc33941d2aea3
+data/release/2021/term_feed_reservations.parquet,247671,Undated current term feed,45341aeecf7157e8028e4d96275d2f62b596da0d36190d6cbb4012c30347c142
+data/release/2021/term_feed_winners.parquet,247671,Undated current term feed,3c1044399c66b6d5965302117f7b1b7d525aac1def93e0543a33190d9bd95cb6
+data/release/linkage/mukhiya_2006_2016.parquet,7809,"Linkage, profile or inference supplement",d12c83be64678532bbe1bca0ebca165efa1298aac6cd8b97f76e4a60fb92b9e2
+data/release/linkage/mukhiya_2006_sharan.parquet,6954,"Linkage, profile or inference supplement",d439623e54061d2e804fc6c4d5c226eebaf56796eb44bbbdf31f34c56a171f88
+data/release/linkage/mukhiya_2011_2016.parquet,3342,"Linkage, profile or inference supplement",a794fb5b4955fa98120be284be695b495e55a93952feb22f971f210639900024
+data/release/linkage/mukhiya_2016_2021.parquet,7945,"Linkage, profile or inference supplement",5efb645e7a87e8eb6ae214527778ca4bed7869be4fbd6fda39554ccfcd0daa8c
+data/release/linkage/place_transliterations.parquet,11240,"Linkage, profile or inference supplement",6ce7fea88123bfa31ad937d11e5b49f8a7d099f80df8b74d32d1f3b9f7e067c8
+data/release/urban/patna/ward_transitions.parquet,75,Ward transitions,9e727742fd2063eca7b1b1a2a8a436e0ad3d81caf7d5003ef48335aabca14718

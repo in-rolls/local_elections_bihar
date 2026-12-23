@@ -85,3 +85,8 @@ parse-2001:
 
 verify-2001:
 	uv run python -m local_elections_bihar.parse.mukhiya_2001 --check
+
+.PHONY: year-first
+OUT ?= dist/year-first
+year-first:
+	python3 -m local_elections.tools.export_state_catalog "$(OUT)" .
