@@ -1,12 +1,12 @@
 name: Election catalog
 on:
   pull_request:
-    paths: &inputs
-      - '.github/workflows/election-catalog.yml'
-      - 'data/release/**'
+    branches: [main]
   push:
     branches: [main, standard/year-first]
-    paths: *inputs
+    paths:
+      - '.github/workflows/election-catalog.yml'
+      - 'data/release/**'
   workflow_dispatch:
 
 permissions:
@@ -14,6 +14,7 @@ permissions:
 
 jobs:
   check:
+    name: Election catalog validation
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -25,7 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: in-rolls/local_elections
-          ref: c20d4bd0ac2968e41909dcdc6465c8820aeb99b2
+          ref: b69ad6a1dbf544e07b9218cacbc6be50b1db4e31
           persist-credentials: false
           path: national
           sparse-checkout: src/local_elections
@@ -36,3 +37,19 @@ jobs:
       - run: python -m local_elections.tools.export_state_catalog "$RUNNER_TEMP/year-first" state
         env:
           PYTHONPATH: national/src
+
+      - name: Read current national definitions for comparison
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: in-rolls/local_elections
+          ref: main
+          persist-credentials: false
+          path: current
+          sparse-checkout: src/local_elections
+      - name: Flag changes since the pinned validator
+        run: |
+          for file in common/{canon,dictionary}.py tools/{check,export}_state_catalog.py; do
+            if ! cmp -s "national/src/local_elections/$file" "current/src/local_elections/$file"; then
+              echo "::warning::Review updated national $file before changing the validator pin"
+            fi
+          done
