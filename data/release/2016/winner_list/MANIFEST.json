@@ -178,7 +178,7 @@
     {
       "path": "no_winner_review.csv",
       "rows": 41,
-      "sha256": "12f4e75c43e3a1386a63de463f07734bb7602d505eaf618f131820a4754e8e31"
+      "sha256": "b18d9413db0c8f9d9dee101ddb25a1ad71e8d6e1cab897f128cd1ba03a4fce60"
     }
   ],
   "inputs_sha256": {
@@ -310,7 +310,7 @@
     "mukhiya_d38_b008.jsonl.gz": "1c0d6ef90b1be06161c6af4f4ded98577b5ea5200f8016bbc5d666346254ee2f"
   },
   "code_sha256": {
-    "year2016/winner_list.py": "6f64fda49ea24fbd04679cc47e4a4776bed7eadbdc8ba378c5fa0a3821727378",
+    "year2016/winner_list.py": "abe6a14fe916e6fbbcb74d872ec9a66c44ff35f3b3ef6866f77d43e6215767ed",
     "year2016/collect_winner_list.py": "896a40a717fbb3cd162ace514db246ae781cd7f3a655e7fdc139253df56dbf35",
     "year2016/collect.py": "11a869428cf6c77ed918e9074c0568ba7453b9255ca7cb5e46413471ba33ca49",
     "year2016/schema.py": "41bbd056a3f7c70902bff90648b6595550cfe92fecdee319967cde72d411e7c1"

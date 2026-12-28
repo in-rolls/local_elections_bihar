@@ -380,11 +380,11 @@ def review(records, seats, candidates):
     """Evidence and a rule-based decision for each seat whose rows name no winner.
 
     Rows are grouped into candidates by serial. A candidate's floor is the lowest
-    count among its rows and its ceiling the sum of them, the reading in which
+    recorded count and its ceiling the sum of recorded counts, the reading in which
     repeated rows are partial counts. The leader has the highest floor; it wins
-    under any reading if that floor exceeds every rival's ceiling. The winner list
-    (wcl.aspx) is reported beside this but is not independent: it reads the same
-    records and repeats their duplicates. Decisions are proposals for review.
+    under either reading if that floor exceeds every rival's ceiling. The winner
+    list (wcl.aspx) reads the same records and repeats their duplicates.
+    Decisions are proposals for review.
     """
     out = []
     for seat in seats.filter(pl.col("winner_note").is_not_null()).sort(KEY).to_dicts():
@@ -408,7 +408,10 @@ def review(records, seats, candidates):
         )
         names = records.filter(*where)["winner_name"].to_list()
         leader_names = {fold(m["candidate_name"]) for m in members}
-        if not robust:
+        if seat["winner_note"] == "tied_top_vote":
+            decision = "undecided"
+            reason = f"top vote counts tied at {floor}, with no recorded lot winner"
+        elif not robust:
             decision = "undecided"
             reason = (
                 f"leader floor {floor} does not exceed rival ceiling {rival[1]}; "

@@ -237,3 +237,14 @@ def test_reviewed_rulings_accept_only_robust_leaders():
     assert (accepted["winner_sr_no"] == accepted["leader_sr_no"]).all()
     undecided = joined.filter(pl.col("decision") == "undecided")
     assert (undecided["decision_right"] == "undecided").all()
+
+
+def test_review_reports_a_tie_without_repeated_rows():
+    seats = seats_frame([("02", "TWO")], {"02": "tied_top_vote"})
+    records = seats.select(w.KEY).with_columns(pl.lit("A").alias("winner_name"))
+    candidates = candidates_frame("02", [(1, "A", "F", 10), (2, "B", "G", 10)])
+    (result,) = w.review(records, seats, candidates)
+    assert result["decision"] == "undecided"
+    assert result["proposed_sr_no"] is None
+    assert "tied at 10" in result["reason"]
+    assert "repeated" not in result["reason"]
