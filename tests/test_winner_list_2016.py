@@ -23,9 +23,11 @@ def page(rows=(), number=1, pages=1, message=""):
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
     if pages > 1:
         links = "".join(
-            f"<td><span>{n}</span></td>"
-            if n == number
-            else f'<td><a href="{PAGER}Page${n}\')">{n}</a></td>'
+            (
+                f"<td><span>{n}</span></td>"
+                if n == number
+                else f'<td><a href="{PAGER}Page${n}\')">{n}</a></td>'
+            )
             for n in range(1, pages + 1)
         )
         body += f'<tr><td colspan="14"><table><tr>{links}</tr></table></td></tr>'

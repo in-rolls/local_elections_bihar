@@ -310,7 +310,7 @@
     "mukhiya_d38_b008.jsonl.gz": "1c0d6ef90b1be06161c6af4f4ded98577b5ea5200f8016bbc5d666346254ee2f"
   },
   "code_sha256": {
-    "year2016/winner_list.py": "abe6a14fe916e6fbbcb74d872ec9a66c44ff35f3b3ef6866f77d43e6215767ed",
+    "year2016/winner_list.py": "a4ecf59c737d02bf35ecc2c71543802ff917debc0d19dd0811ccec0235a0a09b",
     "year2016/collect_winner_list.py": "896a40a717fbb3cd162ace514db246ae781cd7f3a655e7fdc139253df56dbf35",
     "year2016/collect.py": "11a869428cf6c77ed918e9074c0568ba7453b9255ca7cb5e46413471ba33ca49",
     "year2016/schema.py": "41bbd056a3f7c70902bff90648b6595550cfe92fecdee319967cde72d411e7c1"
