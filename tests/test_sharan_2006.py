@@ -38,6 +38,7 @@ def test_rows_keep_the_files_order(rows):
         "block": "ARARIA",
         "gram_panchayat": "ARARIA BASTI",
         "gram_panchayat_raw": "ARARIA BASTI",
+        "office": "mukhiya",
         "reserved_caste": "NONE",
         "reserved_woman": 1,
         "source_path": None,

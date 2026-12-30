@@ -28,10 +28,10 @@ Rajanti Devi's candidate biography reports "इंटर पास" (intermediat
 Affidavit work is deferred. These commands are a separate optional pipeline. Install Poppler (`pdfinfo`, `pdftoppm`, `pdftotext`) and Tesseract with English and Hindi language data before running it (`brew install poppler tesseract tesseract-lang` on macOS; `poppler-utils tesseract-ocr tesseract-ocr-hin` on Ubuntu):
 
 ```sh
-uv run python -m scripts.affidavits.pipeline frame
-caffeinate -dims uv run python -m scripts.affidavits.pipeline download
-caffeinate -dims uv run python -m scripts.affidavits.pipeline locate
-uv run python -m scripts.affidavits.pipeline export
+uv run python -m local_elections_bihar.affidavits.pipeline frame
+caffeinate -dims uv run python -m local_elections_bihar.affidavits.pipeline download
+caffeinate -dims uv run python -m local_elections_bihar.affidavits.pipeline locate
+uv run python -m local_elections_bihar.affidavits.pipeline export
 ```
 
 Already-collected PDFs and download receipts are in `data/raw/2021/affidavits/`; page-location text, images and caches are in `data/build/2021/affidavits/`. Further acquisition and extraction are deferred; the general crawl does not run them. PDFs are checked for a PDF signature, readable page count and SHA-256; failures are retained and retried on resume, and the download stops before consuming the final 5 GiB of disk space. Export combines the checked-in review CSV with downloaded document metadata and page images. It rejects duplicate or missing review keys, invalid binary codes, mismatched source hashes, and pages outside the document. The review CSV is the visual-transcription input; OCR alone cannot regenerate it. `graduate_plus=1` means a reported completed degree, `0` a reported lower qualification, and null an unresolved level. `illiterate` and `prior_elected` likewise preserve unknowns. `reserved_woman_from_affidavit` records women's seat reservation from the document, independently of candidate gender; it is not an official reservation-roll validation.

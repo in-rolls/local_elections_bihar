@@ -15,7 +15,9 @@ import pytest
         "release/2016/winner_list",
         "release/2021",
         "release/2011/gaya_mukhiya",
-        "release/2011/mukhiya_reports",
+        "release/2011",
+        "release/2017",
+        "release/2022",
         "release/2011/khajuria_judgment",
         "release/2021/reservation_check",
     ],
@@ -52,7 +54,7 @@ def test_urban_receipts_retain_source_provenance():
 
     records = {row["path"]: row for row in rows()}
     for path in [
-        "data/raw/urban/patna/winners_2022.json",
+        "data/raw/sec_ulb_winners_2022/patna/winners_2022.json",
         "data/raw/urban_expansion/urban_women_2007_rcues.pdf",
     ]:
         row = records[path]

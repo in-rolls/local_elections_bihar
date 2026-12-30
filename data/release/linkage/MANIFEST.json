@@ -9,13 +9,13 @@
     "data/release/2016/seats.parquet": "b6687ac806078cbc5280de07d1d5e7d8938873405785a779ad078066a61fef98",
     "data/release/2021/seats.parquet": "690f4e18e5e73558bb578f539b1c957c09dd17469b49726f69961c636b3d1fab",
     "data/release/2021/term_feed_reservations.parquet": "45341aeecf7157e8028e4d96275d2f62b596da0d36190d6cbb4012c30347c142",
-    "data/release/2011/mukhiya_reports/winner_records.parquet": "83b07aed81343393692d866067f5c3b75295067027e803bc70f7ab3942428104",
+    "data/release/2011/winners.parquet": "744fae395cf430ab252c058ce5aed68506714e069da385ecd8671f395882b04e",
     "data/release/2006/seats.parquet": "796bc5ebf483ad0c559876c246d27a09415d0bd63bafce675c5aa39d83489134",
-    "data/release/2006/gp_head_reservations.parquet": "12e8f3c8fa31003db4d1c71a74d5092381865e742dab5c75d107e51fce35b328",
+    "data/release/2006/reservations.parquet": "f9d1bd35bd8eb29596b5cdf52cf3a55a018500a306d09ffbc77402aee9271c1d",
     "data/release/linkage/place_transliterations.parquet": "6ce7fea88123bfa31ad937d11e5b49f8a7d099f80df8b74d32d1f3b9f7e067c8",
     "data/manual/crosswalks/block_2011_2016.csv": "3cfd61d23d3e7a9dc20be56877fc043ef6b1ea523310884774cc9dd8bd4954dd"
   },
-  "code_sha256": "8511ea361b090918bbb268d5ca5a3debfb6a35a36b7c39231dec18e788ceb75d",
+  "code_sha256": "19b4a2d51d18c43f3d3369ce8968402b3019c62c27ca0cb742dc040bcbc1fdee",
   "validation": {
     "mukhiya_2016_2021": {
       "gps_2016": 8400,
@@ -56,13 +56,13 @@
       "linked": 7809,
       "linked_block_pass": 7797,
       "linked_district_pass": 12,
-      "with_2011_woman_label": 2212,
+      "with_2011_woman_label": 2213,
       "woman_agreement_2006_2011": 0.9797,
       "woman_agreement_random_pairing": 0.5002,
       "woman_agreement_2006_2011_block_pass": 0.9805,
-      "with_2011_caste_label": 2520,
+      "with_2011_caste_label": 2521,
       "caste_agreement_2006_2011": 0.9806,
-      "caste_agreement_random_pairing": 0.5452
+      "caste_agreement_random_pairing": 0.5449
     }
   },
   "files": [

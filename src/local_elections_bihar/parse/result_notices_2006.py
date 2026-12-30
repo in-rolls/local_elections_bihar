@@ -21,10 +21,10 @@ that wraps (a name's "(निर्विरोध)" on the next line) is joined
 import re
 import subprocess
 
+from local_elections_bihar.common.hindi import kruti_text
 from local_elections_bihar.parse.members_2006 import reserved_caste, reserved_woman
 from local_elections_bihar.parse.sec_workbooks import relative
 from local_elections_bihar.paths import RAW
-from local_elections_bihar.year2011.hindi import kruti_text
 
 SOURCES = {"मधुबनी": RAW / "madhubani_bih_nic_in" / "PanchayatElection2006"}
 OFFICE = {

@@ -3,8 +3,8 @@
 import polars as pl
 from test_build_2016 import candidate, page, write_inputs
 
-from local_elections_bihar.year2016 import audit as a
-from local_elections_bihar.year2016 import parse as b
+from local_elections_bihar.build import release_2016
+from local_elections_bihar.check import audit_2016 as a
 
 
 def release(tmp_path):
@@ -15,7 +15,7 @@ def release(tmp_path):
         ("02", 1, page([candidate("01", "U", "--", "Uncontested")])),
     ]
     frame, results = write_inputs(tmp_path, views)
-    b.build(frame, results, tmp_path / "out")
+    release_2016.build(frame, results, tmp_path / "out")
     tables = [pl.read_parquet(tmp_path / f"out/{n}.parquet") for n in a_tables()]
     return frame, *tables
 

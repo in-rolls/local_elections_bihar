@@ -107,15 +107,15 @@
       "raw_in_repository": "data/raw/sec_bih_nic_in/",
       "steps": [
         {
-          "module": "local_elections_bihar.parse.mukhiya_2001",
+          "module": "local_elections_bihar.build.release_2001",
           "arguments": [],
           "produces": [
-            "release/2001/mukhiya_winners.parquet"
+            "release/2001/winners.parquet"
           ]
         }
       ],
       "outputs": [
-        "release/2001/mukhiya_winners.parquet"
+        "release/2001/winners.parquet"
       ],
       "manifests": [
         "release/2001/MANIFEST.json"
@@ -131,19 +131,19 @@
       "raw_in_repository": "data/raw/sec_documents/, data/raw/madhubani_bih_nic_in/, data/raw/sharan/",
       "steps": [
         {
-          "module": "local_elections_bihar.parse.release_2006",
+          "module": "local_elections_bihar.build.release_2006",
           "arguments": [],
           "produces": [
             "release/2006/seats.parquet",
-            "release/2006/winner_profiles.parquet",
-            "release/2006/gp_head_reservations.parquet"
+            "release/2006/winners.parquet",
+            "release/2006/reservations.parquet"
           ]
         }
       ],
       "outputs": [
         "release/2006/seats.parquet",
-        "release/2006/winner_profiles.parquet",
-        "release/2006/gp_head_reservations.parquet"
+        "release/2006/winners.parquet",
+        "release/2006/reservations.parquet"
       ],
       "manifests": [
         "release/2006/MANIFEST.json"
@@ -156,19 +156,19 @@
       ],
       "steps": [
         {
-          "module": "local_elections_bihar.year2011.parse_reports",
+          "module": "local_elections_bihar.build.release_2011",
           "arguments": [
             "--raw",
             "{data}/raw/2011/reports",
             "--out",
-            "{data}/release/2011/mukhiya_reports"
+            "{data}/release/2011"
           ],
           "produces": [
-            "release/2011/mukhiya_reports/winner_records.parquet"
+            "release/2011/winners.parquet"
           ]
         },
         {
-          "module": "local_elections_bihar.year2011.parse_gaya",
+          "module": "local_elections_bihar.build.gaya_2011",
           "arguments": [
             "--raw",
             "{data}/raw/2011/reports",
@@ -182,12 +182,12 @@
         }
       ],
       "outputs": [
-        "release/2011/mukhiya_reports/winner_records.parquet",
+        "release/2011/winners.parquet",
         "release/2011/gaya_mukhiya/spreadsheet_winner_records.parquet",
         "release/2011/gaya_mukhiya/runner_up_records.parquet"
       ],
       "manifests": [
-        "release/2011/mukhiya_reports/MANIFEST.json",
+        "release/2011/MANIFEST.json",
         "release/2011/gaya_mukhiya/MANIFEST.json"
       ]
     },
@@ -213,7 +213,7 @@
           ]
         },
         {
-          "module": "local_elections_bihar.year2016.parse",
+          "module": "local_elections_bihar.build.release_2016",
           "arguments": [
             "--frame",
             "{cache}/2016/frame.parquet",
@@ -264,7 +264,7 @@
           ]
         },
         {
-          "module": "local_elections_bihar.year2021.parse",
+          "module": "local_elections_bihar.build.release_2021",
           "arguments": [
             "--raw",
             "{data}/raw/2021/statewide",
@@ -445,7 +445,7 @@
     "2001_year": "2001 lists print 'त्रिस्तरीय पंचायत निर्वाचन, 2001' in every title. Bihar reserved no panchayat seats in 2001, so the table has no reservation columns. Kudra block (Kaimur) is printed without names.",
     "2006_year": "The 2006 member workbooks print 'पंचायत निर्वाचन, 2006'. The mukhiya and sarpanch profile workbooks print no year (Gaya's title says 2011); build/profile_year_check.py dates them by the 2011 winner reports: where the 2011 winner says they were mukhiya in 2006 the profile names them 70% of the time, where they say no office 2.5%.",
     "2006_coverage": "2006 member seats cover 32 districts, some partly (Gaya's ward sheet holds one block); Araria, East Champaran, Jehanabad, Madhubani, Purnia and Sitamarhi are absent. In seats.parquet, mukhiya and sarpanch seats carry a reservation only in Madhubani, whose result notices state it; the SEC's profile workbooks state none, and none is inferred or copied in from elsewhere.",
-    "2006_sharan": "gp_head_reservations.parquet is M. R. Sharan's research file, not an SEC document: 8,262 gram panchayats in 38 districts with the mukhiya seat's reservation. Its label credits the SEC, but the records it was built from are not documented, and 130 of its identifiers 1-8,392 are absent. Names are in English and its blocks are not always the SEC's (Jainagar holds 13 gram panchayats here, 15 in Madhubani's notices). It names the backward-class reservation EBC; Madhubani's notices and most 2011 reports print पिछड़ा वर्ग (BC) for the same seats, and each label is left as its source gives it. 44.7% of its seats are flagged for women, which is what the rule gives: the Bihar Panchayat Election Rules, 2006, rule 12, reserve 'as nearly as fifty percent but not more than that' in each category, and in 96% of the file's 1,630 block-by-category groups the women's seats are exactly half the group rounded down. Two checks use information that plays no part in the name links. Section 4 of the Bihar Panchayat Raj (Amendment) Act, 2009 rotates a mukhiya seat's reservation only after two consecutive general elections, counted from 2006, so a 2006 seat should carry its 2011 label: through release/linkage/mukhiya_2006_2016.parquet (7,809 linked) the file agrees with the printed 2011 women's label for 98.0% of 2,212 gram panchayats (50.0% for pairs drawn at random) and with the caste label for 98.1% of 2,520 (54.5%). In Madhubani, through release/linkage/mukhiya_2006_sharan.parquet (6,954 linked), 96.5% of 343 linked pairs carry the same reservation in the file and in the official 2006 notice (25.8%).",
+    "2006_sharan": "2006/reservations.parquet is M. R. Sharan's research file, not an SEC document: 8,262 gram panchayats in 38 districts with the mukhiya seat's reservation. Its label credits the SEC, but the records it was built from are not documented, and 130 of its identifiers 1-8,392 are absent. Names are in English and its blocks are not always the SEC's (Jainagar holds 13 gram panchayats here, 15 in Madhubani's notices). It names the backward-class reservation EBC; Madhubani's notices and most 2011 reports print पिछड़ा वर्ग (BC) for the same seats, and each label is left as its source gives it. 44.7% of its seats are flagged for women, which is what the rule gives: the Bihar Panchayat Election Rules, 2006, rule 12, reserve 'as nearly as fifty percent but not more than that' in each category, and in 96% of the file's 1,630 block-by-category groups the women's seats are exactly half the group rounded down. Two checks use information that plays no part in the name links. Section 4 of the Bihar Panchayat Raj (Amendment) Act, 2009 rotates a mukhiya seat's reservation only after two consecutive general elections, counted from 2006, so a 2006 seat should carry its 2011 label: through release/linkage/mukhiya_2006_2016.parquet (7,809 linked) the file agrees with the printed 2011 women's label for 98.0% of 2,212 gram panchayats (50.0% for pairs drawn at random) and with the caste label for 98.1% of 2,520 (54.5%). In Madhubani, through release/linkage/mukhiya_2006_sharan.parquet (6,954 linked), 96.5% of 343 linked pairs carry the same reservation in the file and in the official 2006 notice (25.8%).",
     "2011_year": {
       "year": 2011,
       "confirmed": "2026-10-01",

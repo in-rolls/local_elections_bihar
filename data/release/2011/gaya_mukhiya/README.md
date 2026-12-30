@@ -1,7 +1,7 @@
 # Gaya Mukhiya, 2011: supporting source transcriptions
 
 For the main 2011 winner data, use
-[`mukhiya_reports/winner_records.parquet`](../mukhiya_reports/winner_records.parquet).
+[`2011/winners.parquet`](../winners.parquet).
 It already includes Gaya's 338 PDF winner records.
 
 The workbook supplies GP and block labels directly. The runner-up file now links
@@ -107,7 +107,7 @@ Paths are relative to `data/raw/2011/reports/`:
 
 `MANIFEST.json` pins these three originals, the parser, character mappings and
 published outputs. Every record identifies its original SHA-256 and PDF page or
-workbook row. Runner records link to `mukhiya_reports/winner_records.parquet`;
+workbook row. Runner records link to `2011/winners.parquet`;
 the Gaya PDF winners are published only in that district table. Alternate reports
 and summary PDFs are preserved separately among the audit sources (`data/raw/audit_sources/`) and are not
 required by this pipeline.
@@ -124,7 +124,7 @@ contextual glyph overrides. Re-derivation requires the specific SHA-pinned Arial
 Unicode reference font, which is proprietary and not redistributed. For example:
 
 ```sh
-uv run python -m local_elections_bihar.year2011.map_fonts \
+uv run python -m local_elections_bihar.common.map_fonts \
   --font '/System/Library/Fonts/Supplemental/Arial Unicode.ttf' \
   --out /tmp/gaya-font-map.json
 ```

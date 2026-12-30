@@ -40,9 +40,9 @@ INPUTS = {
     "seats_2016": DATA / "release/2016/seats.parquet",
     "seats_2021": DATA / "release/2021/seats.parquet",
     "reservations_2021": DATA / "release/2021/term_feed_reservations.parquet",
-    "winners_2011": DATA / "release/2011/mukhiya_reports/winner_records.parquet",
+    "winners_2011": DATA / "release/2011/winners.parquet",
     "seats_2006": DATA / "release/2006/seats.parquet",
-    "sharan_2006": DATA / "release/2006/gp_head_reservations.parquet",
+    "sharan_2006": DATA / "release/2006/reservations.parquet",
 }
 NAME_THRESHOLD = 0.80
 # With equal weights on name and ward count, 0.80 means the ward counts agree

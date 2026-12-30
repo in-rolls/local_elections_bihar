@@ -8,9 +8,9 @@ import polars as pl
 import pytest
 from pandera.errors import SchemaErrors
 
-from local_elections_bihar.shared.schema import polars_schema
-from local_elections_bihar.year2021 import parse as b
-from local_elections_bihar.year2021.schema import TABLES
+from local_elections_bihar.build.schema_2021 import TABLES
+from local_elections_bihar.common.schema import polars_schema
+from local_elections_bihar.parse import sec_portal_2021 as b
 
 URL = "https://sec25.bihar.gov.in/x"
 

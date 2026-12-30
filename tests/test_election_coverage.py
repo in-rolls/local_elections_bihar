@@ -5,7 +5,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from local_elections_bihar.reporting.summary import event_rows, report
+from local_elections_bihar.build.summary import event_rows, report
 
 
 def inputs():
@@ -132,7 +132,7 @@ def test_report_preserves_elections_and_provisional_source_limits():
     dated = claims.filter(pl.col("election_year") == 2011)
     assert dated["winner_claim_records"].drop_nulls().to_list() == [330, 3973]
     assert claims["election_year"].null_count() == 0
-    district = claims.filter(pl.col("collection") == "mukhiya_reports_winner_records")
+    district = claims.filter(pl.col("collection") == "2011_winners")
     assert district["winner_claim_records"].to_list() == [3973]
     court = table.filter(pl.col("collection") == "khajuria_judgment")
     assert court["candidate_records"].to_list() == [11]

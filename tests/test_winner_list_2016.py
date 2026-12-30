@@ -5,9 +5,11 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from local_elections_bihar.year2016 import winner_list as w
-from local_elections_bihar.year2016.collect import Ledger, record
-from local_elections_bihar.year2016.schema import Candidate, Seat
+from local_elections_bihar.build import winner_list_2016
+from local_elections_bihar.build.schema_2016 import Candidate, Seat
+from local_elections_bihar.collect.sec_results_2016 import Ledger, record
+from local_elections_bihar.collect.sec_winner_list_2016 import VERSION
+from local_elections_bihar.parse import sec_winner_list_2016 as w
 
 HEADER = "".join(f"<th>{h}</th>" for h in w.HEADER)
 PAGER = "javascript:__doPostBack('gvMukhiyaSarpanch','"
@@ -116,7 +118,7 @@ def write_ledger(raw, pages):
         values = {"district": "33", "block": "001", "page": number}
         events.append(record("view", values, html))
     path = raw / "2016/winner_list/mukhiya_d33_b001.jsonl.gz"
-    Ledger(path).write(events, w.VERSION)
+    Ledger(path).write(events, VERSION)
 
 
 def published(tmp_path, seats, candidates):
@@ -152,8 +154,8 @@ def test_build_matches_by_label_then_name_flags_repeats_and_checks(tmp_path):
     first = [row(1, "ONE", "07", "A")]
     second = [row(2, "TWO", "02", "RAMITA DEVI"), row(3, "TWO", "02", "RAMITA DEVI")]
     write_ledger(raw, [page(first, 1, 2), page(second, 2, 2)])
-    w.build(raw, seats_path, out)
-    w.verify(out, seats_path)
+    winner_list_2016.build(raw, seats_path, out)
+    winner_list_2016.verify(out, seats_path)
     df = pl.read_parquet(out / "winner_list_records.parquet")
     assert df["unit_code"].to_list() == ["01", "02", "02"]
     assert df["match_basis"].to_list() == ["seat_label", *["panchayat_name"] * 2]
@@ -172,7 +174,7 @@ def test_build_rejects_a_seat_outside_the_frame(tmp_path):
     raw = tmp_path / "raw"
     write_ledger(raw, [page([row(1, "NINE", "09", "A")])])
     with pytest.raises(ValueError, match="matches no frame seats"):
-        w.build(raw, seats_path, tmp_path / "out")
+        winner_list_2016.build(raw, seats_path, tmp_path / "out")
 
 
 @pytest.mark.parametrize(

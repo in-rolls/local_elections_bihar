@@ -15,13 +15,13 @@ establish that boundaries are unchanged, and it is not an official identifier.
 
 Join `mukhiya_2016_2021` to `release/2016/seats.parquet` on the 2016 key, and to the 2021
 tables on `unit_id`. Join `mukhiya_2011_2016` to
-`release/2011/mukhiya_reports/winner_records.parquet` on `record_id`.
+`release/2011/winners.parquet` on `record_id`.
 
-Join `mukhiya_2006_2016` to `release/2006/gp_head_reservations.parquet` on `ugp` and to
+Join `mukhiya_2006_2016` to `release/2006/reservations.parquet` on `ugp` and to
 `release/2016/seats.parquet` on the 2016 key. That puts the 2006 reservation on the
 codes the 2011 and 2021 links use, and it is the link to prefer.
 
-Join `mukhiya_2006_sharan` to `release/2006/gp_head_reservations.parquet` on `ugp`, and
+Join `mukhiya_2006_sharan` to `release/2006/reservations.parquet` on `ugp`, and
 to the mukhiya rows of `release/2006/seats.parquet` on `district, block, gram_panchayat`.
 The 2006 workbooks print some gram panchayats twice, so that join can return more than
 one seat.

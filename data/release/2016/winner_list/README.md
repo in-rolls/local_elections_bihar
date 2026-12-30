@@ -69,7 +69,7 @@ person. `winners.parquet` is unchanged.
 ## Reproduce
 
 ```sh
-uv run python -m local_elections_bihar.year2016.collect_winner_list   # live, ~2.5 s between requests
+uv run python -m local_elections_bihar.collect.sec_winner_list_2016   # live, ~2.5 s between requests
 make winner-list-2016
 make verify-winner-list-2016
 ```

@@ -130,7 +130,7 @@
       }
     },
     {
-      "path": "winner_profiles.parquet",
+      "path": "winners.parquet",
       "rows": 14514,
       "sha256": "b9e0ded86b05eb9253421f2a5480e106ac5589007abf172355fbcd83de3afe19",
       "columns": {
@@ -269,9 +269,9 @@
       }
     },
     {
-      "path": "gp_head_reservations.parquet",
+      "path": "reservations.parquet",
       "rows": 8262,
-      "sha256": "12e8f3c8fa31003db4d1c71a74d5092381865e742dab5c75d107e51fce35b328",
+      "sha256": "f9d1bd35bd8eb29596b5cdf52cf3a55a018500a306d09ffbc77402aee9271c1d",
       "columns": {
         "ugp": {
           "type": "Int32",
@@ -303,6 +303,12 @@
           "checks": "",
           "description": "Gram panchayat exactly as the file gives it."
         },
+        "office": {
+          "type": "String",
+          "nullable": false,
+          "checks": "<Check isin: isin(['mukhiya'])>",
+          "description": "Office of the seat."
+        },
         "reserved_caste": {
           "type": "String",
           "nullable": false,
@@ -331,14 +337,14 @@
     }
   ],
   "code_sha256": {
-    "parse/release_2006.py": "0c370ca657d659c2fc63f4e0597367fb5e386e4235141cd90f1cdd7ab54ef34f",
-    "parse/schema_2006.py": "41ea8bacaee9ded7f3f800ffe36ff78f02c9a80908b13c36793a4af87fcf18de",
+    "build/release_2006.py": "3b88819ede55cbff653dced8d63ff3920044f5a0a12982f35f5671122452c2b7",
+    "build/schema_2006.py": "def3699cbfbf8240fc6f7a6361dbb3c23c4e1b9a4692cf068f785bf3e7c26502",
     "parse/members_2006.py": "db4f733977d99b6a946e0e3645fc96e49a73a524ff2b03226930099fd1e7c4bf",
     "parse/winners_2006.py": "21261f90eafad1b188ef813f068d8e9676e2074f5bbf459cbfe0e05a4cd353cf",
-    "parse/result_notices_2006.py": "56e77667760ae1012ef507c53cce413eb2ef958ed9d0254b6fd69bb13b33b16e",
-    "parse/sharan_2006.py": "9f81110c31cf66fa88ce35ea02440356d25d4ecdf6dac6514b666411e6323019",
-    "parse/sec_workbooks.py": "4f584106d937eaac9cac068486aa7a3fbe4a983f88bd35e77e7fbcd53012281e",
-    "year2011/hindi.py": "e9c6669a90d25478c0165eaac753752151a3417aa323a83c411d0ff7d0412f0b",
-    "year2011/kruti_dev_010.json": "71daac4ca9c59752deada373a8c2bf68fe8e465b293e3ab05c2c1bbfc842e2cc"
+    "parse/result_notices_2006.py": "7b3bc0a794a17313d382c1212c199603bafe7f0573a9df581775daa3c38a4502",
+    "parse/sharan_2006.py": "b051f5b7040ddb5dc65eb1e69d2cbbd04d82edda3446f1804c69453198968409",
+    "parse/sec_workbooks.py": "c93d63af80603105916b6c3c5646b7f57cdc771089a12514c10bee61a0c27e07",
+    "common/hindi.py": "e9c6669a90d25478c0165eaac753752151a3417aa323a83c411d0ff7d0412f0b",
+    "common/kruti_dev_010.json": "71daac4ca9c59752deada373a8c2bf68fe8e465b293e3ab05c2c1bbfc842e2cc"
   }
 }

@@ -9,7 +9,8 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from local_elections_bihar.year2016 import parse as b
+from local_elections_bihar.build import release_2016
+from local_elections_bihar.parse import sec_results_2016 as b
 
 HEADER = "".join(f"<th>{h}</th>" for h in b.HEADER)
 PAGER = "javascript:__doPostBack('gvVoterListDetails','"
@@ -108,7 +109,7 @@ def test_pages_no_record_uncontested_and_vacant(tmp_path):
         ("04", 1, page([candidate("1", "", "--", "Vacant", gender="--", age="--")])),
     ]
     frame, results = write_inputs(tmp_path, views)
-    b.build(frame, results, tmp_path / "out")
+    release_2016.build(frame, results, tmp_path / "out")
     seats = pl.read_parquet(tmp_path / "out/seats.parquet").sort("unit_code")
     assert seats["status"].to_list() == ["results", "no_record", "results", "results"]
     assert seats["candidate_rows"].to_list() == [21, 0, 1, 1]
@@ -134,7 +135,7 @@ def test_unknown_label_header_and_remark_stop_the_build(tmp_path):
         tmp_path, [("01", 1, page([candidate("1", "C", "5", "Won")]))]
     )
     with pytest.raises(ValueError, match="Unknown remark"):
-        b.build(frame, results, tmp_path / "out")
+        release_2016.build(frame, results, tmp_path / "out")
 
 
 def test_seat_without_saved_page_fails(tmp_path):
@@ -145,7 +146,7 @@ def test_seat_without_saved_page_fails(tmp_path):
     rows.append(rows[0] | {"unit": "02", "unit_label": "02 - Q"})
     pq.write_table(pa.Table.from_pylist(rows), frame)
     with pytest.raises(ValueError, match="no saved page"):
-        b.build(frame, results, tmp_path / "out")
+        release_2016.build(frame, results, tmp_path / "out")
 
 
 def test_lot_mark_third_gender_and_unset_reservation(tmp_path):
@@ -158,7 +159,7 @@ def test_lot_mark_third_gender_and_unset_reservation(tmp_path):
         ">अनारक्षित<", ">--select--<"
     )
     frame, results = write_inputs(tmp_path, [("01", 1, page(tie)), ("02", 1, unset)])
-    b.build(frame, results, tmp_path / "out")
+    release_2016.build(frame, results, tmp_path / "out")
     winner = pl.read_parquet(tmp_path / "out/winners.parquet").sort("unit_code")
     first = winner.row(0, named=True)
     assert (first["sr_no"], first["winner_basis"], first["votes"]) == (2, "lot", 136)
@@ -178,7 +179,7 @@ def test_lot_mark_below_the_top_vote_stops_the_build(tmp_path):
     rows = [candidate("1", "A", "200"), candidate("2", "B", "136+1")]
     frame, results = write_inputs(tmp_path, [("01", 1, page(rows))])
     with pytest.raises(ValueError, match="Lot mark without a tie"):
-        b.build(frame, results, tmp_path / "out")
+        release_2016.build(frame, results, tmp_path / "out")
 
 
 def test_repeated_serials_keep_rows_and_name_no_winner_when_votes_differ(tmp_path):
@@ -194,7 +195,7 @@ def test_repeated_serials_keep_rows_and_name_no_winner_when_votes_differ(tmp_pat
     ]
     views = [("01", 1, page(differs)), ("02", 1, page(same)), ("03", 1, page(two))]
     frame, results = write_inputs(tmp_path, views)
-    b.build(frame, results, tmp_path / "out")
+    release_2016.build(frame, results, tmp_path / "out")
     seats = pl.read_parquet(tmp_path / "out/seats.parquet").sort("unit_code")
     assert seats["winner_note"].to_list() == [
         "repeated_serial_differs",
@@ -224,7 +225,7 @@ def test_repeated_serials_keep_rows_and_name_no_winner_when_votes_differ(tmp_pat
 def test_every_written_form_of_a_lot_win(tmp_path, cell, votes):
     rows = [candidate("1", "A", str(votes)), candidate("2", "B", cell)]
     frame, results = write_inputs(tmp_path, [("01", 1, page(rows))])
-    b.build(frame, results, tmp_path / "out")
+    release_2016.build(frame, results, tmp_path / "out")
     winner = pl.read_parquet(tmp_path / "out/winners.parquet").row(0, named=True)
     assert (winner["sr_no"], winner["winner_basis"], winner["votes"]) == (
         2,
@@ -237,13 +238,13 @@ def test_a_lot_total_that_is_not_count_plus_one_stops_the_build(tmp_path):
     rows = [candidate("1", "A", "951"), candidate("2", "B", "951+1=960")]
     frame, results = write_inputs(tmp_path, [("01", 1, page(rows))])
     with pytest.raises(ValueError, match="Lot total"):
-        b.build(frame, results, tmp_path / "out")
+        release_2016.build(frame, results, tmp_path / "out")
 
 
 def test_a_single_dash_is_blank(tmp_path):
     rows = [candidate("1", "A", "-", age="-"), candidate("2", "B", "5")]
     frame, results = write_inputs(tmp_path, [("01", 1, page(rows))])
-    b.build(frame, results, tmp_path / "out")
+    release_2016.build(frame, results, tmp_path / "out")
     out = pl.read_parquet(tmp_path / "out/candidates.parquet").sort("sr_no")
     assert out["votes"].to_list() == [None, 5]
     assert out["age"].to_list() == [None, 40]
@@ -263,7 +264,7 @@ def test_a_top_vote_tie_without_a_lot_mark_names_no_winner(tmp_path):
     frame, results = write_inputs(
         tmp_path, [("01", 1, page(tie)), ("02", 1, page(below))]
     )
-    b.build(frame, results, tmp_path / "out")
+    release_2016.build(frame, results, tmp_path / "out")
     seats = pl.read_parquet(tmp_path / "out/seats.parquet").sort("unit_code")
     assert seats["winner_note"].to_list() == ["tied_top_vote", None]
     winners = pl.read_parquet(tmp_path / "out/winners.parquet")
@@ -274,6 +275,6 @@ def test_a_top_vote_tie_without_a_lot_mark_names_no_winner(tmp_path):
 def test_a_nul_inside_a_name_is_removed(tmp_path):
     rows = [candidate("1", "रामच\x00न्द्र", "5")]
     frame, results = write_inputs(tmp_path, [("01", 1, page(rows))])
-    b.build(frame, results, tmp_path / "out")
+    release_2016.build(frame, results, tmp_path / "out")
     name = pl.read_parquet(tmp_path / "out/candidates.parquet")["candidate_name"][0]
     assert name == "रामचन्द्र"

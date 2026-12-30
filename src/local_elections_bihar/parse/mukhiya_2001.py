@@ -1,6 +1,4 @@
-"""The SEC's 2001 elected-mukhiya lists -> data/release/2001/mukhiya_winners.parquet
-
-    python -m local_elections_bihar.parse.mukhiya_2001
+"""Read the SEC's 2001 lists of elected mukhiyas.
 
 Eight division PDFs saved from sec.bih.nic.in (collect/wayback.py), set
 in Akruti Dev (read with legacy_devanagari.akruti). Koshi's file also carries
@@ -13,21 +11,15 @@ above them, left column before right.
 is kept as printed; '' is a ditto mark for the honorific of the row above.
 """
 
-import argparse
 import itertools
 import re
-import sys
 
 import pdfplumber
 from legacy_devanagari import akruti
 
-from local_elections_bihar.parse.schema_2001 import TABLES
-from local_elections_bihar.paths import RELEASE, ROOT, SEC_SITE
-from local_elections_bihar.shared import release
+from local_elections_bihar.paths import ROOT, SEC_SITE
 
 SOURCES = sorted((SEC_SITE / "mukhiya").glob("*-Mukhiya.pdf"))
-OUT = RELEASE / "2001"
-CODE = ["parse/mukhiya_2001.py", "parse/schema_2001.py"]
 
 SAME_LINE = 3  # points; chars of one printed line share a baseline to this
 GAP = 9  # points; a wider forward jump starts a new cell
@@ -178,6 +170,7 @@ def _rows(path, pdf):
             out.append(
                 {
                     "year": 2001,
+                    "office": "mukhiya",
                     "division": division,
                     "district": district,
                     "block": block,
@@ -195,31 +188,10 @@ def _rows(path, pdf):
     return out
 
 
-def build():
-    table = [row for path in SOURCES for row in rows(path)]
-    for row in table:
+def table():
+    out = [row for path in SOURCES for row in rows(path)]
+    for row in out:
         if row["winner"] is None:  # a ditto mark with no name beside it
             row["winner_honorific"] = None
             row["honorific_from_ditto"] = False
-    return table
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    if not parser.parse_args().check:
-        release.write(
-            OUT,
-            {"mukhiya_winners": build()},
-            TABLES,
-            CODE,
-            year=2001,
-            source="sec.bih.nic.in division lists, via the Wayback Machine "
-            "(data/raw/sec_bih_nic_in/mukhiya/)",
-        )
-    release.verify(OUT, TABLES)
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+    return out

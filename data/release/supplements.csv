@@ -14,4 +14,4 @@ data/release/linkage/mukhiya_2006_sharan.parquet,6954,"Linkage, profile or infer
 data/release/linkage/mukhiya_2011_2016.parquet,3342,"Linkage, profile or inference supplement",a794fb5b4955fa98120be284be695b495e55a93952feb22f971f210639900024
 data/release/linkage/mukhiya_2016_2021.parquet,7945,"Linkage, profile or inference supplement",5efb645e7a87e8eb6ae214527778ca4bed7869be4fbd6fda39554ccfcd0daa8c
 data/release/linkage/place_transliterations.parquet,11240,"Linkage, profile or inference supplement",6ce7fea88123bfa31ad937d11e5b49f8a7d099f80df8b74d32d1f3b9f7e067c8
-data/release/urban/patna/ward_transitions.parquet,75,Ward transitions,9e727742fd2063eca7b1b1a2a8a436e0ad3d81caf7d5003ef48335aabca14718
+data/release/linkage/municipal_corporation_ward_2017_2022.parquet,75,Ward transitions,8ecd8de290f419d5c1d3c6815664900a28e68f13c3465e154cede02cb1f04547

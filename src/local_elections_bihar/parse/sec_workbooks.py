@@ -2,7 +2,7 @@
 
 The workbooks under data/raw/sec_documents/ (Mukhiya_2006/, Sarpanch/,
 GPS_GKP_PSS_ZPS/) are typed in Kruti Dev 010, a font that draws Devanagari over
-Latin bytes. Each cell is decoded with year2011.hindi.kruti_text. A cell the
+Latin bytes. Each cell is decoded with common.hindi.kruti_text. A cell the
 decoder refuses keeps its bytes in the row's raw column and reads as null
 rather than as a guess.
 
@@ -17,8 +17,8 @@ from dataclasses import dataclass, field
 
 import xlrd
 
+from local_elections_bihar.common.hindi import kruti_text
 from local_elections_bihar.paths import ROOT
-from local_elections_bihar.year2011.hindi import kruti_text
 
 HEADINGS = {
     "district": re.compile(r"^जिला(?:\s*का\s*नाम\s*[-–:]?|\s*[-–:])\s*(.*)$"),

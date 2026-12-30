@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from local_elections_bihar.linkage.reconcile_2006 import LOCATOR, reconcile
+from local_elections_bihar.check.mukhiya_2006 import LOCATOR, reconcile
 from local_elections_bihar.paths import DATA
 
 
