@@ -90,6 +90,7 @@ verify-2001:
 .PHONY: municipal
 municipal:
 	uv run python -m local_elections_bihar.build.release_municipal
+	uv run python -m local_elections_bihar.linkage.municipal_ward
 
 .PHONY: year-first
 OUT ?= dist/year-first

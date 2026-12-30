@@ -13,9 +13,11 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 from bs4 import BeautifulSoup
 
+from local_elections_bihar.paths import CHECKS
+
 RAW = Path("data/raw/audit_sources/2021/reservation_check")
 RELEASE = Path("data/release/2021")
-OUT = RELEASE / "reservation_check"
+OUT = CHECKS / "reservations_2021"
 INPUTS = {
     name: RELEASE / f"{name}.parquet"
     for name in ["seats", "candidates", "term_feed_winners", "term_feed_reservations"]

@@ -186,7 +186,7 @@ def main():
         "--raw", type=Path, default=Path("data/raw/2021/portal_snapshot_2026")
     )
     parser.add_argument(
-        "--out", type=Path, default=Path("data/release/2021/affidavits")
+        "--out", type=Path, default=Path("data/release/other_sources/affidavits_2021")
     )
     parser.add_argument("--districts", type=int, nargs="+", default=[33])
     parser.add_argument("--workers", type=int, default=3)

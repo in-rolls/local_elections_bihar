@@ -1,7 +1,7 @@
 # Gaya Mukhiya, 2011: supporting source transcriptions
 
 For the main 2011 winner data, use
-[`2011/winners.parquet`](../winners.parquet).
+[`2011/winners.parquet`](../../2011/winners.parquet).
 It already includes Gaya's 338 PDF winner records.
 
 The workbook supplies GP and block labels directly. The runner-up file now links
@@ -66,7 +66,7 @@ outcomes. The district table retains repeated literal GP labels with flags.
 import pyarrow.parquet as pq
 
 winners = pq.read_table(
-    "data/release/2011/gaya_mukhiya/spreadsheet_winner_records.parquet"
+    "data/release/other_sources/gaya_mukhiya_2011/spreadsheet_winner_records.parquet"
 )
 print(winners.select(["block", "panchayat_raw", "candidate_name", "age"]).to_pandas())
 ```

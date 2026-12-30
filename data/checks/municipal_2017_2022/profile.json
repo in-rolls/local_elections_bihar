@@ -15,10 +15,5 @@
   },
   "tcpd_candidates": 1008,
   "reservation_conflicts": 2,
-  "tcpd_winner_differences": 2,
-  "post_quota_open_transitions": 0,
-  "reservation_transitions": {
-    "0->0": 39,
-    "1->1": 36
-  }
+  "tcpd_winner_differences": 2
 }

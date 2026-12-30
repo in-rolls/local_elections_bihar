@@ -7,6 +7,7 @@ import pytest
 from local_elections_bihar.build import release_municipal as build
 from local_elections_bihar.collect import sec_ulb_winners_2017 as source_2017
 from local_elections_bihar.common import municipal
+from local_elections_bihar.linkage import municipal_ward
 from local_elections_bihar.parse import sec_ulb_winners_2017
 from local_elections_bihar.paths import RELEASE
 
@@ -14,6 +15,7 @@ from local_elections_bihar.paths import RELEASE
 def test_complete_offline_build_and_source_conflicts(tmp_path):
     release, checks = tmp_path / "release", tmp_path / "checks"
     build.build(release, checks)
+    municipal_ward.build(release)
     rows = []
     for year in (2017, 2022):
         winners = pq.read_table(release / f"{year}/winners.parquet")
@@ -33,7 +35,7 @@ def test_complete_offline_build_and_source_conflicts(tmp_path):
     assert all("not_election_age" in r["age_reference"] for r in later)
     candidates = pq.read_table(release / "2017/candidates.parquet")
     assert candidates.num_rows == 1008
-    links = pq.read_table(release / "linkage" / build.LINK).to_pylist()
+    links = pq.read_table(release / "linkage" / municipal_ward.LINK).to_pylist()
     assert len(links) == 75
     assert all(r["category_from"] == r["category_to"] for r in links)
     assert all(r["women_reserved_from"] == r["women_reserved_to"] for r in links)

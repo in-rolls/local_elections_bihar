@@ -213,17 +213,17 @@ def report(data):
             )
         )
     for name, year, outcome in [
-        ("gaya_mukhiya/spreadsheet_winner_records", 2011, "winner"),
-        ("winners", 2011, "winner"),
-        ("gaya_mukhiya/runner_up_records", 2011, "runner"),
+        ("other_sources/gaya_mukhiya_2011/spreadsheet_winner_records", 2011, "winner"),
+        ("2011/winners", 2011, "winner"),
+        ("other_sources/gaya_mukhiya_2011/runner_up_records", 2011, "runner"),
     ]:
-        df = read(f"release/2011/{name}.parquet")
+        df = read(f"release/{name}.parquet")
         if df["election_year"].unique().to_list() != [year]:
             raise ValueError(f"Update coverage classification for changed {name} year")
         reserved = present(df, "reserved_raw")
         row = dict.fromkeys(DESCRIPTIONS)
         row.update(
-            collection="2011_" + name.replace("/", "_"),
+            collection=name.removeprefix("other_sources/").replace("/", "_"),
             election_year=year,
             event="2011_general_source_claim" if year else "undated_source_claim",
             office="mukhiya",
@@ -236,7 +236,7 @@ def report(data):
             cross_general_election_link_status="not_established",
         )
         rows.append(row)
-    path = "release/2011/khajuria_judgment/candidates.csv"
+    path = "release/other_sources/khajuria_judgment_2011/candidates.csv"
     court = pl.read_csv(data / path)
     inputs[path] = {
         "sha256": sha256(data / path),
@@ -422,12 +422,13 @@ def published_files(data):
         "release/2017/winners.parquet": "Patna ward winner",
         "release/2022/winners.parquet": "Patna ward winner",
     }
+    extra = data / "release/other_sources"
     paths = sorted(
         [
             *data.glob("release/[0-9]*/*.parquet"),
-            data / "release/2016/winner_list/winner_list_records.parquet",
-            data / "release/2011/gaya_mukhiya/spreadsheet_winner_records.parquet",
-            data / "release/2011/gaya_mukhiya/runner_up_records.parquet",
+            extra / "sec_winner_list_2016/winner_list_records.parquet",
+            extra / "gaya_mukhiya_2011/spreadsheet_winner_records.parquet",
+            extra / "gaya_mukhiya_2011/runner_up_records.parquet",
             *data.glob("release/linkage/*.parquet"),
         ]
     )

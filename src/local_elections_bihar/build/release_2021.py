@@ -9,7 +9,7 @@ from pathlib import Path
 import polars as pl
 import pyarrow.parquet as pq
 
-from local_elections_bihar.build.schema_2021 import TABLES
+from local_elections_bihar.build.schema_2021 import OFFICES, TABLES
 from local_elections_bihar.common.schema import dictionary_rows, polars_schema
 from local_elections_bihar.common.sec_portal import completed_bytes
 from local_elections_bihar.parse.sec_portal_2021 import (
@@ -23,22 +23,26 @@ from local_elections_bihar.parse.sec_portal_2021 import (
 from local_elections_bihar.paths import PACKAGE
 
 
+def validated(name, rows):
+    """Rows of one table with the office named, checked against its schema."""
+    schema = polars_schema(TABLES[name])
+    return TABLES[name].validate(
+        pl.DataFrame(
+            [
+                {c: r.get(c) for c in schema} | {"office": OFFICES[r["post_id"]]}
+                for r in rows
+            ],
+            schema=schema,
+            orient="row",
+        ),
+        lazy=True,
+    )
+
+
 def write_tables(out, tables):
     out.mkdir(parents=True, exist_ok=True)
-    frames = {}
     # Validate every table before writing any, so a failure leaves no partial release.
-    for name, model in TABLES.items():
-        schema = polars_schema(model)
-        rows = tables.pop(name)
-        frames[name] = model.validate(
-            pl.DataFrame(
-                [{c: r.get(c) for c in schema} for r in rows],
-                schema=schema,
-                orient="row",
-            ),
-            lazy=True,
-        )
-        del rows
+    frames = {name: validated(name, tables.pop(name)) for name in TABLES}
     files = []
     for name, model in TABLES.items():
         df = frames[name]
@@ -74,6 +78,11 @@ def verify(out):
         df = TABLES[path.stem].validate(pl.read_parquet(path), lazy=True)
         if df.height != info["rows"]:
             raise ValueError(f"Row count differs from manifest: {path}")
+        if not df["office"].equals(
+            df["post_id"].replace_strict(OFFICES, return_dtype=pl.String),
+            check_names=False,
+        ):
+            raise ValueError(f"Office differs from post_id: {path}")
     files = {info["path"] for info in manifest["files"]}
     if files != {f"{name}.parquet" for name in TABLES}:
         raise ValueError("Release files differ from the declared tables")

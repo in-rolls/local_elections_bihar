@@ -8,8 +8,8 @@ offices, subsequent by-elections, partial 2001, 2006 and 2011 collections, and
 Patna Municipal Corporation wards in 2017 and 2022.
 
 Each election year has a folder, `data/release/<year>/`, holding one table per kind of
-record: `seats`, `candidates`, `winners`, `reservations`. Office is a column
-(`post_id` in 2021). Subfolders hold extra sources for the same election.
+record: `seats`, `candidates`, `winners`, `reservations`. Office is a column. The
+[guide to the released tables](data/release/README.md) shows what each year covers.
 Files that moved in December 2026 are listed, old path to new, in
 [data/relocations.csv](data/relocations.csv).
 
@@ -28,12 +28,9 @@ The list is generated from the published files by `make data-summary`.
 | [release/2006/reservations.parquet](data/release/2006/reservations.parquet) | 8,262 | Gram panchayat with its 2006 mukhiya seat reservation, from M. R. Sharan's research file |
 | [release/2006/seats.parquet](data/release/2006/seats.parquet) | 209,523 | Seat in the election frame |
 | [release/2006/winners.parquet](data/release/2006/winners.parquet) | 14,514 | 2006 mukhiya or sarpanch winner with the SEC's profile (age, education, category, income) |
-| [release/2011/gaya_mukhiya/runner_up_records.parquet](data/release/2011/gaya_mukhiya/runner_up_records.parquet) | 337 | Gaya Mukhiya runner-up with GP linked from the companion winner PDF |
-| [release/2011/gaya_mukhiya/spreadsheet_winner_records.parquet](data/release/2011/gaya_mukhiya/spreadsheet_winner_records.parquet) | 330 | Gaya Mukhiya winner with GP and block (Excel) |
 | [release/2011/winners.parquet](data/release/2011/winners.parquet) | 3,973 | Mukhiya winner reported in a 2011 district PDF (23 districts, including Gaya) |
 | [release/2016/candidates.parquet](data/release/2016/candidates.parquet) | 644,865 | Candidate record |
 | [release/2016/seats.parquet](data/release/2016/seats.parquet) | 258,095 | Seat in the election frame |
-| [release/2016/winner_list/winner_list_records.parquet](data/release/2016/winner_list/winner_list_records.parquet) | 1,682 | Mukhiya winner row from the SEC winner list for a block with a no-record or no-winner seat |
 | [release/2016/winners.parquet](data/release/2016/winners.parquet) | 210,717 | Winner record, with determination basis |
 | [release/2017/candidates.parquet](data/release/2017/candidates.parquet) | 1,008 | Patna ward candidate, from TCPD-CASI |
 | [release/2017/winners.parquet](data/release/2017/winners.parquet) | 75 | Patna ward winner |
@@ -54,10 +51,13 @@ The list is generated from the published files by `make data-summary`.
 | [release/linkage/mukhiya_2016_2021.parquet](data/release/linkage/mukhiya_2016_2021.parquet) | 7,945 | 2016 Mukhiya seat linked to its 2021 seat by name |
 | [release/linkage/municipal_corporation_ward_2017_2022.parquet](data/release/linkage/municipal_corporation_ward_2017_2022.parquet) | 75 | Patna ward label in 2017 and 2022; not proof of unchanged boundaries |
 | [release/linkage/place_transliterations.parquet](data/release/linkage/place_transliterations.parquet) | 11,240 | Romanization of a Devanagari GP name |
+| [release/other_sources/gaya_mukhiya_2011/runner_up_records.parquet](data/release/other_sources/gaya_mukhiya_2011/runner_up_records.parquet) | 337 | Gaya Mukhiya runner-up with GP linked from the companion winner PDF |
+| [release/other_sources/gaya_mukhiya_2011/spreadsheet_winner_records.parquet](data/release/other_sources/gaya_mukhiya_2011/spreadsheet_winner_records.parquet) | 330 | Gaya Mukhiya winner with GP and block (Excel) |
+| [release/other_sources/sec_winner_list_2016/winner_list_records.parquet](data/release/other_sources/sec_winner_list_2016/winner_list_records.parquet) | 1,682 | Mukhiya winner row from the SEC winner list for a block with a no-record or no-winner seat |
 
 <!-- datasets:end -->
 
-The [Khajuria judgment transcription](data/release/2011/khajuria_judgment/) supplies eleven
+The [Khajuria judgment transcription](data/release/other_sources/khajuria_judgment_2011/) supplies eleven
 candidates and their votes for one 2011 contest. Its CSV is the manually reviewed
 input, with source references in its manifest.
 
@@ -67,14 +67,14 @@ Every published row has district, block, GP and winner name. Exact content
 repeats and records with unresolved locations are excluded; other repeated seat
 labels remain flagged.
 
-The [Gaya files](data/release/2011/gaya_mukhiya/) add workbook winners with GP labels and
+The [Gaya files](data/release/other_sources/gaya_mukhiya_2011/) add workbook winners with GP labels and
 runner-up records whose GP labels are **inferred from the companion winner PDF**.
 The runner links require matching serials, blocks and exact reservation text
 throughout both reports, with corroborating GP headings. Each row records the
 link basis and its sources. Workbook and PDF winner claims remain separate.
 
-The [2021 reservation comparison](data/release/2021/reservation_check/) retains supporting
-records and unresolved differences. Existing [affidavit work](data/release/2021/affidavits/README.md)
+The [2021 reservation comparison](data/checks/reservations_2021/) retains supporting
+records and unresolved differences. Existing [affidavit work](data/release/other_sources/affidavits_2021/README.md)
 is separate; further collection and extraction are deferred.
 
 ## Columns and limitations
@@ -93,7 +93,7 @@ not zero, male, unreserved or an inferred winner.
 - **2016:** Election-specific reservation labels are available. Some source
   geography codes identify multiple seats; ambiguity is retained in the tables.
   405 Mukhiya seats have no results record, and the rows of 41 others name no
-  winner. The SEC's [winner list](data/release/2016/winner_list/README.md) fills 8 of
+  winner. The SEC's [winner list](data/release/other_sources/sec_winner_list_2016/README.md) fills 8 of
   the 405 and gives evidence for reviewing the 41; it is kept separate from
   `winners.parquet`.
 - **2021:** Election results and undated current-term feeds are distinct.

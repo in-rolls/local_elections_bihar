@@ -1,4 +1,4 @@
-# Mukhiya seat links across elections
+# Seat links across elections
 
 Research crosswalks between Mukhiya seats of the 2011, 2016 and 2021 general
 elections, and between the two sources for 2006. A link states that two GP names
@@ -11,6 +11,7 @@ establish that boundaries are unchanged, and it is not an official identifier.
 | `mukhiya_2011_2016.parquet` | 2011 winner record linked to a 2016 seat | `record_id_2011` and the 2016 key, each unique |
 | `mukhiya_2006_2016.parquet` | GP of M. R. Sharan's 2006 reservation file linked to a 2016 seat | `ugp` and the 2016 key, each unique |
 | `mukhiya_2006_sharan.parquet` | GP of M. R. Sharan's 2006 reservation file linked to the GP of a 2006 mukhiya seat | `ugp` and `district, block, gram_panchayat`, each unique |
+| `municipal_corporation_ward_2017_2022.parquet` | Patna ward label in 2017 and 2022, with both reservations; the label matches, but the boundary was not checked | `ward_id` |
 | `place_transliterations.parquet` | Devanagari GP name and its romanization | `native` |
 
 Join `mukhiya_2016_2021` to `release/2016/seats.parquet` on the 2016 key, and to the 2021

@@ -242,7 +242,7 @@
     }
   ],
   "code_sha256": {
-    "build/release_municipal.py": "3fb04d49597499c254dbeefd243be1e957cac743ea8d155afcb1607a8912819f",
+    "build/release_municipal.py": "ac4f457510bba80e9cbd7a6efa085c4ef0cb134a87bb2d4c5f1aa235147a65d5",
     "build/municipal_columns.csv": "e370fd5aa5ff92da8b6c1beb6ad175faaf69d4d634663250794607e971012672",
     "common/municipal.py": "049bbb2354c5b73253dde85163c41c394ed23f1f486e478decec8ddc908be8e9",
     "parse/sec_ulb_winners_2017.py": "2aff5b9d89c7a3ab24e2b87a2c0307f52429c62ab7e6433c589bc5c30428fc4c",

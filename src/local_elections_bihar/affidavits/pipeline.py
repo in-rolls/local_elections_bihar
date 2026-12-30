@@ -32,7 +32,7 @@ LOCAL = threading.local()
 KEY = ["district_id", "block_id", "panchayat_id", "candidate_serial"]
 ROOT = Path("data/raw/2021/affidavits")
 CACHE_ROOT = Path("data/build/2021/affidavits")
-AFFIDAVITS = Path("data/release/2021/affidavits")
+AFFIDAVITS = Path("data/release/other_sources/affidavits_2021")
 MIN_FREE_BYTES = 5 * 1024**3
 
 

@@ -426,7 +426,7 @@
     "path": "data/manual/PROVENANCE.json",
     "election_year": 2011,
     "basis": "Maintainer-confirmed 2011; prior-election columns refer to 2001/2006; historical 2011 collection",
-    "sha256": "4c303f2018c353dc3173d4d75c52aefd69976f2117d27b2115847f8ba120fb88"
+    "sha256": "ac39741baad7daf213b9c4b2c16e38e15ad1bf6393f2794fae0d38b52e3dc507"
   },
   "sources": {
     "winners": {

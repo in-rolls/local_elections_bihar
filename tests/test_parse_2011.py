@@ -12,7 +12,7 @@ from local_elections_bihar.build import gaya_2011
 from local_elections_bihar.common.hindi import cell_text, kruti_text, logical_text
 from local_elections_bihar.parse import gaya_2011 as p
 
-PILOT = Path("data/release/2011/gaya_mukhiya")
+PILOT = Path("data/release/other_sources/gaya_mukhiya_2011")
 REVIEW = Path("tests/fixtures/2011/gaya_visual_review.csv")
 
 

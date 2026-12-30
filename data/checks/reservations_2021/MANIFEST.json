@@ -7,10 +7,10 @@
     "candidate_serial"
   ],
   "inputs": {
-    "data/release/2021/seats.parquet": "690f4e18e5e73558bb578f539b1c957c09dd17469b49726f69961c636b3d1fab",
-    "data/release/2021/candidates.parquet": "e5679156c18bd8ae44d8983484f27fac26fcda1d658d17bf1aff67a8c14f5768",
-    "data/release/2021/term_feed_winners.parquet": "3c1044399c66b6d5965302117f7b1b7d525aac1def93e0543a33190d9bd95cb6",
-    "data/release/2021/term_feed_reservations.parquet": "45341aeecf7157e8028e4d96275d2f62b596da0d36190d6cbb4012c30347c142"
+    "data/release/2021/seats.parquet": "5ea73d77efcc54b4c5b600657c6fc43d275af2d9dbc967e5f1a4bfd80c27c7cc",
+    "data/release/2021/candidates.parquet": "d8bbe1a4b65bb3d512bb249747dd16bb8d5eaa81bf7e6e979c43d2f172c22d95",
+    "data/release/2021/term_feed_winners.parquet": "af0376186d3a739f07d202c7855eedc3c48836f01a88c5099a0dad2d80089b69",
+    "data/release/2021/term_feed_reservations.parquet": "97287ae014864ffb3b0a10a9cc076d78687be763e4a71468b50f5d6f2bff772b"
   },
   "receipts": {
     "data/raw/2021/reservation_check/btnFilter.jsonl.gz": "d4666f0dd1674cf8a919d990a7016e3c5b9c3e5d76b84abad95433f0b206a8c8",

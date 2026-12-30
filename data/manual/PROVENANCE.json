@@ -173,22 +173,22 @@
             "--raw",
             "{data}/raw/2011/reports",
             "--out",
-            "{data}/release/2011/gaya_mukhiya"
+            "{data}/release/other_sources/gaya_mukhiya_2011"
           ],
           "produces": [
-            "release/2011/gaya_mukhiya/spreadsheet_winner_records.parquet",
-            "release/2011/gaya_mukhiya/runner_up_records.parquet"
+            "release/other_sources/gaya_mukhiya_2011/spreadsheet_winner_records.parquet",
+            "release/other_sources/gaya_mukhiya_2011/runner_up_records.parquet"
           ]
         }
       ],
       "outputs": [
         "release/2011/winners.parquet",
-        "release/2011/gaya_mukhiya/spreadsheet_winner_records.parquet",
-        "release/2011/gaya_mukhiya/runner_up_records.parquet"
+        "release/other_sources/gaya_mukhiya_2011/spreadsheet_winner_records.parquet",
+        "release/other_sources/gaya_mukhiya_2011/runner_up_records.parquet"
       ],
       "manifests": [
         "release/2011/MANIFEST.json",
-        "release/2011/gaya_mukhiya/MANIFEST.json"
+        "release/other_sources/gaya_mukhiya_2011/MANIFEST.json"
       ]
     },
     "2016": {

@@ -19,6 +19,14 @@ POSTS = {
     5: "Panchayat samiti member",
     6: "Zila parishad member",
 }
+OFFICES = {
+    1: "ward_member",
+    2: "panch",
+    3: "mukhiya",
+    4: "sarpanch",
+    5: "panchayat_samiti_member",
+    6: "zila_parishad_member",
+}
 # *_woman: 1 woman, 0 man; null for other, unstated or unlisted (NAMING.md)
 WOMAN = [0, 1]
 SEAT_STATUS = [
@@ -38,8 +46,16 @@ MATCH_METHODS = [
 WINNER_BASIS = ["result_flag", "sole_candidate"]
 
 
+def office_field():
+    return field(
+        "Office elected, named as in the 2016 tables; from post_id.",
+        isin=list(OFFICES.values()),
+    )
+
+
 class Seat(pa.DataFrameModel):
     post_id: pl.Int8 = field("SEC post ID; see POSTS.", isin=list(POSTS))
+    office: pl.Utf8 = office_field()
     district_id: pl.Int32 = field("SEC district ID.", ge=1, le=38)
     block_id: pl.Int32 = nullable("SEC block ID; null for zila parishad seats.")
     panchayat_id: pl.Int64 = nullable(
@@ -89,6 +105,7 @@ PROVENANCE = {
 
 class Candidate(pa.DataFrameModel):
     post_id: pl.Int8 = field("SEC post ID.", isin=list(POSTS))
+    office: pl.Utf8 = office_field()
     unit_id: pl.Utf8 = field("Seat key; joins to seats.")
     in_candidate_list: pl.Boolean = field(
         "Listed in the candidate list; false for candidates named only in results, "
@@ -135,6 +152,7 @@ class Candidate(pa.DataFrameModel):
 
 class ResultRow(pa.DataFrameModel):
     post_id: pl.Int8 = field("SEC post ID.", isin=list(POSTS))
+    office: pl.Utf8 = office_field()
     unit_id: pl.Utf8 = field("Seat key; joins to seats.")
     result_record_id: pl.Int64 = field("SlNo, the portal's result record number.")
     post_name: pl.Utf8 = field("PostName, verbatim.")
@@ -169,6 +187,7 @@ class ResultRow(pa.DataFrameModel):
 
 class Winner(pa.DataFrameModel):
     post_id: pl.Int8 = field("SEC post ID.", isin=list(POSTS))
+    office: pl.Utf8 = office_field()
     unit_id: pl.Utf8 = field("Seat key; joins to seats.")
     winner_basis: pl.Utf8 = field(
         "result_flag (IsWin) or sole_candidate (one candidate, no results; "
@@ -195,6 +214,7 @@ class Winner(pa.DataFrameModel):
 
 class CurrentWinner(pa.DataFrameModel):
     post_id: pl.Int8 = field("SEC post ID.", isin=list(POSTS))
+    office: pl.Utf8 = office_field()
     unit_id: pl.Utf8 = nullable(
         "Matched seat key; null if the seat is not in the frame."
     )
@@ -234,6 +254,7 @@ class CurrentWinner(pa.DataFrameModel):
 
 class CurrentReservation(pa.DataFrameModel):
     post_id: pl.Int8 = field("SEC post ID.", isin=list(POSTS))
+    office: pl.Utf8 = office_field()
     unit_id: pl.Utf8 = nullable(
         "Matched seat key; null if the seat is not in the frame."
     )

@@ -20,9 +20,10 @@ name from step to step, so everything about the 2017 municipal winner lists is i
 - **A source too big for one file** becomes a folder: `collect/sec_portal_2021/`.
 - **Tools that serve many sources** are named for the tool: `collect/wayback.py`.
 - `build/` also holds the table schemas, the fetch log and the README tables.
-  `build/release_municipal.py` covers 2017 and 2022 together because it compares them.
-- `build/gaya_2011.py` and `build/winner_list_2016.py` write extra datasets kept in a
-  subfolder of their year.
+  `build/release_municipal.py` covers 2017 and 2022 together because it reports
+  conflicts between them.
+- `build/gaya_2011.py` and `build/winner_list_2016.py` write second sources to
+  `data/release/other_sources/`.
 - `parse/sec_rosters_2016.py` is the exception that writes: its table is an uncommitted
   input to `check/audit_2016.py`, saved under `.cache/`.
 - `affidavits/` is earlier, separate work and does not follow this layout.

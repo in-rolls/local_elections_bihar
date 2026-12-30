@@ -1,15 +1,14 @@
-"""Write the municipal ward tables: release/2017/, release/2022/ and their link.
+"""Write the municipal ward tables: release/2017/ and release/2022/.
 
     python -m local_elections_bihar.build.release_municipal
 
-One builder covers both years because the ward link and the conflict report
-compare them. Only Patna has been collected.
+One builder covers both years because the conflict report compares them. Only
+Patna has been collected.
 """
 
 import argparse
 import csv
 import json
-from collections import Counter
 from pathlib import Path
 
 import pyarrow as pa
@@ -31,7 +30,6 @@ from local_elections_bihar.paths import CHECKS, DATA, PACKAGE, RELEASE
 ROSTER = DATA / "manual" / "sec_ulb_reservations_2017" / "patna.csv"
 TCPD = Path("../local_elections/data/reference/tcpd/tcpd_casi_ulb_v1.1.csv")
 OUT_CHECKS = CHECKS / "municipal_2017_2022"
-LINK = "municipal_corporation_ward_2017_2022.parquet"
 COLUMNS = PACKAGE / "build" / "municipal_columns.csv"
 CODE = [
     "build/release_municipal.py",
@@ -116,31 +114,12 @@ def build(
                         "tcpd_value": other[field],
                     }
                 )
-    transitions = [
-        {
-            "ward_id": r["ward_id"],
-            "year_from": 2017,
-            "year_to": 2022,
-            "women_reserved_from": by_ward[r["ward_id"]]["is_women_reserved"],
-            "women_reserved_to": r["is_women_reserved"],
-            "category_from": by_ward[r["ward_id"]]["reservation_category"],
-            "category_to": r["reservation_category"],
-            "ward_label_link_basis": "2017_22abc_labels_and_2022_ui_aliases_73_74_75",
-            "boundary_equivalence_verified": False,
-            "post_quota_open_transition": by_ward[r["ward_id"]]["is_women_reserved"]
-            and not r["is_women_reserved"],
-        }
-        for r in second
-    ]
     write_year(
         release / "2017",
         {"winners": first, "candidates": candidates},
         2017,
     )
     write_year(release / "2022", {"winners": second}, 2022)
-    links = release / "linkage"
-    links.mkdir(parents=True, exist_ok=True)
-    pq.write_table(pa.Table.from_pylist(transitions), links / LINK)
     checks_out.mkdir(parents=True, exist_ok=True)
     (checks_out / "source_conflicts.json").write_text(
         json.dumps(
@@ -180,15 +159,6 @@ def build(
         tcpd_candidates=len(candidates),
         reservation_conflicts=len(conflicts),
         tcpd_winner_differences=len(checks),
-        post_quota_open_transitions=sum(
-            r["post_quota_open_transition"] for r in transitions
-        ),
-        reservation_transitions=dict(
-            Counter(
-                f"{int(r['women_reserved_from'])}->{int(r['women_reserved_to'])}"
-                for r in transitions
-            )
-        ),
     )
     (checks_out / "profile.json").write_text(json.dumps(profile, indent=2) + "\n")
     print(json.dumps(profile, indent=2))

@@ -1,4 +1,4 @@
-"""Write data/release/2016/winner_list/ and compare it with the 2016 release."""
+"""Write other_sources/sec_winner_list_2016/; compare it with the 2016 release."""
 
 import argparse
 import csv
@@ -222,7 +222,9 @@ def main():
         "--seats", type=Path, default=Path("data/release/2016/seats.parquet")
     )
     parser.add_argument(
-        "--out", type=Path, default=Path("data/release/2016/winner_list")
+        "--out",
+        type=Path,
+        default=Path("data/release/other_sources/sec_winner_list_2016"),
     )
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()

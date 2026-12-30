@@ -1,4 +1,4 @@
-"""Write data/release/2011/gaya_mukhiya/: workbook winners and runners-up."""
+"""Write other_sources/gaya_mukhiya_2011/: workbook winners and runners-up."""
 
 import argparse
 import collections
@@ -238,7 +238,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw", type=Path, default=ROOT)
     parser.add_argument(
-        "--out", type=Path, default=Path("data/release/2011/gaya_mukhiya")
+        "--out", type=Path, default=Path("data/release/other_sources/gaya_mukhiya_2011")
     )
     args = parser.parse_args()
     build(args.raw, args.out)

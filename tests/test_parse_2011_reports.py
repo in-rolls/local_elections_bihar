@@ -103,7 +103,7 @@ def test_district_records_and_visual_transcription():
     assert repaired["reserved_raw"] == "पिछडा वर्ग अन् य"
     assert (repaired["reserved_caste"], repaired["reserved_woman"]) == ("BC", 0)
     runners = pq.read_table(
-        "data/release/2011/gaya_mukhiya/runner_up_records.parquet"
+        "data/release/other_sources/gaya_mukhiya_2011/runner_up_records.parquet"
     ).to_pylist()
     by_id = {r["record_id"]: r for r in rows}
     for runner in runners:
@@ -130,8 +130,8 @@ def test_district_records_and_visual_transcription():
 
 
 def test_output_receipts_and_dated_contest():
-    court = Path("data/release/2011/khajuria_judgment")
-    for directory in [OUT, Path("data/release/2011/gaya_mukhiya")]:
+    court = Path("data/release/other_sources/khajuria_judgment_2011")
+    for directory in [OUT, Path("data/release/other_sources/gaya_mukhiya_2011")]:
         manifest = json.loads((directory / "MANIFEST.json").read_text())
         assignment = manifest["year_assignment"]
         evidence = Path(assignment["path"])
