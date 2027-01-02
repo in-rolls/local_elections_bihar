@@ -21,30 +21,30 @@ boundary change.
 
 | Official 2006 endpoint | All roster entries | With a state 2016 link | With a former pooled 2016 link |
 | --- | ---: | ---: | ---: |
-| One return with district, block, and panchayat | 7,010 | 6,936 | 6,516 |
+| One return with district, block, and panchayat | 7,021 | 6,948 | 6,524 |
 | One return with block missing | 81 | 81 | 76 |
 | Several returns at the linked place | 26 | 25 | 24 |
-| No published or reviewed place link | 1,145 | 1,007 | 962 |
-| **Total** | **8,262** | **8,049** | **7,578** |
+| No published or reviewed place link | 1,134 | 1,003 | 954 |
+| **Total** | **8,262** | **8,057** | **7,578** |
 
-Of the 8,013 official returns, 870 have no roster link. Samastipur has 140
+Of the 8,013 official returns, 859 have no roster link. Samastipur has 140
 unlinked research entries, Begusarai 137, and Pashchim Champaran 135. A
 missing link describes the evidence available for the join.
 
 The 2016 state crosswalk links into the commission’s seat frame. The older
 national download kept links only when both endpoints had pooled rows. It
-lacks 519 of today's state links: 244 whose target form reports `no_record`, and
-275 whose target form reports `results`, most of them added when the matcher changed in
-January 2027. 48 of its links are no longer in the state crosswalk. The historical link table
-preserves the exact national row IDs. Of the 6,516 single-return chains in
-that cohort, 6,498 still have a state link to 2016. These counts measure recoverable
+lacks 520 of today's state links: 244 whose target form reports `no_record`, and
+276 whose target form reports `results`, most of them added when the matcher changed in
+January 2027. 41 of its links are no longer in the state crosswalk. The historical link table
+preserves the exact national row IDs. Of the 6,524 single-return chains in
+that cohort, 6,508 still have a state link to 2016. These counts measure recoverable
 endpoints, not match accuracy. [Former pooled edition](https://github.com/in-rolls/local_elections/releases/tag/v0.8.0)
 
 ## Reservation comparison
 
 Only Madhubani’s result notices state the 2006 mukhiya seat reservation.
-Of the **360** roster entries linked to one located return with both labels,
-**349 agree on both fields**. Five differ only on caste, five only on the
+Of the **361** roster entries linked to one located return with both labels,
+**350 agree on both fields**. Five differ only on caste, five only on the
 women’s reservation, and one on both. For example, the official Chikna
 notice prints अनारक्षित (unreserved by caste), while the research file
 records SC. The printed rows and the original Stata flags were checked for
@@ -54,7 +54,7 @@ does not by itself identify which source or name link caused it.
 The twelfth CSV row is Kalapatti. Two official returns share its place key
 and give different women’s reservations. Both are in the official table.
 The disagreement list includes the differing return and marks it
-`repeated_place`. Neither return enters the 360-pair comparison.
+`repeated_place`. Neither return enters the 361-pair comparison.
 
 Four [reviewed links](../../manual/crosswalks/mukhiya_2006_places.csv) correct
 two earlier district-wide proposals. Benipatti’s notices name Arer South on page 28
@@ -84,7 +84,7 @@ printed place and block, independently of the reservation. The
   `district_code, block_code, unit_code` within office `mukhiya`.
   `gp_2016` and `form_status_2016` describe that endpoint.
 - To recover the 7,578-link cohort, join the historical link table to
-  `roster.parquet` on `ugp`. For the 6,435 single-return chains, filter on
+  `roster.parquet` on `ugp`. For the 6,524 single-return chains, filter on
   `official_match` before joining to `official_returns.parquet`.
 
 From the Bihar checkout, rebuild the comparison from the retained state inputs:

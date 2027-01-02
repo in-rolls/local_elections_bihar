@@ -55,12 +55,20 @@ def test_a_roman_numeral_needs_a_numbered_twin():
     }
 
 
+def test_a_roman_numeral_after_a_hyphen_needs_no_twin():
+    assert read("GOVINDPUR-II").numbers == (2,)
+    assert read("RAMPUR-V").numbers == ()
+    assert linked(["गोविन्दपुर 2"], ["GOVINDPUR-II"]) == {"गोविन्दपुर 2": "GOVINDPUR-II"}
+
+
 def test_filler_and_list_serials_come_off():
     assert places.clean("कोरई पं0") == places.clean("ग्राम पंचायत कोरई")
     assert read("पं0 पंडारक").qualifiers == {"west"}
     listed = ["01 महमदा", "02 सराय", "03 बनसोही", "04 बिठुना", "05 शंकरपुर"]
     assert places.prints_serials(listed)
     assert places.clean(listed[0], listed=True) == "महमदा"
+    assert places.clean("लढ29 चौकीहसन", listed=True) == "चौकीहसन"
+    assert places.clean("उ0 भवानीपुर", listed=True) == "उ0 भवानीपुर"
     # alone, a leading number may be the name: Rajasthan has 28 Gb
     assert not places.prints_serials(["28 Gb", "Rampur", "Belwa", "Kurma", "Satha"])
 
@@ -111,12 +119,34 @@ def test_every_spelling_of_a_direction_is_read():
         "west": "West Pashichmi PACHAMAEE Pakshim पशिचमी पश्चमी पंश्चिम पश्विम प0 p0",
         "north": "North utari Utri Uttri उत\u094d\u200dतर उतरी उ0 [N]",
         "south": "South DKSHNI Dchni dachhin DASKHINI DASHIN dsakshin दक्षणी द0",
-        "middle": "Middle Madhay Madhy Madhyavarti मध्य मघ्य",
+        "middle": "Middle Madhay Madhy Madhyavarti (M) मध्य मघ्य मद्य म0",
     }
     for direction, words in spellings.items():
         for word in words.split():
             assert read(f"Sanha {word}").qualifiers == {direction}, word
     assert read("E. Saren").qualifiers == {"east"}
+    for word in ("पशि\u094d च मी", "पश\u094d ि\u25ccचम"):
+        assert read(f"सनहा {word}").qualifiers == {"west"}, word
+
+
+def test_a_qualifier_glued_to_the_name_is_read():
+    read_as = {
+        "ALAMNAGARSOUTH": "south",
+        "Karhiyapurvi": "east",
+        "Chatrauttar": "north",
+        "Badwankala": "kalan",
+        "Jaitpur kla": "kalan",
+        "बड़वानकला": "kalan",
+        "घुसिया कला": "kalan",
+        "मटिहनिया काला": "kalan",
+        "Tiyarakhurd": "khurd",
+        "Samaharkhrud": "khurd",
+    }
+    for name, qualifier in read_as.items():
+        assert read(name).qualifiers == {qualifier}, name
+    assert read("DEORARH KALA KHURD").qualifiers == {"kalan", "khurd"}
+    for name in "CHAKLA SHERCHAKLA चकला शेरचकला सकला कलानौर कलापट्टी".split():
+        assert read(name).qualifiers == set(), name
 
 
 def test_names_that_only_resemble_a_direction_are_left_alone():

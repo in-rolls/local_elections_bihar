@@ -45,9 +45,9 @@ The list is generated from the published files by `make data-summary`.
 | [release/2021/term_feed_winners.parquet](data/release/2021/term_feed_winners.parquet) | 247,671 | Undated current-term winner-feed record |
 | [release/2021/winners.parquet](data/release/2021/winners.parquet) | 244,475 | Winner record, with determination basis |
 | [release/2022/winners.parquet](data/release/2022/winners.parquet) | 75 | Patna ward winner |
-| [release/linkage/mukhiya_2006_2016.parquet](data/release/linkage/mukhiya_2006_2016.parquet) | 8,049 | Gram panchayat of Sharan's 2006 file linked by name to its 2016 Mukhiya seat |
-| [release/linkage/mukhiya_2006_sharan.parquet](data/release/linkage/mukhiya_2006_sharan.parquet) | 7,117 | Gram panchayat of Sharan's 2006 file linked by name to a 2006 mukhiya seat's gram panchayat |
-| [release/linkage/mukhiya_2011_2016.parquet](data/release/linkage/mukhiya_2011_2016.parquet) | 3,496 | 2011 Mukhiya winner record linked to its 2016 seat |
+| [release/linkage/mukhiya_2006_2016.parquet](data/release/linkage/mukhiya_2006_2016.parquet) | 8,057 | Gram panchayat of Sharan's 2006 file linked by name to its 2016 Mukhiya seat |
+| [release/linkage/mukhiya_2006_sharan.parquet](data/release/linkage/mukhiya_2006_sharan.parquet) | 7,128 | Gram panchayat of Sharan's 2006 file linked by name to a 2006 mukhiya seat's gram panchayat |
+| [release/linkage/mukhiya_2011_2016.parquet](data/release/linkage/mukhiya_2011_2016.parquet) | 3,507 | 2011 Mukhiya winner record linked to its 2016 seat |
 | [release/linkage/mukhiya_2016_2021.parquet](data/release/linkage/mukhiya_2016_2021.parquet) | 8,008 | 2016 Mukhiya seat linked to its 2021 seat by name |
 | [release/linkage/municipal_corporation_ward_2017_2022.parquet](data/release/linkage/municipal_corporation_ward_2017_2022.parquet) | 75 | Patna ward label in 2017 and 2022; not proof of unchanged boundaries |
 | [release/linkage/place_transliterations.parquet](data/release/linkage/place_transliterations.parquet) | 11,240 | Romanization of a Devanagari GP name |

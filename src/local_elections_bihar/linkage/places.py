@@ -74,6 +74,8 @@ FILLER = re.compile(
 # circle a font prints for a vowel sign without a letter.
 TYPED = (("ॉ", "ाँ"), ("ऑ", "आँ"), ("ॅ", "ँ"), ("ङ", "ड़"), ("◌", ""))
 LEADING_SERIAL = re.compile(r"^\s*\d+\s*[-.)]*\s*")
+# In a numbered list, also a serial with a stray syllable before it: "लढ29 चौकीहसन".
+LISTED_SERIAL = re.compile(r"^\s*[^\d\s]{0,3}0*[1-9]\d*\s*[-.)]*\s*")
 
 
 def clean(name, *, listed=False):
@@ -83,11 +85,17 @@ def clean(name, *, listed=False):
     text = re.sub("[\u200c\u200d]", "", text)
     for typed, meant in TYPED:
         text = text.replace(typed, meant)
-    # Font conversion leaves a gap inside conjuncts: "गम् भीरपुर".
+    # Font conversion prints ि before the letter it follows ("पशि् च मी",
+    # "पश् िचम") and leaves a gap inside conjuncts ("गम् भीरपुर").
+    text = re.sub(rf"ि{VIRAMA}\s*([क-ह])|{VIRAMA}\s*ि\s*([क-ह])", _reorder, text)
     text = re.sub(VIRAMA + r"\s+(?=[\u0915-\u0939])", VIRAMA, text)
     if listed:
-        text = LEADING_SERIAL.sub("", text)
+        text = LISTED_SERIAL.sub("", text)
     return re.sub(r"\s+", " ", FILLER.sub(" ", text)).strip()
+
+
+def _reorder(match):
+    return f"{VIRAMA}{match[1] or match[2]}ि"
 
 
 def prints_serials(names):
@@ -99,9 +107,10 @@ def prints_serials(names):
 
 
 def roman_sections(names):
-    """Names whose ending is a Roman numeral, read as its number. A block that
-    also has the same name with another number, or with none, confirms it; an
-    unconfirmed "V" may be an initial."""
+    """Names whose ending is a Roman numeral, read as its number. Two or more
+    letters after a hyphen ("Govindpur-II") are always one. Otherwise the block
+    must have the same name with another number, or with none: a lone "V" may be
+    an initial."""
     found = {}
     for name in names:
         if match := ROMAN_END.match(name):
@@ -115,7 +124,11 @@ def roman_sections(names):
         ):
             base, number = digits[1].strip(), int(digits[2])
         bases.setdefault(base, set()).add(number)
-    return {n: v for n, v in found.items() if bases[v[0]] - {v[1]}}
+    return {
+        n: v
+        for n, v in found.items()
+        if bases[v[0]] - {v[1]} or re.search(r"-\s*[ivx]{2,}\s*$", n)
+    }
 
 
 def numbers(text):

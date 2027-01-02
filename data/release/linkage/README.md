@@ -40,10 +40,12 @@ scripts. Each link follows the same steps:
 2. **Set filler aside.** "Gram panchayat", a closing पं0, and the serial a list prints
    before every name.
 3. **Put both names in one form.** One set of digits, one script by a fixed letter table,
-   and the sources' typing habits (ॉ for ाँ, ङ for ड़). A closing Roman numeral counts as
-   a number only if the block has the same name with another number, or with none.
+   and the sources' typing habits (ॉ for ाँ, ङ for ड़, a vowel sign printed before its
+   letter). A closing Roman numeral of two or more letters after a hyphen is a number.
+   Any other counts only if the block has the same name with another number, or with none.
 4. **Compare numbers and qualifiers exactly.** `Dariyapur-1` never meets `दरियापुर-2`,
-   north never meets south, and Kalan never meets Khurd.
+   north never meets south, and Kalan never meets Khurd. They are read when glued to the
+   name (`ALAMNAGARSOUTH`, `Tiyarakhurd`) or shortened (म0, `kla`).
 5. **Score the spelling.** Each letter change costs what it is worth in official
    Hindi–English name pairs: v/w or a dropped "a" costs little, k/r a lot. Every matching
    letter adds evidence, so short names need a closer match.
@@ -83,9 +85,9 @@ right link should therefore carry the same caste and women's reservation.
 | --- | --- | ---: | ---: |
 | 2016–2021 | Reservation in the other year, 7,765 councils | 97.3% | 24.4% |
 | 2016–2021, `name` links | Ward count in the other year | 97.4% | 16.2% |
-| 2006–2016 and 2011–2016 | Women's reservation in 2006 and 2011, 2,350 councils | 98.2% | 50.0% |
-| 2006–2016 and 2011–2016 | Caste reservation in 2006 and 2011, 2,697 councils | 98.2% | 54.7% |
-| 2006, both sources | Caste and women's reservation, 360 Madhubani councils | 96.9% | 25.9% |
+| 2006–2016 and 2011–2016 | Women's reservation in 2006 and 2011, 2,362 councils | 98.2% | 50.0% |
+| 2006–2016 and 2011–2016 | Caste reservation in 2006 and 2011, 2,707 councils | 98.2% | 54.7% |
+| 2006, both sources | Caste and women's reservation, 361 Madhubani councils | 97.0% | 25.9% |
 
 These shares are not error rates. A right link can disagree because a source is wrong or
 the seat changed.
@@ -104,9 +106,9 @@ checks. `make verify-linkage` re-checks hashes and one-to-one keys.
 
 - **2016–2021:** 392 of 8,400 2016 seats and 59 of 8,067 2021 seats. Two 2016 seats whose
   form code names two councils (Siwan, Ziradei 10) are excluded.
-- **2011–2016:** 233 of 3,729 records. Records with repeated seat labels are excluded.
-- **2006–2016:** 213 of Sharan's 8,262 councils.
-- **2006, both sources:** 1,145 of Sharan's 8,262 councils. The 2006 workbooks are short in
+- **2011–2016:** 222 of 3,729 records. Records with repeated seat labels are excluded.
+- **2006–2016:** 205 of Sharan's 8,262 councils.
+- **2006, both sources:** 1,134 of Sharan's 8,262 councils. The 2006 workbooks are short in
   some districts (Begusarai prints 107 seats against Sharan's 217).
 
 Unlinked rows are absent from the files, not matched to a null.

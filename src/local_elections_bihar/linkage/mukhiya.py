@@ -69,10 +69,15 @@ DISTRICTS_2011 = {
     "SIWAN": "16",
     "W.CHAMPARAN": "01",
 }
-# Twin villages are distinguished by these; "Kalan" is not "Khurd".
+# Twin villages are distinguished by these; "Kalan" is not "Khurd". Sources glue
+# them to the name ("Badwankala", "Tiyarakhurd") and shorten Kalan to Kala, Kla.
+# Chakla is a word of its own.
+# The Devanagari patterns avoid \b, which Python does not see after a vowel sign.
 TWINS = {
-    "kalan": r"\bkal[ae]?n\b|\bkalaan\b|कलां|कला\b",
-    "khurd": r"\bkhurd\b|\bkhurad\b|ख[ुू]र्द",
+    "kalan": r"\bkal[ae]?n\b|\bkalaan\b|(?<=[a-z]{3})(?<!cha)\s?k(?:al|l)a\s*$"
+    r"|(?<=[a-z]{3}\s)kala\b"
+    r"|(?:\s|(?<=[\u0900-\u097f]{2})(?<!च))कला[ंँ]?(?![\u0900-\u097f])|\sकाला\s*$",
+    "khurd": r"kh(?:ur|ura|ru)dh?\b|ख[ुू]?र्द",
     "buzurg": r"\bbuzurg\b|\bbujurg\b|ब[ुू](?:ज़?[ुू]र्|र्ज[ुू]?)ग",
 }
 # Sharan's file names its districts in English; the 2006 workbooks in Hindi.
@@ -162,34 +167,44 @@ DISTRICT_CODES_SHARAN = {
 # abbreviation (उ0). Each side's word is read into the key and taken out of the
 # name, so the rest of the name is compared like with like.
 COMPASS_ENGLISH = {
-    "east": r"\beast[i]?\b|\bpoorav\b|[\[(]\s*e\s*[\])]|^e\.\s",
+    "east": r"\beast(?:i|ri)?\b|\bpoorav\b|[\[(]\s*e\s*[\])]|^e\.\s",
     "west": r"\bwest[i]?\b|[\[(]\s*w\s*[\])]|^w\.\s",
     "north": r"\bnorth[i]?\b|[\[(]\s*n\s*[\])]|^n\.\s",
     "south": r"\bsouth[i]?\b|[\[(]\s*s\s*[\])]|^s\.\s",
-    "middle": r"\bmiddle\b",
+    "middle": r"\bmiddle\b|[\[(]\s*m\s*[\])]",
 }
 # Includes the misspellings the sources print: पुर्वी, पशिचमी, दक्षणी. Short ones
 # must stand alone, since पुरवा (hamlet) ends many names.
 COMPASS_HINDI = {
     "east": r"प[ुू]र्[वब]ी?|पूर[वब]ी?|(?<!\S)(?:पुर[वब]ी?|पूवीँ?|पर्वी|पु0)(?!\S)|पू0",
-    "west": r"पं?श[ि्]*\s*[चव][ि्]*मी?|^पं0(?=\s)|पच्छिमी?|प0",
+    "west": r"पं?श[ि्]*\s*[चव][ि्]*(?:\s*मी?(?!\S)|मी?)|^पं0(?=\s)|पच्छिमी?|प0",
     "north": r"उत्\s*तर[ीा]?|उतर(?![ैेथ])ी?|उ0",
     "south": r"दक्ष[िीं]*[णन]ी?|द[खछ]िन|द0",
-    "middle": r"म[धघ]्य(?:वर्ती)?",
+    "middle": r"म[धघ]्य(?:वर्ती)?|(?<!\S)मद्य(?!\S)|म0\s*$",
 }
 COMPASS_WORD = re.compile("|".join(COMPASS_HINDI.values()))
 # The spellings the 2016 form and the romanizations use: PASHICHMI, UTRI, DCHNI.
 COMPASS_ROMANIZED = {
     "east": r"\bp[uo]+r(?:v[iay]?|wi?|a?[bv](?:i|ee)?)\b",
     "west": r"\bpa[sc][achi]{0,6}m(?:i|a?ee)?\b|\bpakshimi?\b|\bp0\b",
-    "north": r"\but+[ae]?r(?:i|a|ee)?\b",
+    "north": r"\but+[ae]?r(?:i|a|ee)?\b|(?<=\w\s)utta\s*$",
     "south": r"\bda?(?:ka)?s?[kc][chs]*[ai]?n(?:i|a|ee)?\b|\bdashin\b|\bdsakshin\b",
     "middle": r"\bmadh(?:ya|ay|y)(?:varti)?\b",
+}
+# Glued to the end of a longer name: ALAMNAGARSOUTH, Karhiyapurvi, Chatrauttar.
+COMPASS_GLUED = {
+    "east": r"(?<=[a-z]{4})(?:east|purvi)\b",
+    "west": r"(?<=[a-z]{4})(?:west|pas?chimi?)\b",
+    "north": r"(?<=[a-z]{4})(?:north|uttari?)\b",
+    "south": r"(?<=[a-z]{4})(?:south|dakshini?)\b",
+    "middle": r"(?<=[a-z]{4})madhya\b",
 }
 # Every way a source writes each direction. A source mixes them: the 2016 form
 # prints "Parsauni south" beside "Parsauni Dakshini".
 COMPASS = {
-    d: "|".join((COMPASS_ENGLISH[d], COMPASS_HINDI[d], COMPASS_ROMANIZED[d]))
+    d: "|".join(
+        (COMPASS_ENGLISH[d], COMPASS_HINDI[d], COMPASS_ROMANIZED[d], COMPASS_GLUED[d])
+    )
     for d in COMPASS_ENGLISH
 }
 CODE_PREFIX = re.compile(r"^\s*\d+\s*-\s*")

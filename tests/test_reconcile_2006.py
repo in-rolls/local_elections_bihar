@@ -20,7 +20,7 @@ def test_returns_and_missing_reservations_survive_the_join():
             check_dtype=False,
         )
     assert len(official) == 8013 and len(roster) == 8262
-    assert official.ugp.isna().sum() == 870
+    assert official.ugp.isna().sum() == 859
     assert roster.official_rows.sum() == official.ugp.notna().sum()
     assert official.loc[official.reserved_woman.isna(), "woman_agrees"].isna().all()
     assert official.loc[official.ugp.isna(), "caste_agrees"].isna().all()
