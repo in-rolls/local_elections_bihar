@@ -1,6 +1,19 @@
 link,left_key,left_name,right_key,right_name,name_log_odds,name_share,review_reason
+2016_2021,d12_b3_p120030039,घोघेपुर,12_003_08,gongapur,6.331,0.26,weak_name
+2016_2021,d13_b8_p130080124,तरौनी,13_008_01,TOURONI,3.754,0.194,weak_name
+2016_2021,d14_b2_p140020092,हरनाही,14_002_05,Harnahi,12.379,0.776,fact_differs
 2016_2021,d15_b1_p150010009,बैरियाँ,15_001_09,BAIRIYA,10.075,0.721,close_rival
+2016_2021,d16_b17_p160170238,पकडी,16_017_19,pakri,7.633,0.57,fact_differs
+2016_2021,d19_b19_p190190354,फुलहारा,19_019_06,FULHARA,12.152,0.657,fact_differs
 2016_2021,d19_b9_p190090167,अशरफपुर सुपौल,19_009_01,SIRDILPUR SUPAUL,7.038,0.152,weak_name
+2016_2021,d1_b2_p10020013,धनहा पौषाहरी,01_002_06,DHANHA,9.02,0.879,extra_words
+2016_2021,d20_b18_p200180255,अकबरपुर बरारी,20_018_01,AKABARPUR,18.497,0.963,extra_words
+2016_2021,d20_b8_p200080093,बरौनी -2 मधुरापुर,20_008_13,barauni-2,12.592,0.89,extra_words
+2016_2021,d28_b9_p280090167,धनरूआ,28_009_13,dhanaura,4.189,0.235,weak_name
+2016_2021,d29_b4_p290040066,एडौरा,29_004_14,AROURA,0.921,0.067,weak_name
+2016_2021,d37_b7_p370070089,सोखोदेवरा,37_007_11,Sekhodaura,5.862,0.221,weak_name
+2016_2021,d5_b10_p50100145,चतरा गोबरौरा दक्षिण,05_010_13,Chatra South,11.259,0.896,extra_words
+2016_2021,d9_b4_p90040068,सुखसेना,09_004_08,SUKHSENA PURAB,21.791,0.929,one_sided_qualifier
 2011_2016,BEGUSARAI_mukhiya_0099,बीरपुर पूवी 4,20_010_05,birpur purvi,15.822,0.852,one_sided_qualifier
 2011_2016,BEGUSARAI_mukhiya_0101,गेन् हरपुर 6,20_010_08,genharpur,24.147,0.967,one_sided_qualifier
 2011_2016,BEGUSARAI_mukhiya_0103,पर्रा 8,20_010_06,parra,10.043,0.924,one_sided_qualifier

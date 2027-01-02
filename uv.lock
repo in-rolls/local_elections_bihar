@@ -3,10 +3,10 @@ revision = 5
 requires-python = ">=3.14"
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
-    "python_full_version < '3.15' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
-    "python_full_version < '3.15' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.15' and sys_platform == 'win32'",
+    "python_full_version < '3.15' and sys_platform == 'emscripten'",
     "python_full_version < '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
@@ -665,8 +665,8 @@ wheels = [
 
 [[package]]
 name = "gp-match"
-version = "0.2.0"
-source = { git = "https://github.com/in-rolls/gp_match?tag=v0.2.0#b87633dce8a9aee493de361e74344b791a4f5b5d" }
+version = "0.3.0"
+source = { git = "https://github.com/in-rolls/gp_match?tag=v0.3.0#3bdd56ff1b42a939d794631be95a02ed848972cb" }
 dependencies = [
     { name = "pandas" },
     { name = "polars" },
@@ -1036,7 +1036,7 @@ transliterate = [
 requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.15.0" },
     { name = "fonttools", specifier = ">=4" },
-    { name = "gp-match", git = "https://github.com/in-rolls/gp_match?tag=v0.2.0" },
+    { name = "gp-match", git = "https://github.com/in-rolls/gp_match?tag=v0.3.0" },
     { name = "legacy-devanagari", git = "https://github.com/in-rolls/legacy_devanagari?rev=65929fda573eea54b52654c88240264891ac07e2" },
     { name = "pandas", specifier = ">=3" },
     { name = "pandera", extras = ["polars"], specifier = ">=0.33" },
@@ -1058,7 +1058,7 @@ dev = [
 ]
 ocr = [{ name = "opencv-python-headless", specifier = ">=4.10" }]
 test = [{ name = "pytest", specifier = ">=8" }]
-transliterate = [{ name = "indicate", marker = "python_full_version >= '3.13'", specifier = ">=0.10" }]
+transliterate = [{ name = "indicate", specifier = ">=0.10" }]
 
 [[package]]
 name = "markupsafe"

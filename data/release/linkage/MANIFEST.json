@@ -1,7 +1,7 @@
 {
   "purpose": "Research crosswalks between Mukhiya seats of different elections. A link asserts that names agree inside the same block, not that boundaries are unchanged.",
   "matcher": {
-    "gp_match": "0.2.0",
+    "gp_match": "0.3.0",
     "preclink": "1.2.1",
     "name_share": 0.3,
     "wards": {
@@ -18,7 +18,7 @@
     "data/release/2006/reservations.parquet": "f9d1bd35bd8eb29596b5cdf52cf3a55a018500a306d09ffbc77402aee9271c1d",
     "data/release/linkage/place_transliterations.parquet": "6ce7fea88123bfa31ad937d11e5b49f8a7d099f80df8b74d32d1f3b9f7e067c8",
     "data/manual/crosswalks/blocks_to_2016.csv": "dfdca3dbf498df19aefccd94e60d89b103babb9a2aedf28722267a6674ffe888",
-    "data/manual/crosswalks/mukhiya_exceptions.csv": "a1cc5dee4a699d610d97b1f07a64f7dccb4c99586d69495fb675ee334c13d431"
+    "data/manual/crosswalks/mukhiya_exceptions.csv": "b37682a177f330fcccc94d01e7647d40b341e29819b6248e57047c0941347d8d"
   },
   "code_sha256": {
     "mukhiya.py": "41fe5dbe19b12f3f8a5c81a2e9e318038624ad2e5279cad9db2ad264f8182d76"
@@ -27,16 +27,15 @@
     "mukhiya_2016_2021": {
       "gps_2016": 8400,
       "gps_2021": 8067,
-      "linked": 8008,
-      "linked_by_name": 7854,
-      "linked_by_name_and_wards": 127,
-      "linked_by_reviewed": 27,
-      "to_review": 2,
-      "ward_count_agreement_name_links": 0.9738,
-      "ward_count_agreement_random_pairing": 0.1623,
-      "with_reservation": 7765,
-      "reservation_agreement": 0.9726,
-      "reservation_agreement_random_pairing": 0.2434
+      "linked": 7995,
+      "linked_by_name": 7809,
+      "linked_by_reviewed": 186,
+      "to_review": 15,
+      "ward_count_agreement_name_links": 0.9795,
+      "ward_count_agreement_random_pairing": 0.1627,
+      "with_reservation": 7752,
+      "reservation_agreement": 0.9725,
+      "reservation_agreement_random_pairing": 0.2435
     },
     "mukhiya_2011_2016": {
       "records_2011": 3973,
@@ -75,8 +74,8 @@
   "files": [
     {
       "path": "mukhiya_2016_2021.parquet",
-      "rows": 8008,
-      "sha256": "63483f36584f6c25773348c75d44b45de3d2d416372750a8691d5f96f75c1ba2"
+      "rows": 7995,
+      "sha256": "561a8b7bcdd6f7237ea9446f7687c4a1f7f328eeb2f5c4ed23ee7f6f2e467b51"
     },
     {
       "path": "mukhiya_2011_2016.parquet",
