@@ -84,11 +84,11 @@ def test_a_rejected_pair_never_promotes_the_runner_up():
     assert linked(["रामपुर", "रामपुर "], ["Rampur"]) == {}
 
 
-def test_extra_words_need_a_second_fact():
+def test_extra_words_go_to_review_even_with_equal_wards():
+    # many councils have 13 wards, so an equal count says little
     left, right = ["माधोपुर चतुरी"], ["Madhopur"]
     assert linked(left, right) == {}
-    assert linked(left, right, wards=(13, 14)) == {}
-    assert linked(left, right, wards=(13, 13)) == {left[0]: right[0]}
+    assert linked(left, right, wards=(13, 13)) == {}
 
 
 def test_word_order_may_differ():
