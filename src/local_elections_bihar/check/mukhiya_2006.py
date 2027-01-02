@@ -43,7 +43,7 @@ def reviewed_links(links, decisions, seats, roster):
         ):
             raise ValueError(f"Reviewed endpoints changed for roster ID {ugp}")
         overrides.append(
-            {"ugp": ugp, **official[PLACE].to_dict(), "link_pass": "reviewed_place"}
+            {"ugp": ugp, **official[PLACE].to_dict(), "link_basis": "reviewed_place"}
         )
     out = pd.concat(
         [links.loc[~links.ugp.isin(decisions.ugp)], pd.DataFrame(overrides)],
@@ -67,7 +67,7 @@ def reconcile(data: Path = DATA):
     roster = pd.read_parquet(release / "2006/reservations.parquet")
     links = pd.read_parquet(
         release / "linkage/mukhiya_2006_sharan.parquet",
-        columns=["ugp", *PLACE, "name_score", "link_pass"],
+        columns=["ugp", *PLACE, "name_share", "link_basis"],
     )
     decisions = pd.read_csv(
         data / "manual/crosswalks/mukhiya_2006_places.csv", keep_default_na=False
@@ -83,8 +83,8 @@ def reconcile(data: Path = DATA):
     if not links.ugp.isin(counts.index).all():
         raise ValueError("A 2006 name link has no official return")
     roster = roster.merge(
-        links.rename(columns={"link_pass": "pass_2006", "name_score": "score_2006"})[
-            ["ugp", "pass_2006", "score_2006"]
+        links.rename(columns={"link_basis": "basis_2006", "name_share": "share_2006"})[
+            ["ugp", "basis_2006", "share_2006"]
         ],
         on="ugp",
         how="left",
@@ -99,8 +99,8 @@ def reconcile(data: Path = DATA):
 
     later = pd.read_parquet(
         release / "linkage/mukhiya_2006_2016.parquet",
-        columns=["ugp", *CODES, "gp_2016", "name_score", "link_pass"],
-    ).rename(columns={"name_score": "score_2016", "link_pass": "pass_2016"})
+        columns=["ugp", *CODES, "gp_2016", "name_share", "link_basis"],
+    ).rename(columns={"name_share": "share_2016", "link_basis": "basis_2016"})
     unique(later, CODES)
     if not later.ugp.isin(roster.ugp).all():
         raise ValueError("A 2016 name link has no roster endpoint")
@@ -168,7 +168,7 @@ def pooled_links_v080(master, roster):
     out = links.merge(
         keys[["ugp", "from_row_id"]], how="left", on="from_row_id", validate="1:1"
     )
-    linked = set(roster.loc[roster.pass_2016.notna(), "ugp"])
+    linked = set(roster.loc[roster.basis_2016.notna(), "ugp"])
     if out.ugp.isna().any() or not set(out.ugp) <= linked or len(out) != 7578:
         raise ValueError("Former pooled links do not resolve to state roster IDs")
     endpoints = pd.read_parquet(
@@ -205,8 +205,8 @@ def main():
         "gram_panchayat",
         "reserved_caste",
         "reserved_woman",
-        "pass_2006",
-        "score_2006",
+        "basis_2006",
+        "share_2006",
     ]
     differs = official.caste_agrees.eq(False) | official.woman_agrees.eq(False)
     review = official.loc[differs.fillna(False)].merge(

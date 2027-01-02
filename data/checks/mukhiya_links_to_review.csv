@@ -1,0 +1,585 @@
+link,left_key,left_name,right_key,right_name,name_log_odds,name_share,review_reason
+2016_2021,d15_b1_p150010009,बैरियाँ,15_001_09,BAIRIYA,10.075,0.721,close_rival
+2016_2021,d19_b9_p190090167,अशरफपुर सुपौल,19_009_01,SIRDILPUR SUPAUL,7.038,0.152,weak_name
+2011_2016,BEGUSARAI_mukhiya_0099,बीरपुर पूवी 4,20_010_05,birpur purvi,15.822,0.852,one_sided_qualifier
+2011_2016,BEGUSARAI_mukhiya_0101,गेन् हरपुर 6,20_010_08,genharpur,24.147,0.967,one_sided_qualifier
+2011_2016,BEGUSARAI_mukhiya_0103,पर्रा 8,20_010_06,parra,10.043,0.924,one_sided_qualifier
+2011_2016,BEGUSARAI_mukhiya_0219,बरौनी 2 मधुरापुर,20_008_13,barauni-2,12.592,0.89,extra_words
+2011_2016,BHAGALPUR_mukhiya_0038,चॉदपुर पश्चिमी,22_013_12,Chandpur,22.469,0.931,one_sided_qualifier
+2011_2016,BHAGALPUR_mukhiya_0092,रन् नूचक मकन् दपुर,22_012_06,Rannuchak,17.503,0.824,extra_words
+2011_2016,BHAGALPUR_mukhiya_0124,शंकरपुर दियारा,22_014_10,Shankarpur,23.271,0.969,extra_words
+2011_2016,BHAGALPUR_mukhiya_0135,ई0 चिचरौन,22_015_06,English Chichraun,21.917,0.899,extra_words
+2011_2016,BHOJPUR_mukhiya_0031,मकुरा,29_005_16,BHAKURA,1.901,0.118,weak_name
+2011_2016,BHOJPUR_mukhiya_0106,बरनाव,29_003_16,BARNAWAN,4.979,0.282,weak_name
+2011_2016,BHOJPUR_mukhiya_0180,एडौरा,29_004_14,AROURA,0.921,0.067,weak_name
+2011_2016,BUXAR_mukhiya_0041,मगरॉंव,30_011_02,mangraon,4.596,0.213,weak_name
+2011_2016,GAYA_mukhiya_0058,एरकी,36_003_18,EARKI,3.488,0.288,weak_name
+2011_2016,GAYA_mukhiya_0076,गाफाखूदॅ,36_012_17,GAFAKHURD,5.668,0.224,one_sided_qualifier
+2011_2016,GAYA_mukhiya_0114,मोहरे,36_023_06,Morhe,3.487,0.238,weak_name
+2011_2016,GAYA_mukhiya_0128,डवुर,36_005_01,DABOOR,2.659,0.189,weak_name
+2011_2016,GAYA_mukhiya_0187,कोरम,36_001_16,Korap,3.042,0.219,weak_name
+2011_2016,GAYA_mukhiya_0239,कुजापी,36_007_11,Kujapi,15.793,0.852,close_rival
+2011_2016,GAYA_mukhiya_0255,कुजपी,36_007_11,Kujapi,16.621,0.896,close_rival
+2011_2016,GAYA_mukhiya_0264,मुखिया ग्राम प० बथानी,36_010_05,Bathani,12.385,0.848,one_sided_qualifier
+2011_2016,GAYA_mukhiya_0313,बेलटड़ीया,36_002_17,Belhadiya,1.234,0.061,weak_name
+2011_2016,GAYA_mukhiya_0317,खनेड़,36_002_21,Khanetu,3.238,0.215,weak_name
+2011_2016,GAYA_mukhiya_0336,दखिन गाँव,36_011_14,Dakhingaon,21.248,0.783,one_sided_qualifier
+2011_2016,GOPALGANJ_mukhiya_0003,रेवतीध,15_014_03,RAWTITH,4.753,0.23,weak_name
+2011_2016,GOPALGANJ_mukhiya_0009,दक्षिणसिरसा मानपुर,15_014_09,SIRSA MANPUR,28.041,0.894,one_sided_qualifier
+2011_2016,GOPALGANJ_mukhiya_0066,कोहन् वां,15_010_02,KONHWA,2.611,0.149,weak_name
+2011_2016,GOPALGANJ_mukhiya_0137,सिरसियाँ,15_005_20,sirisiys,2.729,0.124,weak_name
+2011_2016,JEHANABAD_mukhiya_0037,सैदाबाद,34_003_02,SAIDABAD PARSAAIN,14.991,0.916,extra_words
+2011_2016,JEHANABAD_mukhiya_0073,मोदनगंज गोविंदपुर,34_004_07,MODANGANJ,22.631,0.969,extra_words
+2011_2016,KAIMUR_mukhiya_0038,जैतपुर,31_007_09,Jaitpur kla,17.644,0.961,one_sided_qualifier
+2011_2016,KAIMUR_mukhiya_0092,देवराढकला खुर्द,31_005_08,DEVRADAKALAKHUT,19.667,0.501,one_sided_qualifier
+2011_2016,KAIMUR_mukhiya_0139,सदुल् लहपुर,31_002_10,SADULLAHAPUR DARVAN,29.45,1.0,extra_words
+2011_2016,KATIHAR_mukhiya_0004,सिधौल,10_007_04,SINGHOL,5.063,0.251,weak_name
+2011_2016,KATIHAR_mukhiya_0013,रवरसौता,10_007_13,KHARASAUTA,2.96,0.125,weak_name
+2011_2016,KATIHAR_mukhiya_0014,रवुरियाल,10_007_14,KHURIYAAL,0.346,0.017,weak_name
+2011_2016,KATIHAR_mukhiya_0019,वधौडा,10_007_19,BAGHAURA,4.907,0.254,weak_name
+2011_2016,KATIHAR_mukhiya_0022,तेधडा,10_007_22,TEGHRA,4.478,0.276,weak_name
+2011_2016,KATIHAR_mukhiya_0027,गायघद्गा,10_007_27,GAYGHATTA,4.547,0.173,weak_name
+2011_2016,KATIHAR_mukhiya_0140,परमेली,10_004_05,PARBHELI,4.472,0.201,weak_name
+2011_2016,KATIHAR_mukhiya_0197,उत्तरी मुरादपुर,10_014_01,UTTRI MURADPUR,21.545,0.929,close_rival
+2011_2016,KATIHAR_mukhiya_0201,पु0 मुरादपुर,10_014_05,PURVI MURADPUR,21.545,0.929,close_rival
+2011_2016,KATIHAR_mukhiya_0203,उ0 मुरादपुर,10_014_01,UTTRI MURADPUR,21.545,0.929,close_rival
+2011_2016,KATIHAR_mukhiya_0206,पू0 मुरादपुर,10_014_05,PURVI MURADPUR,21.545,0.929,close_rival
+2011_2016,KATIHAR_mukhiya_0226,नीया,10_015_11,NEEMA,2.579,0.206,weak_name
+2011_2016,KHAGARIA_mukhiya_0009,रामपुर,21_001_12,RAMPUR ALAULI,12.198,0.902,extra_words
+2011_2016,KHAGARIA_mukhiya_0015,चॉंदपुरा ख् ◌ार्द,21_001_17,CHANDRAPURA KHURD,23.066,0.526,one_sided_qualifier
+2011_2016,KHAGARIA_mukhiya_0094,माड़र उत् तरी,21_002_15,MARAR UTTARI,10.17,0.925,close_rival
+2011_2016,KHAGARIA_mukhiya_0094,माड़र उत् तरी,21_002_16,UTTAR MARAR,10.17,0.925,close_rival
+2011_2016,KHAGARIA_mukhiya_0096,उत् तर माड़र,21_002_15,MARAR UTTARI,10.17,0.925,close_rival
+2011_2016,KHAGARIA_mukhiya_0096,उत् तर माड़र,21_002_16,UTTAR MARAR,10.17,0.925,close_rival
+2011_2016,KHAGARIA_mukhiya_0105,पश्चिमी ठाठा,21_003_06,PACHAMAEE THATHA196,13.396,0.89,one_sided_qualifier
+2011_2016,KISHANGANJ_mukhiya_0013,भुरादह,08_003_13,Bharadha,5.19,0.288,weak_name
+2011_2016,KISHANGANJ_mukhiya_0014,बनगामा,08_003_14,Bangawa,8.191,0.46,close_rival
+2011_2016,KISHANGANJ_mukhiya_0044,दोला,08_007_09,DAULA,3.067,0.258,weak_name
+2011_2016,KISHANGANJ_mukhiya_0060,बरीजान पोठीमारी,08_006_14,Badijan pothimari Jagir,32.172,0.774,extra_words
+2011_2016,KISHANGANJ_mukhiya_0093,भोरहा,08_001_01,Bhoura,3.548,0.213,weak_name
+2011_2016,Lakhisaray_mukhiya_0002,ऐजनीघाट,25_001_02,Eajnihat,2.197,0.104,weak_name
+2011_2016,Lakhisaray_mukhiya_0040,पिपरिया,25_002_01,Pipariya,16.662,0.953,close_rival
+2011_2016,Lakhisaray_mukhiya_0040,पिपरिया,25_002_06,Pipariya,16.662,0.953,close_rival
+2011_2016,MADHUBANI_mukhiya_0041,सलेमपुरउत्तरा,05_001_08,Salempur,23.071,0.965,one_sided_qualifier
+2011_2016,MADHUBANI_mukhiya_0046,दक्षिणबलवा,05_001_04,Balaba,9.814,0.695,one_sided_qualifier
+2011_2016,MADHUBANI_mukhiya_0082,विठुआर,05_015_20,Udayapur Bithuaar,14.481,0.834,extra_words
+2011_2016,MADHUBANI_mukhiya_0126,सिगियोंन,05_016_15,Singiyaun,5.32,0.237,weak_name
+2011_2016,NALANDA_mukhiya_0003,ओईयाव,27_014_17,Oyiyab,3.652,0.225,weak_name
+2011_2016,NALANDA_mukhiya_0034,मेधी नगवॉ पं0,27_015_06,Meghi nagma,8.253,0.294,weak_name
+2011_2016,NALANDA_mukhiya_0040,पं0तिउरी पं0,27_015_12,Tiyuri,2.974,0.197,weak_name
+2011_2016,NALANDA_mukhiya_0107,अलॉंवा,27_006_03,Alawan,0.701,0.051,weak_name
+2011_2016,PATNA_mukhiya_0004,राम नगर करारी,28_018_04,ram nagar karari kacchar,25.659,0.889,extra_words
+2011_2016,PATNA_mukhiya_0008,फुलेलपुर मेउरा,28_018_08,fulelpur,18.655,0.822,extra_words
+2011_2016,PATNA_mukhiya_0022,सतभैया,28_017_13,satbhaiya ramnagar,15.334,0.917,extra_words
+2011_2016,PATNA_mukhiya_0099,"मानस, नया पानापुर",28_002_06,Manas,8.885,0.935,extra_words
+2011_2016,PATNA_mukhiya_0107,पथराहट,28_009_02,pathraht,18.761,0.883,close_rival
+2011_2016,PATNA_mukhiya_0128,पथरहट,28_009_02,pathraht,19.589,0.922,close_rival
+2011_2016,PATNA_mukhiya_0176,ञिमुहान,28_022_08,trimuhan,1.481,0.072,weak_name
+2011_2016,PATNA_mukhiya_0232,मरॉची द0रामपुर डुमरा,28_023_14,Rampur Dumra,24.266,0.892,one_sided_qualifier
+2011_2016,PATNA_mukhiya_0318,वरावॉ,28_010_14,BARAWAN,11.468,0.691,close_rival
+2011_2016,ROHTAS_mukhiya_0019,भानपुर,32_005_10,manpur,4.775,0.276,weak_name
+2011_2016,ROHTAS_mukhiya_0115,धरहरा,32_006_08,dhanhara,4.766,0.276,weak_name
+2011_2016,SAHARSA_mukhiya_0051,घोंधेपुर,12_003_08,gongapur,6.39,0.262,weak_name
+2011_2016,SAHARSA_mukhiya_0085,नौहट्टा पश्चिमी,12_001_07,Navahatta West,5.511,0.266,weak_name
+2011_2016,SAHARSA_mukhiya_0086,नौहट्टा पूर्वी,12_001_08,Navahatta East,5.511,0.266,weak_name
+2011_2016,SAHARSA_mukhiya_0232,बरैठ,12_007_06,birath,4.83,0.291,weak_name
+2011_2016,SAMASTIPUR_mukhiya_0059,माधोपुर सरारी,19_011_01,MADHOPUR,19.54,0.965,extra_words
+2011_2016,SAMASTIPUR_mukhiya_0103,गंगौली मांदा,19_018_14,GANGAULI MANDA,30.576,0.895,close_rival
+2011_2016,SAMASTIPUR_mukhiya_0124,गंगौली मन् दा,19_018_14,GANGAULI MANDA,31.404,0.92,close_rival
+2011_2016,SARAN_mukhiya_0022,बदौली,17_005_04,VEDUALI,2.484,0.124,weak_name
+2011_2016,SARAN_mukhiya_0081,बारंवे,17_017_19,BARWEN,4.969,0.295,weak_name
+2011_2016,SARAN_mukhiya_0166,सर्कडी,17_009_15,SAKDIH,2.895,0.172,weak_name
+2011_2016,SIWAN_mukhiya_0026,19 बहुआरा,16_003_19,bahuaara kadir,12.738,0.95,extra_words
+2011_2016,SIWAN_mukhiya_0035,28 हरिहरपूरला,16_003_28,hariharpur lalgadh,4.833,0.135,weak_name
+2011_2016,SIWAN_mukhiya_0037,30 दीनदयाल,16_003_30,dindayalpur,1.13,0.042,weak_name
+2011_2016,SIWAN_mukhiya_0072,15 गोपालपुर,16_007_12,gopalpur,23.007,0.933,close_rival
+2011_2016,SIWAN_mukhiya_0073,16 गोपालपुर,16_007_12,gopalpur,23.007,0.933,close_rival
+2011_2016,SIWAN_mukhiya_0074,17 गोपालपुर,16_007_12,gopalpur,23.007,0.933,close_rival
+2011_2016,SIWAN_mukhiya_0085,08 दरौली,16_014_13,DARAULI,15.33,0.889,close_rival
+2011_2016,SIWAN_mukhiya_0090,14 दरौली,16_014_13,DARAULI,15.33,0.889,close_rival
+2011_2016,SIWAN_mukhiya_0102,पाण् डेयपुर,16_018_02,PANDAYPUR,20.207,0.758,close_rival
+2011_2016,SIWAN_mukhiya_0103,पाणडेयपुर,16_018_02,PANDAYPUR,19.379,0.727,close_rival
+2011_2016,SIWAN_mukhiya_0134,01हेतीमपुर,16_004_01,HETIMPUR,22.072,0.889,close_rival
+2011_2016,SIWAN_mukhiya_0135,02हेतीमपुर,16_004_01,HETIMPUR,22.072,0.889,close_rival
+2011_2016,SIWAN_mukhiya_0136,03जामो,16_004_02,JAMO,11.692,0.934,close_rival
+2011_2016,SIWAN_mukhiya_0137,04जामो,16_004_02,JAMO,11.692,0.934,close_rival
+2011_2016,SIWAN_mukhiya_0226,गभीरार,16_016_18,GHAMBHIRAR,6.336,0.273,weak_name
+2011_2016,SIWAN_mukhiya_0258,बधडा,16_002_09,BAGHRA,3.216,0.215,weak_name
+2011_2016,W.CHAMPARAN_mukhiya_0056,बेहरा,01_011_05,BAHERA,3.356,0.248,weak_name
+2006_2016,1024,RANU CHAK MAKANDPUR,22_012_06,Rannuchak,15.942,0.876,extra_words
+2006_2016,1075,TINTANGA DIYARA NORTH,22_005_08,Tin Tanga uttar,18.586,1.0,extra_words
+2006_2016,1076,TINTANGA DIYARA SOUTH,22_005_10,Tintanga Dakshin,18.586,1.0,extra_words
+2006_2016,1091,SHANKARPUR DIYARA,22_014_10,Shankarpur,23.84,1.0,extra_words
+2006_2016,1133,E. CHICHARAUN,22_015_06,English Chichraun,23.208,0.97,one_sided_qualifier
+2006_2016,12,GAINRHA,07_006_30,GAIRA,5.233,0.488,close_rival
+2006_2016,1269,JALPURA TAPA,29_007_16,Jalpura,16.301,1.0,extra_words
+2006_2016,1279,AGIAON,29_012_15,AGIAON BAJAR,11.212,1.0,extra_words
+2006_2016,1302,AMHARUA,29_011_06,AMRUHAN,2.45,0.16,weak_name
+2006_2016,1338,LACHATOLA BERSINGHA,29_001_18,LACHHU TOLA,13.857,0.695,extra_words
+2006_2016,1471,BARAON,30_007_13,girdhar baraov,6.29,0.646,extra_words
+2006_2016,1477,MARIYAN,30_007_14,maniyan,3.233,0.236,weak_name
+2006_2016,1500,RASEN KALA,30_011_11,rasen,9.629,1.0,one_sided_qualifier
+2006_2016,1521,RAJPUR KALAN PARSANPAH,30_001_02,rajpur parsanpah,24.65,0.62,one_sided_qualifier
+2006_2016,1558,TIKAPATTI,13_009_17,Tikapatti Dekuli,21.916,1.0,extra_words
+2006_2016,1665,SALAHPUR LAGMA,13_014_12,Lagma,10.032,1.0,extra_words
+2006_2016,1680,SOUTH KASROUND KARKOULI,13_016_05,Kasrour Karkouli,37.174,0.889,one_sided_qualifier
+2006_2016,1693,SINUARA,13_010_13,Mohammadpur sinuara,13.945,1.0,extra_words
+2006_2016,1714,DHADHIYA,13_001_14,Dhadhiya Belwara,12.796,1.0,extra_words
+2006_2016,1718,JALLEY EAST,13_001_06,Jale Purvi,2.903,0.26,weak_name
+2006_2016,1719,JALLEY NORTH,13_001_03,Jale Uttari,2.903,0.26,weak_name
+2006_2016,1773,BISAHARIA MOHIM BUJURG,13_017_07,Vishhariya,10.064,0.634,one_sided_qualifier
+2006_2016,1833,SANAHPUR,13_002_01,Sanahpur Buzurg,17.946,1.0,one_sided_qualifier
+2006_2016,1849,NADIAMI KURSON,13_006_14,Nadiyami,13.472,1.0,extra_words
+2006_2016,1986,KORWAN,36_007_07,Korma,5.354,0.39,close_rival
+2006_2016,2026,JHIKATIYA,36_016_12,Jhikatiya Kala,17.99,1.0,one_sided_qualifier
+2006_2016,2178,KARISOWA,36_011_15,Kari,0.242,0.026,weak_name
+2006_2016,218,THENGAPUR PIPARA,07_007_06,Thengapur,22.81,1.0,extra_words
+2006_2016,2185,NAWADA,36_011_02,Sakardas Nawada,10.142,0.999,extra_words
+2006_2016,2200,DIGHWA DUHAULI SOUTH,15_014_08,DIGHWA DAKSHIN,13.876,0.999,extra_words
+2006_2016,2227,NAWADA CHAND,15_012_03,NAWADA,10.142,0.999,extra_words
+2006_2016,2267,BASDILA KHAS,15_010_15,BASDILA,15.379,1.0,extra_words
+2006_2016,2391,JALALPUR,15_013_09,JALALPUR KALA,19.74,1.0,one_sided_qualifier
+2006_2016,2508,TELWA BAZAR,38_008_20,telva,11.522,1.0,extra_words
+2006_2016,2609,SURUNGAPUR,34_002_01,surungapur bhawani chak,26.84,1.0,extra_words
+2006_2016,2654,OKARI,34_004_06,VISHUNPUR OKRI,7.463,0.927,extra_words
+2006_2016,2706,JAITPUR,31_007_09,Jaitpur kla,17.877,1.0,one_sided_qualifier
+2006_2016,2743,AWAHRIYA,31_001_02,AVARHIYAN,3.786,0.256,weak_name
+2006_2016,2759,DEORARH KALA KHURD,31_005_08,DEVRADAKALAKHUT,15.804,0.408,one_sided_qualifier
+2006_2016,279,SACHAE PANCHAYA,33_005_07,sachai,12.222,0.974,extra_words
+2006_2016,2842,DAHNIA,10_007_17,DNIHA,2.905,0.241,weak_name
+2006_2016,294,KURMAHAN,35_001_06,KURHMA,4.764,0.287,weak_name
+2006_2016,3149,MARAR NORTH,21_002_15,MARAR UTTARI,10.911,1.0,close_rival
+2006_2016,3149,MARAR NORTH,21_002_16,UTTAR MARAR,10.911,1.0,close_rival
+2006_2016,3162,NORTH MARAR,21_002_15,MARAR UTTARI,10.911,1.0,close_rival
+2006_2016,3162,NORTH MARAR,21_002_16,UTTAR MARAR,10.911,1.0,close_rival
+2006_2016,3167,PASCHIMI THATHA,21_003_06,PACHAMAEE THATHA196,14.958,1.0,one_sided_qualifier
+2006_2016,3193,BANGAMA,08_003_14,Bangawa,11.64,0.671,close_rival
+2006_2016,3204,JHINGA KANTA,08_003_06,Jhingakata Istamrar,20.751,0.899,extra_words
+2006_2016,3362,PIPARIYA,25_002_01,Pipariya,16.559,1.0,close_rival
+2006_2016,3362,PIPARIYA,25_002_06,Pipariya,16.559,1.0,close_rival
+2006_2016,3467,SARAUNI,11_008_08,Sarauni kala,13.945,1.0,one_sided_qualifier
+2006_2016,3534,NADHI,11_007_10,Nadi khadi,3.53,0.699,extra_words
+2006_2016,3646,KARHARA,05_012_15,KARHARA,14.278,1.0,close_rival
+2006_2016,3646,KARHARA,05_012_16,KARHARA,14.278,1.0,close_rival
+2006_2016,3668,BISFI,05_013_33,Bisfi,15.747,0.997,close_rival
+2006_2016,3668,BISFI,05_013_34,Bisfe,15.253,0.971,close_rival
+2006_2016,3715,KAUHA BARHI,05_002_10,kauaaha,6.708,0.856,extra_words
+2006_2016,372,AMJHAR,35_006_05,AMJHAR SARIF,12.517,1.0,extra_words
+2006_2016,3770,CHATRA GOTH NORTH,05_010_12,Chatrauttar,12.816,1.0,extra_words
+2006_2016,3827,PIPRAHI,05_006_16,Chaturbhuj Piparahi,14.409,0.955,extra_words
+2006_2016,3858,GARGAON,05_021_26,GATHGAUV,1.87,0.103,weak_name
+2006_2016,3980,BINDA DIYARA (JHOUA BAHIYAR),24_004_02,Jhauabahiyar,20.799,0.922,extra_words
+2006_2016,4091,RAMPUR SHAMBHUTA,14_009_23,Rampur,13.676,1.0,extra_words
+2006_2016,4096,TARAJIWAR,14_009_12,Paramjiwar Tarajiwar,15.692,1.0,extra_words
+2006_2016,4203,JHITKAHI MADHUBAN,14_006_04,Jhitkahi,19.659,1.0,extra_words
+2006_2016,4282,MAKDUMPUR KODARIA NORTH,14_005_10,Makdumpur Kodariya,43.744,1.0,one_sided_qualifier
+2006_2016,4342,TARAURA,14_014_16,Taraura Gopalpur,12.108,1.0,extra_words
+2006_2016,4374,RAMPUR KESO URF MALAHI,14_003_31,Rampur Kesho,23.344,0.904,extra_words
+2006_2016,4399,BARIYARPUR,14_016_07,Bariyarpur kanth,19.571,1.0,extra_words
+2006_2016,4491,MHAMMADPUR,27_015_11,Mahamdpur Nakatpura,14.037,0.692,extra_words
+2006_2016,4702,CHHARIYARI,27_004_05,Chhariyari Bujurg,19.025,1.0,one_sided_qualifier
+2006_2016,4824,DHORAH,37_006_09,Dhodha,10.366,0.69,close_rival
+2006_2016,4880,BIRNANWAN,37_004_01,Barnama,2.372,0.147,weak_name
+2006_2016,4987,MAHUI,01_008_01,muhai,2.024,0.155,weak_name
+2006_2016,5088,SENNORTHA,01_016_25,SENUARIYA,2.715,0.141,weak_name
+2006_2016,5110,RAKHAHI,01_009_10,RAKHAHEE CHAMPAPUR,11.264,0.906,extra_words
+2006_2016,5136,BALUA,01_001_07,BALUA THORI,9.438,1.0,extra_words
+2006_2016,5213,PHULELPUR MEAURA,28_018_08,fulelpur,19.424,0.889,extra_words
+2006_2016,5307,GOBINDPUR,28_009_03,gobindpur baurahi,25.162,1.0,extra_words
+2006_2016,5322,JAMALUDDIN,28_002_12,Jamaluddin Chak,25.15,1.0,extra_words
+2006_2016,534,KHARIYARA,23_005_03,khadahara,7.321,0.441,close_rival
+2006_2016,5380,DARWESH PUR NORTH,28_001_10,DARWESHPUR UPARWAR UTARI,25.731,1.0,extra_words
+2006_2016,5381,DARWESH PUR SOUTH,28_001_11,DARWESHPUR UPARWAR DAKSHINI,25.731,1.0,extra_words
+2006_2016,5440,KARANJA GOWAI,28_004_17,karanja,13.438,1.0,extra_words
+2006_2016,5459,MAHABALI PUR CHOK,28_007_02,MAHABALI PUR,25.45,1.0,extra_words
+2006_2016,5495,SONAWA PUR,28_024_04,sonawan,10.313,0.832,extra_words
+2006_2016,5570,SEMRA TOLA BHOLA,02_005_13,Semra,10.398,1.0,extra_words
+2006_2016,5618,SEMRA,02_010_17,semra sagardina,10.398,1.0,extra_words
+2006_2016,5701,SAROTAR EAST,02_017_01,purvi sarotar chandparsa,14.743,1.0,extra_words
+2006_2016,5703,SUNDARPUR EAST,02_017_16,purvi sundrapur bijdhari,20.191,0.896,extra_words
+2006_2016,5718,MAHARANI BHOPAT,02_019_14,Mahrani Bhopatpur,18.731,0.53,close_rival
+2006_2016,5726,KORIA KAJRAHA,02_025_13,KAUDIYA,4.853,0.637,extra_words
+2006_2016,5733,BAKHARI,02_027_05,Bakhari Najir,13.764,1.0,extra_words
+2006_2016,5809,JIHULI NORTH,02_023_11,Jihuli,18.443,1.0,one_sided_qualifier
+2006_2016,5817,KHAN PIPRA,02_024_06,Khan Pipra Madhurapur,20.274,1.0,extra_words
+2006_2016,5837,PATANI,02_003_11,MANGALPUR PATNI,9.895,0.94,extra_words
+2006_2016,5841,SHIV NAGAR,02_003_13,SHIVNAGAR INARWA,21.303,1.0,extra_words
+2006_2016,5843,TOLA BRITA BARIA,02_003_10,BAIRIYA,6.153,0.856,extra_words
+2006_2016,5857,BARIARIA NORTH,02_016_03,Utri Bariyriya,12.346,0.743,close_rival
+2006_2016,5891,BELWA NARIRAWA,02_012_01,belwa ray,5.712,0.245,weak_name
+2006_2016,5898,MADHRUPUR,02_012_16,mathurapur,9.068,0.355,close_rival
+2006_2016,5951,GANGHAR GHOSH,09_008_11,GANGAR,9.305,0.814,extra_words
+2006_2016,5977,MAHRAJ GANJ-II,09_005_25,MAHARAJGANJ-2,26.904,0.97,close_rival
+2006_2016,5996,DIBRA,09_004_02,DIBRA DHANI,9.615,1.0,extra_words
+2006_2016,6009,BASANTPUR CHINTAMANI,09_002_01,BASANTPUR CHINTAMANI USKAWARI,50.354,1.0,extra_words
+2006_2016,6085,MOHANI TIKAPUR,09_012_05,Mohani,12.88,1.0,extra_words
+2006_2016,6090,BITHNAULI KHEMCHANDRA EAST,09_010_08,BITHNOLI PURAB,18.811,0.897,extra_words
+2006_2016,6091,BITHNAULI KHEMCHANDRA WEST,09_010_07,BITHNOLI WEST,18.811,0.897,extra_words
+2006_2016,6092,CHUNAPUR,09_010_12,BANBHAG CHUNAPUR,21.026,1.0,extra_words
+2006_2016,6109,BIRPUR,09_014_05,Veerpur,13.414,0.747,close_rival
+2006_2016,6193,BARAWAN,32_017_01,braawn kala,8.887,0.772,one_sided_qualifier
+2006_2016,6536,MAHUA NORTH,12_007_19,mahua uttariyari,8.738,1.0,one_sided_qualifier
+2006_2016,6579,MARTHUA,19_020_13,MARATHUA BUJURG,14.174,0.954,one_sided_qualifier
+2006_2016,6620,RAMPUR,19_019_15,RAMPUR RAJWA,13.676,1.0,extra_words
+2006_2016,6682,MADHUPUR SARAI,19_011_01,MADHOPUR,18.193,0.927,extra_words
+2006_2016,6709,KESO NARAYAN PUR,19_007_16,KESHO NARAYAN,23.474,0.904,extra_words
+2006_2016,6735,SIRDILPUR,19_009_01,SIRDILPUR SUPAUL,23.783,1.0,extra_words
+2006_2016,6798,BISHWAMBHAR PUR ALOTH,19_008_03,B. ALOTH,5.997,0.644,extra_words
+2006_2016,6989,SHERPUR GHEGHATA,17_011_10,SHERPUR,17.661,1.0,extra_words
+2006_2016,7081,BISHUN PURI,17_009_11,VISHNUPURA,14.366,0.487,close_rival
+2006_2016,7082,DEURIA,17_009_04,DEWARIYA,8.974,0.627,close_rival
+2006_2016,7195,BAHAMARDAR,17_016_12,BAHAR MARAR,8.615,0.392,close_rival
+2006_2016,7313,AMBA KALA NORTH,03_002_02,AMBA UTTARI,6.567,1.0,one_sided_qualifier
+2006_2016,7314,AMBA KALA SOUTH,03_002_03,AMBA DAKSHINI,6.567,1.0,one_sided_qualifier
+2006_2016,7337,SUGIA,03_003_02,SUGIYA KATSARI,11.135,1.0,extra_words
+2006_2016,7345,KHURPATTI KHORTHA,03_005_05,khurpatti,23.243,1.0,extra_words
+2006_2016,7406,CHANDAULI,04_010_06,Mahthi Urf Chandauli,21.474,1.0,extra_words
+2006_2016,7407,DUMRA,04_010_05,Dumra Nunaura,10.483,1.0,extra_words
+2006_2016,7412,PATAHI,04_010_02,Rukunpur Patahi,11.491,1.0,extra_words
+2006_2016,7413,SAULI RUPAULI,04_010_01,Rupauli,16.352,1.0,extra_words
+2006_2016,7464,KNORTH MADAN,04_003_08,kuaari Madan,6.953,0.275,weak_name
+2006_2016,7486,BARAHI,04_005_27,Bairha Barahi,10.405,1.0,extra_words
+2006_2016,7492,BISHANPUR,04_005_10,Vishnupur,17.238,0.664,close_rival
+2006_2016,7494,DHARHARWA,04_005_17,Dharharva Sahjauli,17.668,1.0,extra_words
+2006_2016,7542,RIGA FIRST,04_008_03,reega pratham,2.397,0.093,weak_name
+2006_2016,7549,BAGHARI,04_011_08,Bagahi,6.687,0.457,close_rival
+2006_2016,7604,BABHANGAMA,04_002_03,Babhngama Ramnagra,19.967,0.966,extra_words
+2006_2016,7713,KUMTI BHITAULI,16_014_16,BHITAULI,19.507,1.0,extra_words
+2006_2016,7849,MAHNORTH,16_009_04,MAHUARI,0.131,0.008,weak_name
+2006_2016,786,BARIYARPUR,20_004_08,cheriya bariyarpur,19.571,1.0,extra_words
+2006_2016,7898,MAHNORTH,16_002_15,MAHUARI,0.131,0.008,weak_name
+2006_2016,7901,ORMA MAKUND,16_002_18,ORMA,7.379,1.0,extra_words
+2006_2016,7967,KADAMPURA,06_007_14,Katahara-Kadampura,0.747,0.033,weak_name
+2006_2016,8011,RAMPUR RAJPUR,06_010_16,Rampur,13.676,1.0,extra_words
+2006_2016,8023,SURAJ PUR,06_004_09,Suryapur,13.291,0.546,close_rival
+2006_2016,8152,SHAHDULLAHPUR,18_007_12,SAHADULLAHPUR DUVAULI,27.083,0.866,extra_words
+2006_2016,8195,BISHUNPUR BASANT,18_001_16,VISHANPUR VASHANT,28.817,0.648,close_rival
+2006_2016,8243,GHATARO CHATURBHUJ MIDDLE,18_003_14,GHATARO MADHAY,14.859,1.0,extra_words
+2006_2016,8244,GHATARO CHATURBHUJ SOUTH,18_003_15,GHATARO DAKSHINI,14.859,1.0,extra_words
+2006_2016,8285,RASALPUR URF MADHAUL,18_011_02,MADHAUL,15.146,1.0,extra_words
+2006_2016,8294,VISHUNPUR HIRARAM URF PAHARPUR,18_011_04,VISHUNPUR HIRARAM,41.419,1.0,extra_words
+2006_2016,8295,AGRAIL KHURDH,18_015_12,AGRAIL,11.156,1.0,one_sided_qualifier
+2006_2016,8326,TISIOUTA DHARAMPUR,18_015_26,TISIAUTA,16.188,0.905,extra_words
+2006_2016,8337,CHAKSINGAR,18_002_19,CHAKSINGAR BARARI,25.344,1.0,extra_words
+2006_2016,8353,VIRPUR (EAST),18_002_20,BIRPUR,14.902,0.83,one_sided_qualifier
+2006_2016,880,AKBAR PUR BARARI,20_018_01,AKABARPUR,17.236,0.961,extra_words
+2006_2016,918,GOPALPUR DIMHA GOPALPUR,22_006_05,Gopalpur Dimha,34.075,1.0,extra_words
+2006_sharan,1000,लछुटोला,1338,LACHATOLA BERSINGHA,12.348,0.624,extra_words
+2006_sharan,1004,झौवा बेनवलिया,1335,JHAUA BELBAHIYA,4.041,0.121,weak_name
+2006_sharan,1036,जलपुरा,1269,JALPURA TAPA,14.813,0.915,extra_words
+2006_sharan,1037,जोगता,1270,JOCTA,4.794,0.278,weak_name
+2006_sharan,1048,दांवा,1246,DAWAN,2.34,0.19,weak_name
+2006_sharan,1062,गड़हनी खास,1234,GARAHANI,13.13,0.894,extra_words
+2006_sharan,1116,रामासाढ़,1323,RAMASHAND,1.198,0.055,weak_name
+2006_sharan,1166,मगराॅंव,1496,MANGRAON,4.596,0.213,weak_name
+2006_sharan,1175,रसेन,1500,RASEN KALA,9.804,1.0,one_sided_qualifier
+2006_sharan,1211,अटाॅंव,1434,ATAON,3.159,0.26,weak_name
+2006_sharan,1268,नियाजीपुर खुर्द,1516,NIYAZIPUR,17.744,0.87,one_sided_qualifier
+2006_sharan,1292,जाले पूर्वी,1718,JALLEY EAST,2.32,0.188,weak_name
+2006_sharan,1298,जाले उत्तरी,1719,JALLEY NORTH,2.32,0.188,weak_name
+2006_sharan,1307,ढ़रिया,1714,DHADHIYA,2.639,0.191,weak_name
+2006_sharan,1308,अहियारी उत्तरी,1710,AIHYARI NORTH,2.36,0.148,weak_name
+2006_sharan,1327,नदियामी,1849,NADIAMI KURSON,11.761,0.843,extra_words
+2006_sharan,133,पुरैनिया,258,PURAINIYA SHEKHA,16.338,0.959,extra_words
+2006_sharan,1367,मो0 सिनआरा,1693,SINUARA,1.039,0.059,weak_name
+2006_sharan,1419,सुसारी,1586,SUSARI TURKI,11.579,0.841,extra_words
+2006_sharan,1439,कबीरयक,1641,KABIRCHAK,6.309,0.248,weak_name
+2006_sharan,1471,टीकापट्टी देकुली,1558,TIKAPATTI,18.183,0.819,extra_words
+2006_sharan,1500,टेककार,1838,TEKTAR,3.873,0.231,weak_name
+2006_sharan,1528,हनुमाननगर दसौत,1528,HANUMAN NAGAR,24.755,0.944,extra_words
+2006_sharan,1532,माहीउद्दीन पकड़ी,1533,MOHIUDINPUR PAKRI,2.15,0.046,weak_name
+2006_sharan,1541,कसरौर करकोली,1680,SOUTH KASROUND KARKOULI,20.357,0.49,one_sided_qualifier
+2006_sharan,156,खेमकरण,270,KHEMKARAN SARAY,19.43,0.964,extra_words
+2006_sharan,157,सचई,279,SACHAE PANCHAYA,11.797,0.938,extra_words
+2006_sharan,1605,लगमा,1665,SALAHPUR LAGMA,8.438,0.874,extra_words
+2006_sharan,1612,बिषहरिया,1773,BISAHARIA MOHIM BUJURG,14.687,0.819,one_sided_qualifier
+2006_sharan,1615,बड़गाॅंव,1769,BARGAWN,5.144,0.266,weak_name
+2006_sharan,1626,तेलहारा,5637,TELHARA KALA,11.45,0.853,one_sided_qualifier
+2006_sharan,1629,फुलवरिया,5626,FULWARIYA,17.113,0.756,close_rival
+2006_sharan,1629,फुलवरिया,5871,FULWARIA,17.113,0.756,close_rival
+2006_sharan,1640,झिटकाही,5631,JHITKAHI,20.037,0.849,close_rival
+2006_sharan,1658,मधुबनी,5608,MADHUBANI,22.586,0.922,close_rival
+2006_sharan,1658,मधुबनी,5818,MADHUBANI,22.586,0.922,close_rival
+2006_sharan,1666,विशुनपुर,5640,BISHUNPUR,24.565,0.851,close_rival
+2006_sharan,1680,जीतपुर,5579,JITPUR,17.668,0.865,close_rival
+2006_sharan,1680,जीतपुर,5769,JITPUR,17.668,0.865,close_rival
+2006_sharan,1690,झिटकहिया,5737,JHITKAHIYA,23.013,0.933,close_rival
+2006_sharan,1690,झिटकहिया,5754,JHITKAHIA,23.013,0.933,close_rival
+2006_sharan,1693,बरवा,5535,BARWA,10.868,0.868,close_rival
+2006_sharan,1693,बरवा,5749,BARWA,10.868,0.868,close_rival
+2006_sharan,1693,बरवा,5860,BARWA,10.868,0.868,close_rival
+2006_sharan,1695,रामगढ़वा,5760,RAMGARHWA,19.354,0.854,close_rival
+2006_sharan,1695,रामगढ़वा,5839,RAMGARHWA,19.354,0.854,close_rival
+2006_sharan,1710,फुलवार उ0,5565,FULWAR NORTH,13.279,0.707,close_rival
+2006_sharan,1711,फुलवार द0,5566,FULWAR SOUTH,13.279,0.707,close_rival
+2006_sharan,1721,सिसवा प0,5791,SISWA WEST,13.917,0.894,close_rival
+2006_sharan,1722,सिसवा पूवी,5571,SISWA EAST,13.917,0.894,close_rival
+2006_sharan,1722,सिसवा पूवी,5790,SISWA EAST,13.917,0.894,close_rival
+2006_sharan,1723,मच्छरगावाॅं,5717,MACHARGAWA,6.488,0.25,weak_name
+2006_sharan,1727,कोटवा,5716,KOTWA,13.864,0.893,close_rival
+2006_sharan,1727,कोटवा,5781,KOTWA,13.864,0.893,close_rival
+2006_sharan,1728,बाथना,5693,BATHNA,12.871,0.838,close_rival
+2006_sharan,1728,बाथना,5708,BATHNA,12.871,0.838,close_rival
+2006_sharan,1732,अहिरौलिया,5706,AHIRAULIA,19.931,0.96,close_rival
+2006_sharan,1732,अहिरौलिया,5829,AHIRAULIA,19.931,0.96,close_rival
+2006_sharan,1738,जगीरहाॅं,5712,JAGIRANHA,6.45,0.287,weak_name
+2006_sharan,1744,द0 ढ़ेकहाॅं,5822,DHEKHAN SOUTH,10.708,0.584,close_rival
+2006_sharan,1755,रघुनाथपुर,5686,RAGHUNATHPUR,31.789,0.95,close_rival
+2006_sharan,1755,रघुनाथपुर,5838,RAGHUNATHPUR,31.789,0.95,close_rival
+2006_sharan,1755,रघुनाथपुर,5899,RAGHUNATH PUR,31.789,0.95,close_rival
+2006_sharan,1758,हरदिया,5846,HARDIYA,11.601,0.875,close_rival
+2006_sharan,1758,हरदिया,5894,HARDIYA,11.601,0.875,close_rival
+2006_sharan,1768,उ0 श्रीपुर,5877,SHIRPUR NORTH,10.171,0.476,close_rival
+2006_sharan,1769,द0 श्रीपुर,5878,SIRPUR SOUTH,7.911,0.424,close_rival
+2006_sharan,1777,जादोपुर,5670,YODO PUR,9.391,0.42,close_rival
+2006_sharan,1803,सरैया,5561,SAREYA,6.839,0.511,close_rival
+2006_sharan,1810,मझरिया,5544,MAJHARIYA,18.61,0.957,close_rival
+2006_sharan,1810,मझरिया,5782,MAJHARIYA,18.61,0.957,close_rival
+2006_sharan,1815,दक्षिणी नौनया,5786,NONEYA SOUTH,9.071,0.502,close_rival
+2006_sharan,1816,उतरी नौनया,5785,NONEYA NORTH,9.071,0.502,close_rival
+2006_sharan,1819,प0 सिसवा,5791,SISWA WEST,13.917,0.894,close_rival
+2006_sharan,1820,पूर्वी सिसवा,5571,SISWA EAST,13.917,0.894,close_rival
+2006_sharan,1820,पूर्वी सिसवा,5790,SISWA EAST,13.917,0.894,close_rival
+2006_sharan,1830,द0 बरियारीया,5858,BARIARIA SOUTH,12.322,0.7,close_rival
+2006_sharan,1841,लक्ष्मणपुर लछुमनवा,5850,LAXMIPUR LAXMANWA,7.85,0.159,weak_name
+2006_sharan,1848,पुरैनिया,5648,PURAINIYA,19.338,0.959,close_rival
+2006_sharan,1848,पुरैनिया,5776,PURAINIYA,19.338,0.959,close_rival
+2006_sharan,1855,महुआवा,5596,MAHUAWA,15.389,0.903,close_rival
+2006_sharan,1855,महुआवा,5773,MAHUAWA,15.389,0.903,close_rival
+2006_sharan,1863,हरपुर,5541,HARPUR,15.009,0.948,close_rival
+2006_sharan,1863,हरपुर,5589,HARPUR,15.009,0.948,close_rival
+2006_sharan,1869,गम्हरिया कला,5540,GAMHARIA,14.956,0.956,one_sided_qualifier
+2006_sharan,1887,मंगलपुर पटनी,5837,PATANI,10.352,0.874,extra_words
+2006_sharan,1890,बेेेेला,5831,BELA,6.809,0.643,close_rival
+2006_sharan,1913,कौड़िया,5592,KURIA,11.388,0.873,close_rival
+2006_sharan,1921,बखरी,5534,BAKHARI,15.388,0.889,close_rival
+2006_sharan,1921,बखरी,5671,BAKHARI,15.388,0.889,close_rival
+2006_sharan,1921,बखरी,5733,BAKHARI,15.388,0.889,close_rival
+2006_sharan,1928,जीहुली,5809,JIHULI NORTH,15.617,0.803,one_sided_qualifier
+2006_sharan,1955,मुडकुरवा,5735,BHURKURWA,6.122,0.229,weak_name
+2006_sharan,1986,प0 केसरिया लोहरगाॅवा,5697,KESARIA WEST,13.151,0.951,extra_words
+2006_sharan,1993,पूर्वी सुन्दापुर बिजधरी,5703,SUNDARPUR EAST,13.902,0.682,extra_words
+2006_sharan,1995,बथना,5693,BATHNA,13.699,0.892,close_rival
+2006_sharan,1995,बथना,5708,BATHNA,13.699,0.892,close_rival
+2006_sharan,2005,कुड़िया,5592,KURIA,12.216,0.937,close_rival
+2006_sharan,2065,निमी,1973,NEEMI,3.615,0.254,weak_name
+2006_sharan,218,बार,424,WAR,2.282,0.296,weak_name
+2006_sharan,2262,टण्डवा,1880,TARWAN,2.562,0.165,weak_name
+2006_sharan,2277,सण्डा,2012,MANDA,0.34,0.028,weak_name
+2006_sharan,2333,मनहारी,2029,MALHARI,3.098,0.178,weak_name
+2006_sharan,2353,रकवा,2251,RAQBA,3.195,0.224,weak_name
+2006_sharan,2376,पैकोलीवदी,2385,PAKAULI BADO,3.129,0.105,weak_name
+2006_sharan,2381,कररिया,2381,KAMLAKANT KARARIYA,10.61,0.943,extra_words
+2006_sharan,2514,बसडीला,2267,BASDILA KHAS,12.399,0.812,extra_words
+2006_sharan,2530,लछवार,2407,LAXWAR,3.723,0.208,weak_name
+2006_sharan,2532,फुलगुनी,2404,FULUGANI,6.444,0.258,weak_name
+2006_sharan,2591,सुरंगापुर भवानीचक,2609,SURUNGAPUR,19.002,0.756,extra_words
+2006_sharan,2630,मोदनगंज गोविन्दपुर,2652,MODAN GANJ,22.631,0.969,extra_words
+2006_sharan,2631,विशुनपुर ओकरी,2654,OKARI,8.117,0.853,extra_words
+2006_sharan,2675,अमाॅव,2812,AMAWAN,3.788,0.27,weak_name
+2006_sharan,2680,अमांव,2714,AMAWAN,3.788,0.27,weak_name
+2006_sharan,2714,जैतपुर कला,2706,JAITPUR,17.644,0.961,one_sided_qualifier
+2006_sharan,2758,अवर्हिया,2743,AWAHRIYA,4.158,0.271,weak_name
+2006_sharan,2795,मिट्टी,2779,BHITTI,2.5,0.134,weak_name
+2006_sharan,2815,सदुल्लहपुर,2808,SADULLAHPUR DARWAN,27.565,0.974,extra_words
+2006_sharan,2964,सिहागाॅव,2875,SINGHA GAON,6.744,0.276,weak_name
+2006_sharan,3019,दनियाॅ,2842,DAHNIA,2.532,0.185,weak_name
+2006_sharan,3107,माड़र उ0,3149,MARAR NORTH,10.17,0.925,close_rival
+2006_sharan,3107,माड़र उ0,3162,NORTH MARAR,10.17,0.925,close_rival
+2006_sharan,3109,उत्तर माड़़र,3149,MARAR NORTH,10.17,0.925,close_rival
+2006_sharan,3109,उत्तर माड़़र,3162,NORTH MARAR,10.17,0.925,close_rival
+2006_sharan,311,अनारी,351,AMARI,0.624,0.056,weak_name
+2006_sharan,3157,साढ उ0,3188,SAURH NORTH,3.001,0.256,weak_name
+2006_sharan,320,बनगरा,353,BANTARA,3.763,0.232,weak_name
+2006_sharan,3236,चन्दवार मिलिक,3196,CHANDWAR,17.708,0.926,extra_words
+2006_sharan,3250,लक्ष्मीपुर,3221,LUXMI PUR,8.36,0.294,weak_name
+2006_sharan,3251,पथरपटटी,3223,PATHAR GHATI,3.454,0.12,weak_name
+2006_sharan,3282,छैतल,3302,CHETTAL,6.337,0.291,weak_name
+2006_sharan,3393,बराही हसनपुर,3509,BARAHI,8.198,0.803,extra_words
+2006_sharan,3417,दीनापट्टी,3527,DEENA PATTI SAKHUA,20.997,0.897,extra_words
+2006_sharan,3500,बेहरी,3562,BAHAIRI,0.788,0.047,weak_name
+2006_sharan,3516,गशोशपुर,3545,GANESHPUR,5.746,0.219,weak_name
+2006_sharan,3529,बैसाढ़,3487,BASIADH,3.601,0.197,weak_name
+2006_sharan,353,पडरांवा,298,PARARWAN,5.254,0.276,weak_name
+2006_sharan,3538,मंगलवारा,3498,MAGANWARA,4.755,0.222,weak_name
+2006_sharan,3591,बि0दि0 कल्याणटोला,3982,BINDA DIYARA(KALYAN TOLA),6.979,0.157,weak_name
+2006_sharan,3600,कुतलुपुर,4031,KUTLUPUR DIYARA,22.756,0.969,extra_words
+2006_sharan,3613,सिघिंया,4011,SINGHIYA,5.045,0.253,weak_name
+2006_sharan,3637,बढौना,4015,BARAUHNA,4.333,0.234,weak_name
+2006_sharan,3644,मानकवाद पश्चिमी,4026,RAMANKABAD (WEST),2.858,0.121,weak_name
+2006_sharan,3646,मंझगाय,4021,MANJGAION,4.585,0.175,weak_name
+2006_sharan,3689,नीरपुर,4642,NIRDUR,3.584,0.207,weak_name
+2006_sharan,370,बेहनी,338,BERHANI,7.27,0.413,close_rival
+2006_sharan,3738,रेंडी,4585,RERI,2.237,0.218,weak_name
+2006_sharan,3916,ओड़ो,4787,ORDO,2.441,0.268,weak_name
+2006_sharan,4075,अपसढ़,4878,APSAND,1.735,0.111,weak_name
+2006_sharan,4077,ढेरा,4893,THERA,3.189,0.257,weak_name
+2006_sharan,412,असूढ़ा,578,ASURAHA,4.517,0.29,weak_name
+2006_sharan,4123,ढीबरा,5499,DHIWARA,3.488,0.263,weak_name
+2006_sharan,416,दक्षिणी कसवा वसिला,587,KASWABALIYA (SOUTH),3.418,0.134,weak_name
+2006_sharan,4163,वरावाँ,5512,BARANWA,3.171,0.191,weak_name
+2006_sharan,4166,गोविन्दपुर बौरही,5307,GOBINDPUR,21.836,0.852,extra_words
+2006_sharan,419,उत्तरी कसवा वसिला,586,KASWABALIYA (NORTH),3.418,0.134,weak_name
+2006_sharan,4206,दरवेशपुर उपरवार उत्तरी,5380,DARWESH PUR NORTH,24.501,0.943,extra_words
+2006_sharan,4207,दरवेशपुर उपरवार द0,5381,DARWESH PUR SOUTH,24.501,0.943,extra_words
+2006_sharan,424,दक्षिणी वारेन,594,WARNEY (SOUTH),2.858,0.202,weak_name
+2006_sharan,4240,नेउुरा,5268,NEORA,3.003,0.245,weak_name
+2006_sharan,4257,बड़ी टेगरौला,5428,BADI TENGLAILA,7.04,0.199,weak_name
+2006_sharan,4260,करंजा,5440,KARANJA GOWAI,12.721,0.95,extra_words
+2006_sharan,4278,महाबलीपुर,5459,MAHABALI PUR CHOK,23.371,0.906,extra_words
+2006_sharan,4351,धनावामुबारक,5239,DHANWAN MOBARAKPUR,7.448,0.195,weak_name
+2006_sharan,4395,परसाँवा,5482,PARSAMAN,5.418,0.271,weak_name
+2006_sharan,44,सौरगांठ,122,SOURGAON,5.973,0.248,weak_name
+2006_sharan,4415,हथिदह,5414,HATHIDAH BUZURG,16.901,1.0,one_sided_qualifier
+2006_sharan,4419,रामपुर,5423,RAMPUR DUMRA,12.198,0.902,extra_words
+2006_sharan,4423,मिखना,6121,BHIKHANA,4.59,0.244,weak_name
+2006_sharan,4447,जावे,6013,JABEY,3.343,0.257,weak_name
+2006_sharan,4458,मो0 पुरंदाहा पूरब,6056,MOGALIA PURAN DAHA (EAST),0.483,0.016,weak_name
+2006_sharan,449,बेहरा,513,BAHERA,3.356,0.248,weak_name
+2006_sharan,4505,बिठनौली पश्चिम,6091,BITHNAULI KHEMCHANDRA WEST,20.836,0.897,extra_words
+2006_sharan,4506,बिठनौली पूरब,6090,BITHNAULI KHEMCHANDRA EAST,20.836,0.897,extra_words
+2006_sharan,4510,बनभाग चुनापुर,6092,CHUNAPUR,20.518,0.966,extra_words
+2006_sharan,4519,सिधिंया,6148,SIGHIA,2.083,0.123,weak_name
+2006_sharan,4566,बीरपुर,6109,BIRPUR,15.822,0.852,close_rival
+2006_sharan,4599,महाराजगंज 2,5977,MAHRAJ GANJ-II,24.578,0.881,close_rival
+2006_sharan,4620,ज्ञानडोभ,5916,GYANDOV,1.466,0.062,weak_name
+2006_sharan,4653,गांगर,5951,GANGHAR GHOSH,6.89,0.606,extra_words
+2006_sharan,4662,ममरा लागन,6078,BHAWARA LAGAN,4.798,0.173,weak_name
+2006_sharan,4663,मोहनी,6085,MOHANI TIKAPUR,11.707,0.885,extra_words
+2006_sharan,4664,बैरेटा,6077,BARIATA,3.676,0.23,weak_name
+2006_sharan,4735,नहौरा,6358,NAHAUNA,3.533,0.232,weak_name
+2006_sharan,4781,रामपरु,6260,RAMPUR,2.096,0.124,weak_name
+2006_sharan,4792,सूर्यपुरा,6383,SURAJ PURA,6.195,0.241,weak_name
+2006_sharan,4809,मानुपर,6167,MANPUR,3.381,0.195,weak_name
+2006_sharan,4815,बरांव,6320,BARAWN,5.142,0.331,close_rival
+2006_sharan,484,सोनडीहा बाराहाट दक्षिणी,543,SONDIHA SOUTH,13.18,0.819,extra_words
+2006_sharan,485,सोनडीहा बाराहाट उत्तरी,542,SONDIHA NORTH,13.18,0.819,extra_words
+2006_sharan,4883,कटैया,6491,KADHAIYA,0.791,0.056,weak_name
+2006_sharan,5019,कुनौली राय,6745,KUBAULI RAM,4.929,0.174,weak_name
+2006_sharan,5073,पुरूषोत्तमपुर,6667,PURUSOTTAMPUR ANNU,30.325,0.801,extra_words
+2006_sharan,5074,सुलतानपुर,6603,SULTANPUR GHATAHO,22.354,0.911,extra_words
+2006_sharan,5076,मोख्तियारपुर,6597,MOKHTIYARPUR SALKHANI,28.082,0.949,extra_words
+2006_sharan,5091,साहबसेपुरा,6806,LATBASEPURA,5.6,0.188,weak_name
+2006_sharan,5098,नौआचब,6810,NAWACHAK,3.884,0.184,weak_name
+2006_sharan,5144,रायपुर बुजुर्ग,6922,RAIPUR,9.565,0.791,one_sided_qualifier
+2006_sharan,5145,पुसाही,6919,PURNAHI,0.37,0.019,weak_name
+2006_sharan,5171,द0 दरसौत,6818,DASUT,7.642,0.511,one_sided_qualifier
+2006_sharan,5188,चकमात पश्चिम,6755,CHAKTHAT WEST,5.98,0.265,weak_name
+2006_sharan,5189,चकमात पुरव,6754,CHAKTHAT EAST,5.98,0.265,weak_name
+2006_sharan,5190,सखना,6582,SAKHWA,3.591,0.223,weak_name
+2006_sharan,5268,सिरदिलपुर सुपोल,6735,SIRDILPUR,23.271,0.941,extra_words
+2006_sharan,5270,उतरी धमौल,6724,DHAMAUN NORTH,6.855,0.381,close_rival
+2006_sharan,5271,द0 धमौल,6725,DHAMAUN SOUTH,6.855,0.381,close_rival
+2006_sharan,5277,ााहपुर कुण्डी,6733,SHAHPUR UNDI,6.14,0.192,weak_name
+2006_sharan,5330,कौरू धौरू,7121,KAWARU DHAWARU,1.608,0.048,weak_name
+2006_sharan,5348,अशोक नगर,7079,ASHOK NAGAR CHUAKHRA,22.732,1.0,extra_words
+2006_sharan,5439,सज्जनपुर मटिहान,7011,SAJUANNUPUR MATIHAR,13.242,0.279,weak_name
+2006_sharan,5480,लावांकलां,6957,LAUA KALA,3.085,0.174,weak_name
+2006_sharan,5504,पिरौटा,6962,PIRAUTA KHAS,14.27,0.954,extra_words
+2006_sharan,5576,बहरमाड़र,7195,BAHAMARDAR,5.613,0.248,weak_name
+2006_sharan,5587,शेरपुर,6989,SHERPUR GHEGHATA,17.114,0.96,extra_words
+2006_sharan,5623,कुसुम्भा,7291,KUSMAHA,2.362,0.124,weak_name
+2006_sharan,5653,एकराम,7274,EAKRAMA,1.807,0.119,weak_name
+2006_sharan,5660,ऐफनी,7251,AFANI,1.79,0.146,weak_name
+2006_sharan,5678,अम्बा उत्तरी,7313,AMBA KALA NORTH,5.793,0.914,one_sided_qualifier
+2006_sharan,5679,अम्बा दक्षिणी,7314,AMBA KALA SOUTH,5.793,0.914,one_sided_qualifier
+2006_sharan,5689,सुगिया कटसरी,7337,SUGIA,10.889,0.944,extra_words
+2006_sharan,574,लौगाय,607,LOGAIN,4.141,0.239,weak_name
+2006_sharan,5753,बभनगामा रमनगरा,7604,BABHANGAMA,19.539,0.901,extra_words
+2006_sharan,5769,क्वारी मदन,7464,KNORTH MADAN,2.907,0.101,weak_name
+2006_sharan,5783,सिरौली प्रथम,7546,SIRAULI FIRST,6.081,0.165,weak_name
+2006_sharan,5793,रूपौली,7413,SAULI RUPAULI,10.753,0.686,extra_words
+2006_sharan,5797,डुमरा नुनौरा,7407,DUMRA,9.068,0.879,extra_words
+2006_sharan,5798,महथी उर्फ चन्दौली,7406,CHANDAULI,20.294,0.924,extra_words
+2006_sharan,5808,कौरिया,7561,KAURIYA LALPUR,10.273,0.941,extra_words
+2006_sharan,5869,बैरहाॅबराही,7384,BAIRAHA BARAHI JIWA,17.163,0.697,extra_words
+2006_sharan,5913,विष्णुपुर,7492,BISHANPUR,11.655,0.437,close_rival
+2006_sharan,5919,सिरसिया बाजार,7510,SIRSIYA,12.163,0.902,extra_words
+2006_sharan,5920,धरहरवा सहजौली,7494,DHARHARWA,15.451,0.881,extra_words
+2006_sharan,5979,बहला मधुसूदन,7523,BALHA MAKSUDAN,2.765,0.08,weak_name
+2006_sharan,6009,भाउर,7414,BAJITPUR BHAUR,9.567,0.938,extra_words
+2006_sharan,6014,महिसौथा,7422,MADHUSUDANPUR DUMRI URF MAHISAUTHA,22.19,0.968,extra_words
+2006_sharan,6024,कुंडवा,7658,KURWAN,4.421,0.254,weak_name
+2006_sharan,6054,भिटौली,7713,KUMTI BHITAULI,18.643,0.919,extra_words
+2006_sharan,6106,इगिलश,7829,ENGLISH,0.96,0.047,weak_name
+2006_sharan,6145,तेवया,7825,TEWTHA,1.471,0.083,weak_name
+2006_sharan,617,सिंहमा,855,SHIHMA,4.88,0.289,weak_name
+2006_sharan,6183,ओरमा,7901,ORMA MAKUND,5.997,0.845,extra_words
+2006_sharan,6239,बखरी बुजूर्ग,7878,BAKHARI,12.388,0.889,one_sided_qualifier
+2006_sharan,6262,वरूआ,7861,BADUA,0.659,0.054,weak_name
+2006_sharan,6267,गमीरार,7864,GABHIRAR,4.208,0.207,weak_name
+2006_sharan,6291,खेईवाॅ,7690,KHERWA,2.844,0.176,weak_name
+2006_sharan,6382,कटहरा कदमपुरा,7967,KADAMPURA,18.173,0.927,extra_words
+2006_sharan,6413,लक्ष्मिनियां,7953,LAXAMINIA,6.262,0.254,weak_name
+2006_sharan,6448,रामपुर,8011,RAMPUR RAJPUR,12.198,0.902,extra_words
+2006_sharan,6492,जापफरपुटटी,8359,JAFARPATTI,7.642,0.269,weak_name
+2006_sharan,6495,हसनपुर,8278,HASANPUR OSTI,17.345,0.961,extra_words
+2006_sharan,6518,साईन,8334,SAINE,3.622,0.278,weak_name
+2006_sharan,6523,मिश्रौलिया,8332,MISHRAULIA AFZALPUR,23.452,0.97,extra_words
+2006_sharan,6561,भकुरहर,8256,SHITAL BHAKURAHAR,21.174,1.0,extra_words
+2006_sharan,6568,माईल,8144,MAILE,3.982,0.298,weak_name
+2006_sharan,6575,सहदुल्लाहपुर धवौली,8152,SHAHDULLAHPUR,24.113,0.735,extra_words
+2006_sharan,6617,ह0 सुक्की,8310,HARLOCHANPUR SUKKI,8.602,0.699,extra_words
+2006_sharan,6627,अ0 लेवढ़न,8296,ALINAGAR LEVDHAN,12.239,0.771,extra_words
+2006_sharan,6645,अ0 चाॅंदे,8298,AZIZPUR CHANDE,9.252,0.721,extra_words
+2006_sharan,6665,चकसिंगार बरारी,8337,CHAKSINGAR,24.288,0.943,extra_words
+2006_sharan,6685,ाम्मोपुर कोआरी,8129,SHAMBHOPUR KOWARI,5.744,0.15,weak_name
+2006_sharan,6727,नौरंगिया परपरी,5180,NAURANGIYA DARDRI,10.416,0.284,weak_name
+2006_sharan,6758,रूपौलिया,4991,RUPWALIA,4.419,0.202,weak_name
+2006_sharan,6831,पश्चिम नातैन,5130,WESTI NAUTAN,3.023,0.199,weak_name
+2006_sharan,6861,उतरी धोधा,4974,NORTHI GHOGHA,2.409,0.142,weak_name
+2006_sharan,6862,दक्षिणी धोधा,4958,DAKSHINI GHOGHA,2.409,0.142,weak_name
+2006_sharan,6875,तेलपुर मु0,5033,TELPUR,15.166,0.956,extra_words
+2006_sharan,6883,पकड़ी मरहिया,5029,PAKRI MARRIHA,8.405,0.281,weak_name
+2006_sharan,6899,महोदीपुर,5080,MOHADDIPUR,7.729,0.276,weak_name
+2006_sharan,6900,छोकरहाँ,5068,DHOKRAHA,2.797,0.141,weak_name
+2006_sharan,6902,सेमराघाट,5065,BARWA SEMRAGHAT,19.358,0.9,extra_words
+2006_sharan,6914,शौकतिया,5072,JAWKATIA,1.286,0.06,weak_name
+2006_sharan,695,सगमा,973,LAGAMA,2.529,0.179,weak_name
+2006_sharan,7056,रजला,2507,RAJLA KALA,7.9,0.868,one_sided_qualifier
+2006_sharan,7059,टेलवा,2508,TELWA BAZAR,10.013,0.887,extra_words
+2006_sharan,7110,मलयपुर,2430,MALLEHPUR,8.579,0.341,close_rival
+2006_sharan,7116,गुगुलडीह,2427,GUGALDIH,15.858,0.663,close_rival
+2006_sharan,7124,बरियारपुर कांध,4399,BARIYARPUR,18.591,0.929,extra_words
+2006_sharan,7130,फरीदपुर,4406,FARIDPUR SAKRA,13.679,0.716,extra_words
+2006_sharan,7148,सिमरा,4106,SIMRA CHAK SRINATH,9.32,0.882,extra_words
+2006_sharan,7157,तेपरी,4108,TEPRI URF HASAN NAGAR,9.293,0.817,extra_words
+2006_sharan,716,सलेमपुर सैनी,1063,SALEMPUR,20.071,0.965,extra_words
+2006_sharan,7163,जनार जीवाजोर बेनीपुर,4084,JANADH JIWAJOR BENI,10.876,0.238,weak_name
+2006_sharan,7180,रामपुर,4091,RAMPUR SHAMBHUTA,12.198,0.902,extra_words
+2006_sharan,7194,रानी खैरा,4313,RANI KHAIRA URF BANUA,16.4,0.844,extra_words
+2006_sharan,7231,तरौरा गोपालपुर,4342,TARAURA,11.485,0.946,extra_words
+2006_sharan,7238,रजवारा,4336,RAJWARA BHAGWAN,11.341,0.852,extra_words
+2006_sharan,7297,मकदुमपुर कोदरिया,4282,MAKDUMPUR KODARIA NORTH,42.427,0.945,one_sided_qualifier
+2006_sharan,7356,गोरा,4384,GAURA,2.898,0.247,weak_name
+2006_sharan,7383,बलमी,4129,MAHAMADPUR BALMI,9.041,0.814,extra_words
+2006_sharan,7390,परीअसवाडी,4138,PATTI ASWARI,4.37,0.144,weak_name
+2006_sharan,7402,यजुआर प0,4225,JAJUARA WEST,2.101,0.117,weak_name
+2006_sharan,745,इस्लामपुर प0भिटा,941,ISMAILPUR PASCHIMI BHITHA,10.889,0.262,weak_name
+2006_sharan,7477,वसंतपुर दक्षिणी,4453,REWA BASANTPUR SOUTH,18.609,0.834,extra_words
+2006_sharan,7480,वसंतपुर उतरी,4452,REWA BASANTPUR NORTH,18.609,0.834,extra_words
+2006_sharan,7490,रामपुर विश्वनाथ,4451,REPURA RAMPUR BISNATH,23.238,0.695,extra_words
+2006_sharan,7491,रामपुर बल्ली,4450,REPORA RAMPUR BALI,15.251,0.654,extra_words
+2006_sharan,751,गोपालपुर,918,GOPALPUR DIMHA GOPALPUR,20.007,0.933,extra_words
+2006_sharan,7585,राज परौ ल,3656,PARAUL,12.038,1.0,extra_words
+2006_sharan,7654,वैरा,3727,BERA,2.526,0.26,weak_name
+2006_sharan,7694,एकडारा,3776,MAHUA EKDARA,7.959,0.815,extra_words
+2006_sharan,7704,चतरा गोवरौड़ा उत्तरा,3770,CHATRA GOTH NORTH,0.333,0.011,weak_name
+2006_sharan,7717,एकहत्था,3816,EKHATA,3.883,0.272,weak_name
+2006_sharan,7764,छरहारा,3835,DHARHARA,2.032,0.121,weak_name
+2006_sharan,779,रामपुर,1009,RAIPUR,3.417,0.215,weak_name
+2006_sharan,7837,गेहूॅंआ वेरिया,3938,GEHUMA BAIRIA,3.714,0.12,weak_name
+2006_sharan,7866,सुन्दरपुर,3894,SUNDAR PUR BHITTHI,22.46,0.969,extra_words
+2006_sharan,7871,समिति शिवीपट्टी,3967,SIBIPATTI,14.648,0.629,extra_words
+2006_sharan,788,बैकठपुर दुबौली,1002,BAIKATPUR DUDHAILA,10.492,0.23,weak_name
+2006_sharan,83,गौयारी,13,GAIYARI,3.808,0.272,weak_name
+2006_sharan,855,परचडी,1087,PARGHARI,4.565,0.226,weak_name
+2006_sharan,857,खरौनी,1110,SARAUNI,1.324,0.075,weak_name
+2006_sharan,861,तेलाथू,1094,BELTHU,2.388,0.124,weak_name
+2006_sharan,862,राजौर,1109,SAJAUR,3.363,0.21,weak_name
+2006_sharan,873,हसथ,1101,HAR NATH,0.144,0.01,weak_name
+2006_sharan,920,एकवना,1182,AKAUNA,0.364,0.028,weak_name
+2006_sharan,929,एरौड़ा,1364,AROURA,3.93,0.285,weak_name
+2006_sharan,934,एकौना,1370,EKAWANA,3.696,0.244,weak_name
+2006_sharan,987,प्रसौड़ा,1340,PARSONDA,0.359,0.018,weak_name
+2006_sharan,989,देवमलपुर,1330,DEOMALPUR BAHUDRI,18.471,0.813,extra_words

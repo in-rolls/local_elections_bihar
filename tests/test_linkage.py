@@ -1,130 +1,193 @@
-"""Cross-election GP linkage on name shapes seen in the 2016 and 2021 rosters."""
+"""Place names as the 2006, 2011, 2016 and 2021 sources print them."""
 
-import pandas as pd
-from preclink import ExactComparison
+import csv
 
-from local_elections_bihar.linkage.mukhiya import (
-    PlaceName,
-    english_key,
-    fold,
-    hindi_key,
-    link,
-    link_in_learned_blocks,
-    name_key,
-    romanized_key,
-)
+import pytest
+
+from local_elections_bihar.linkage import mukhiya, places
+
+BLOCK = "001"
 
 
-def frame(rows):
-    out = pd.DataFrame(rows, columns=["key", "native", "latin", "wards"])
-    out["district_code"], out["block_code"] = "29", "014"
-    out["name_key"] = [
-        name_key(n, r) for n, r in zip(out["native"], out["latin"], strict=True)
-    ]
-    return out
+def linked(left, right, script="hindi_english", wards=(None, None)):
+    """Link two lists of names printed in one block; returns name pairs."""
+    sides = []
+    for names, count in zip((left, right), wards, strict=True):
+        sides.append(
+            mukhiya.source([(n, "29", BLOCK, n, count) for n in names], crosswalk=None)
+        )
+    pairs, _ = mukhiya.link("test", *sides, script)
+    return dict(pairs.select("left", "right").iter_rows())
 
 
-def test_fold_absorbs_romanization_variants():
-    assert fold("03 - SHANKARDIH") == fold("shankardeeh")
-    assert fold("Bhagwatpur") == fold("bhagvatpur")
-    assert fold("Phoolwariya") == fold("fulvariya")
+def read(name):
+    return mukhiya.read_names([("k", BLOCK, name, None)])["k"]
 
 
-def test_numbers_and_directions_come_from_the_printed_name():
-    assert name_key("दरियापुर-२", "dariyapurag")[1] == {2}
-    assert name_key("10 - Rani -01", "10 - Rani -01")[1] == {1}
-    assert name_key("सनहा पूर्वी", "sanha purvi")[2] == {"east"}
+def test_usual_respellings_link():
+    pairs = {
+        "वाजिदपुर": "BAJIDPUR",
+        "शंकरडीह": "Shankardih",
+        "पररिया": "Padriya",
+        "बड़गाॅव": "BARGAON",
+        "मङवा": "Marwa",
+        "गम् भीरपुर": "GAMBHIRPUR",
+    }
+    assert linked(pairs, pairs.values()) == pairs
 
 
-def test_sibling_gps_with_different_numbers_never_pair():
-    left = frame([("a", "Dariyapur-1", "Dariyapur-1", 15)])
-    right = frame([("x", "दरियापुर-2", "dariyapurag", 11)])
-    assert link(left, right, ["block_code"], [PlaceName()], 0.5).empty
+def test_numbers_must_be_equal_in_any_script():
+    assert linked(["दरियापुर-२"], ["Dariyapur-1"]) == {}
+    assert linked(["दरियापुर-२", "दरियापुर-1"], ["Dariyapur-02", "Dariyapur 1"]) == {
+        "दरियापुर-२": "Dariyapur-02",
+        "दरियापुर-1": "Dariyapur 1",
+    }
+    # the 0 of an abbreviation is not a number
+    assert read("उ0 भवानीपुर").numbers == ()
 
 
-def test_one_to_one_assignment_prefers_the_closer_name():
-    left = frame([("a", "Sedhan", "Sedhan", 11), ("b", "Jethwar", "Jethwar", 12)])
-    right = frame([("x", "जेठवार", "jethwar", 12), ("y", "सेदहा", "sedaha", 11)])
-    pairs = link(left, right, ["block_code"], [PlaceName()], 0.6)
-    assert dict(zip(pairs["left"], pairs["right"], strict=True)) == {"a": "y", "b": "x"}
+def test_a_roman_numeral_needs_a_numbered_twin():
+    names = places.roman_sections(["siwan i", "siwan ii", "chikali (vi)", "rampur v"])
+    assert names == {"siwan i": ("siwan", 1), "siwan ii": ("siwan", 2)}
+    assert linked(["सिवान 1", "सिवान 2"], ["SIWAN-I", "SIWAN-II"]) == {
+        "सिवान 1": "SIWAN-I",
+        "सिवान 2": "SIWAN-II",
+    }
 
 
-def test_ward_pass_needs_equal_ward_counts():
-    left = frame([("a", "Parham", "Parham", 13)])
-    agree = frame([("x", "पड़हम", "padaham", 13)])
-    differ = frame([("x", "पड़हम", "padaham", 9)])
-    comparisons = [PlaceName(), ExactComparison("wards")]
-    assert len(link(left, agree, ["block_code"], comparisons, 0.8)) == 1
-    assert link(left, differ, ["block_code"], comparisons, 0.8).empty
+def test_a_roman_numeral_after_a_hyphen_needs_no_twin():
+    assert read("GOVINDPUR-II").numbers == (2,)
+    assert read("RAMPUR-V").numbers == ()
+    assert linked(["गोविन्दपुर 2"], ["GOVINDPUR-II"]) == {"गोविन्दपुर 2": "GOVINDPUR-II"}
 
 
-def test_qualifiers_conflict_only_within_a_family():
-    from local_elections_bihar.linkage.mukhiya import qualifiers_conflict
-
-    south = name_key("SINGHIYA BUJURG DAKSHANI", "singhiya bujurg dakshani")[2]
-    assert south == {"buzurg", "south"}
-    assert not qualifiers_conflict(south, name_key("सिंघिया बुजुर्ग दक्षिण", "")[2])
-    assert qualifiers_conflict(south, name_key("सिंघिया बुजुर्ग उत् तर", "")[2])
-    assert not qualifiers_conflict(frozenset({"kalan"}), frozenset({"north"}))
-    assert qualifiers_conflict(frozenset({"kalan"}), frozenset({"khurd"}))
-
-
-def test_english_and_hindi_compass_words_meet():
-    # Sharan's file writes the compass word in English, in brackets, or as a
-    # letter; the 2006 workbooks print the Hindi word or its abbreviation.
-    assert english_key("SARISAW PAHI (E)") == hindi_key(
-        "सरिसवपाही पूर्वी", "sarisavpahi purvi"
-    )
-    assert english_key("PAROO [N]") == hindi_key("पारू उत्तरी", "paru uttari")
-    assert english_key("NORTHI PATJIRAWA")[2] == {"north"}
-    # प0 is romanized "0v"; the word is dropped by position and is not a number
-    assert hindi_key("प0 वाखरपुर", "0v vakharpur") == (
-        fold("vakharpur"),
-        frozenset(),
-        {"west"},
-    )
-    assert english_key("FULWARIA-II")[1] == hindi_key("फुलवरिया-2", "phulwariya")[1]
+def test_filler_and_list_serials_come_off():
+    assert places.clean("कोरई पं0") == places.clean("ग्राम पंचायत कोरई")
+    assert read("पं0 पंडारक").qualifiers == {"west"}
+    listed = ["01 महमदा", "02 सराय", "03 बनसोही", "04 बिठुना", "05 शंकरपुर"]
+    assert places.prints_serials(listed)
+    assert places.clean(listed[0], listed=True) == "महमदा"
+    assert places.clean("लढ29 चौकीहसन", listed=True) == "चौकीहसन"
+    assert places.clean("उ0 भवानीपुर", listed=True) == "उ0 भवानीपुर"
+    # alone, a leading number may be the name: Rajasthan has 28 Gb
+    assert not places.prints_serials(["28 Gb", "Rampur", "Belwa", "Kurma", "Satha"])
 
 
-def test_opposite_compass_words_never_pair():
-    left = frame([("a", "x", "x", 1)])
-    right = frame([("x", "x", "x", 1)])
-    left["name_key"] = [english_key("SAKRI EAST")]
-    right["name_key"] = [hindi_key("सकरी पश्चिमी", "sakri pashchimi")]
-    assert link(left, right, ["block_code"], [PlaceName()], 0.5).empty
-    right["name_key"] = [hindi_key("सकरी पूर्वी", "sakri purvi")]
-    assert len(link(left, right, ["block_code"], [PlaceName()], 0.5)) == 1
+def test_short_names_need_a_closer_match():
+    assert linked(["बेन"], ["Ben"]) == {"बेन": "Ben"}
+    assert linked(["नो"], ["So"]) == {}
+    assert linked(["बेला"], ["Bera"]) == {}
 
 
-def test_romanized_compass_words_meet_english_ones():
-    # the 2016 form prints the Hindi word in Latin letters
-    assert romanized_key("05 - Siswa Pashchimi") == english_key("SISWA WEST")
-    assert romanized_key("RAGHUNATHPUR  DAKSHIN") == english_key("RAGHUNATHPUR SOUTH")
-    assert romanized_key("Dakshini Madhubani")[2] == {"south"}
-    assert romanized_key("03 - Dariyapur-2")[1] == {2}
+def test_a_rejected_pair_never_promotes_the_runner_up():
+    # both 2016 names prefer one 2021 name; the loser stays unlinked
+    assert linked(["रामपुर"], ["Rampur", "Rampura"]) == {"रामपुर": "Rampur"}
+    assert linked(["रामपुर", "रामपुर "], ["Rampur"]) == {}
 
 
-def test_blocks_are_learned_before_names_are_paired():
-    # Rampur recurs in both blocks; only the block tells the two apart.
-    names = ["Rampur", "Belwa", "Chikani", "Rampur", "Kurma", "Satha"]
-    coded = pd.DataFrame(
-        {
-            "key": list("abcdef"),
-            "district_code": "07",
-            "block_code": ["001"] * 3 + ["002"] * 3,
-            "name_key": [romanized_key(n) for n in names],
-        }
-    )
-    free = pd.DataFrame(
-        {
-            "key": [1, 2, 3, 4, 5, 6],
-            "district_code": "07",
-            "block_name": ["NORTH BLOCK"] * 3 + ["SOUTH BLOCK"] * 3,
-            "name_key": [english_key(n.upper()) for n in names],
-        }
-    )
-    pairs = link_in_learned_blocks(coded, free)
-    assert dict(zip(pairs["left"], pairs["right"], strict=True)) == dict(
-        zip("abcdef", [1, 2, 3, 4, 5, 6], strict=True)
-    )
-    assert set(pairs["link_pass"]) == {"block"}
+def test_extra_words_need_a_second_fact():
+    left, right = ["माधोपुर चतुरी"], ["Madhopur"]
+    assert linked(left, right) == {}
+    assert linked(left, right, wards=(13, 14)) == {}
+    assert linked(left, right, wards=(13, 13)) == {left[0]: right[0]}
+
+
+def test_word_order_may_differ():
+    assert linked(["राजपुर चौरा"], ["Choura Rajpur"]) == {"राजपुर चौरा": "Choura Rajpur"}
+
+
+def test_opposite_qualifiers_never_pair():
+    assert linked(["सकरी पश्चिमी"], ["SAKRI EAST"]) == {}
+    assert linked(["सकरी पूर्वी"], ["SAKRI EAST"]) == {"सकरी पूर्वी": "SAKRI EAST"}
+    conflict = mukhiya.qualifiers_conflict
+    assert not conflict(frozenset({"kalan"}), frozenset({"north"}))
+    assert conflict(frozenset({"kalan"}), frozenset({"khurd"}))
+
+
+def test_a_direction_glued_to_the_name_still_matches():
+    assert linked(["उत्तर सेरथु"], ["UTTARSERTHU"]) == {"उत्तर सेरथु": "UTTARSERTHU"}
+
+
+def test_a_stated_direction_outranks_a_missing_one():
+    assert linked(["सिसवा", "प0 सिसवा"], ["SISWA WEST"]) == {"प0 सिसवा": "SISWA WEST"}
+
+
+def test_every_spelling_of_a_direction_is_read():
+    # each is printed by one of the sources
+    spellings = {
+        "east": "East Purwi Purbee Purw पुर्वी पुरब पूवीँ (E) [E]",
+        "west": "West Pashichmi PACHAMAEE Pakshim पशिचमी पश्चमी पंश्चिम पश्विम प0 p0",
+        "north": "North utari Utri Uttri उत\u094d\u200dतर उतरी उ0 [N]",
+        "south": "South DKSHNI Dchni dachhin DASKHINI DASHIN dsakshin दक्षणी द0",
+        "middle": "Middle Madhay Madhy Madhyavarti (M) मध्य मघ्य मद्य म0",
+    }
+    for direction, words in spellings.items():
+        for word in words.split():
+            assert read(f"Sanha {word}").qualifiers == {direction}, word
+    assert read("E. Saren").qualifiers == {"east"}
+    for word in ("पशि\u094d च मी", "पश\u094d ि\u25ccचम"):
+        assert read(f"सनहा {word}").qualifiers == {"west"}, word
+
+
+def test_a_qualifier_glued_to_the_name_is_read():
+    read_as = {
+        "ALAMNAGARSOUTH": "south",
+        "Karhiyapurvi": "east",
+        "Chatrauttar": "north",
+        "Badwankala": "kalan",
+        "Jaitpur kla": "kalan",
+        "बड़वानकला": "kalan",
+        "घुसिया कला": "kalan",
+        "मटिहनिया काला": "kalan",
+        "Tiyarakhurd": "khurd",
+        "Samaharkhrud": "khurd",
+    }
+    for name, qualifier in read_as.items():
+        assert read(name).qualifiers == {qualifier}, name
+    assert read("DEORARH KALA KHURD").qualifiers == {"kalan", "khurd"}
+    for name in "CHAKLA SHERCHAKLA चकला शेरचकला सकला कलानौर कलापट्टी".split():
+        assert read(name).qualifiers == set(), name
+
+
+def test_names_that_only_resemble_a_direction_are_left_alone():
+    for name in "Pachrukhi Purwa Puraina Utesara Madhopur रामपुरवा उतरैन".split():
+        assert read(name).qualifiers == set(), name
+    assert read("UTTRA").words == ("uttra",)
+    assert read("DAKHIN GAON").words == ("dakhin", "gaon")
+
+
+def test_a_split_block_is_searched_in_every_part():
+    crosswalk = mukhiya.block_crosswalk("2011 district report")
+    assert crosswalk["16", "Mairwa"] == ({"001", "011", "012"}, "split")
+    # once linked to Bettiah, though its councils are Bhitahan's
+    assert crosswalk["01", "Bhitaha"] == ({"003"}, "same")
+    left = mukhiya.source([("a", "16", "Mairwa", "नवतन", None)], crosswalk)
+    rows = [("b", "16", "001", "NAUTAN", None), ("c", "16", "002", "NAUTAN", None)]
+    assert mukhiya.candidates(left, mukhiya.source(rows)) == [("a", "b")]
+
+
+def test_rows_filed_under_the_wrong_place_are_set_aside():
+    crosswalk = mukhiya.block_crosswalk("2006 SEC return")
+    rows = [("a", "01", "जन्दाहा", "वसंतपुर", None), ("b", "02", "ढाका", "रामपुर", None)]
+    found = mukhiya.source(rows, crosswalk)
+    assert set(found.names) == {"b"} and found.blocks["b"] is None
+
+
+def test_an_exception_stops_the_build_when_its_name_changes(tmp_path, monkeypatch):
+    path = tmp_path / "exceptions.csv"
+    monkeypatch.setattr(mukhiya, "EXCEPTIONS", path)
+    fields = "link left_key left_name right_key right_name decision".split()
+
+    def write(left_name, decision):
+        with path.open("w", newline="", encoding="utf-8") as file:
+            out = csv.writer(file)
+            out.writerow(fields)
+            out.writerow(
+                ["test", "मो", left_name, "Mohiuddinpur", "Mohiuddinpur", decision]
+            )
+
+    write("मो", "same")
+    assert linked(["मो"], ["Mohiuddinpur"]) == {"मो": "Mohiuddinpur"}
+    write("another name", "same")
+    with pytest.raises(ValueError, match="no longer matches"):
+        linked(["मो"], ["Mohiuddinpur"])

@@ -1,41 +1,40 @@
-"""Link Mukhiya seats across the 2011, 2016 and 2021 general elections.
+"""Link Mukhiya seats across the 2006, 2011, 2016 and 2021 general elections.
 
 No source carries a GP identifier that survives between elections: 2016 numbers
 GPs within a block and prints romanized names, 2021 uses district-wide panchayat
 ids and Devanagari names, and the 2011 district reports print Devanagari GP names
-under romanized block headings. District and block codes do agree between 2016
-and 2021, so GPs are linked by name inside a block.
+under romanized block headings.
 
-Devanagari names are romanized once with indicate's local model and kept in
-`place_transliterations.parquet`, so the link can be rebuilt without PyTorch.
-Matching uses preclink: block on district and block, score folded names, and take
-the optimal one-to-one assignment. Numbers and compass words in a name ("-2",
-"uttar") distinguish sibling GPs that otherwise share a name, so a pair whose
-numbers or directions disagree scores zero.
+Each source's block headings map to 2016 blocks through a reviewed crosswalk, and
+GPs are compared only inside them. `places` decides which names match. Ward counts
+serve as the second fact where both sources have them. Reviewed exceptions come
+first and override the names.
 
-The 2016-2021 link runs two passes. The first accepts names alone. The second,
-on what is left, also requires the same number of wards, an attribute that shares
-nothing with the name. Ward agreement among first-pass pairs is reported as the
-check on the name match and is not used to make those pairs.
+`gp_latin` columns romanize Devanagari names for display with indicate's local
+model. They play no part in the link.
 """
 
 import argparse
+import csv
 import hashlib
 import json
 import re
+from collections import defaultdict
 from dataclasses import dataclass
 from importlib.metadata import version
 from pathlib import Path
 
-import pandas as pd
 import polars as pl
-from preclink import ExactComparison, Pipeline
-from rapidfuzz import fuzz
+
+from local_elections_bihar.linkage import places
+from local_elections_bihar.linkage.places import Name
 
 DATA = Path("data")
 OUT = DATA / "release" / "linkage"
 TRANSLITERATIONS = OUT / "place_transliterations.parquet"
-BLOCKS_2011 = DATA / "manual" / "crosswalks" / "block_2011_2016.csv"
+BLOCKS = DATA / "manual" / "crosswalks" / "blocks_to_2016.csv"
+EXCEPTIONS = DATA / "manual" / "crosswalks" / "mukhiya_exceptions.csv"
+REVIEW = DATA / "checks" / "mukhiya_links_to_review.csv"
 INPUTS = {
     "seats_2016": DATA / "release/2016/seats.parquet",
     "seats_2021": DATA / "release/2021/seats.parquet",
@@ -44,10 +43,6 @@ INPUTS = {
     "seats_2006": DATA / "release/2006/seats.parquet",
     "sharan_2006": DATA / "release/2006/reservations.parquet",
 }
-NAME_THRESHOLD = 0.80
-# With equal weights on name and ward count, 0.80 means the ward counts agree
-# and the name scores at least 0.60.
-WARD_PASS_THRESHOLD = 0.80
 # Every district the 2011 reports cover, spelled as the reports print it.
 DISTRICTS_2011 = {
     "Aurangabad": "35",
@@ -74,30 +69,16 @@ DISTRICTS_2011 = {
     "SIWAN": "16",
     "W.CHAMPARAN": "01",
 }
-FOLDS = [
-    (r"[^a-z]", ""),
-    (r"aa+", "a"),
-    (r"ee+|ii+", "i"),
-    (r"oo+|uu+", "u"),
-    (r"w", "v"),
-    (r"z", "j"),
-    (r"ph", "f"),
-    (r"q", "k"),
-    (r"([bcdgjkpt])h", r"\1"),
-    (r"sh", "s"),
-    (r"rh", "r"),
-    (r"y", "i"),
-    (r"(.)\1", r"\1"),
-]
-DIRECTIONS = {
-    "east": r"purv|poorv|पूर्व|पूरब|purab",
-    "west": r"pash?chim|pachim|पश्चिम|पच्छिम",
-    "north": r"uttar|utter|उत्\s*तर|उतर",
-    "south": r"daksh[ai]n|dakchhin|dakhin|दक्षिण|दक्षिनी|दछिन",
-    # Twin villages are distinguished by these; "Kalan" is not "Khurd".
-    "kalan": r"\bkal[ae]?n\b|\bkalaan\b|कलां|कला\b",
-    "khurd": r"\bkhurd\b|\bkhurad\b|खुर्द",
-    "buzurg": r"\bbuzurg\b|\bbujurg\b|बुजुर्ग|बुज़ुर्ग",
+# Twin villages are distinguished by these; "Kalan" is not "Khurd". Sources glue
+# them to the name ("Badwankala", "Tiyarakhurd") and shorten Kalan to Kala, Kla.
+# Chakla is a word of its own.
+# The Devanagari patterns avoid \b, which Python does not see after a vowel sign.
+TWINS = {
+    "kalan": r"\bkal[ae]?n\b|\bkalaan\b|(?<=[a-z]{3})(?<!cha)\s?k(?:al|l)a\s*$"
+    r"|(?<=[a-z]{3}\s)kala\b"
+    r"|(?:\s|(?<=[\u0900-\u097f]{2})(?<!च))कला[ंँ]?(?![\u0900-\u097f])|\sकाला\s*$",
+    "khurd": r"kh(?:ur|ura|ru)dh?\b|ख[ुू]?र्द",
+    "buzurg": r"\bbuzurg\b|\bbujurg\b|ब[ुू](?:ज़?[ुू]र्|र्ज[ुू]?)ग",
 }
 # Sharan's file names its districts in English; the 2006 workbooks in Hindi.
 DISTRICTS_SHARAN = {
@@ -186,34 +167,46 @@ DISTRICT_CODES_SHARAN = {
 # abbreviation (उ0). Each side's word is read into the key and taken out of the
 # name, so the rest of the name is compared like with like.
 COMPASS_ENGLISH = {
-    "east": r"\beast[i]?\b|\bpoorav\b|[\[(]\s*e\s*[\])]",
-    "west": r"\bwest[i]?\b|[\[(]\s*w\s*[\])]",
-    "north": r"\bnorth[i]?\b|[\[(]\s*n\s*[\])]",
-    "south": r"\bsouth[i]?\b|[\[(]\s*s\s*[\])]",
-    "middle": r"\bmiddle\b",
+    "east": r"\beast(?:i|ri)?\b|\bpoorav\b|[\[(]\s*e\s*[\])]|^e\.\s",
+    "west": r"\bwest[i]?\b|[\[(]\s*w\s*[\])]|^w\.\s",
+    "north": r"\bnorth[i]?\b|[\[(]\s*n\s*[\])]|^n\.\s",
+    "south": r"\bsouth[i]?\b|[\[(]\s*s\s*[\])]|^s\.\s",
+    "middle": r"\bmiddle\b|[\[(]\s*m\s*[\])]",
 }
+# Includes the misspellings the sources print: पुर्वी, पशिचमी, दक्षणी. Short ones
+# must stand alone, since पुरवा (hamlet) ends many names.
 COMPASS_HINDI = {
-    "east": r"पूर्वी?|पूरबी?|पू0",
-    "west": r"पश्चिमी?|पच्छिमी?|प0",
-    "north": r"उत्\s*तर[ीा]?|उतर[ी]?|उ0",
-    "south": r"दक्षिण[ी]?|दक्षिनी|दछिन|द0",
-    "middle": r"मध्य",
+    "east": r"प[ुू]र्[वब]ी?|पूर[वब]ी?|(?<!\S)(?:पुर[वब]ी?|पूवीँ?|पर्वी|पु0)(?!\S)|पू0",
+    "west": r"पं?श[ि्]*\s*[चव][ि्]*(?:\s*मी?(?!\S)|मी?)|^पं0(?=\s)|पच्छिमी?|प0",
+    "north": r"उत्\s*तर[ीा]?|उतर(?![ैेथ])ी?|उ0",
+    "south": r"दक्ष[िीं]*[णन]ी?|द[खछ]िन|द0",
+    "middle": r"म[धघ]्य(?:वर्ती)?|(?<!\S)मद्य(?!\S)|म0\s*$",
 }
 COMPASS_WORD = re.compile("|".join(COMPASS_HINDI.values()))
-# Used only when the romanization does not keep the print's word boundaries.
-COMPASS_LATIN = re.compile(
-    r"\b(p[uo]+rv[ia]?|purabi?|pash?chh?im[ia]?|pachh?imi?|utt?[ae]r[ia]?"
-    r"|daksh[ai]n[ia]?|dakchhin|dakhin|madhya)\b"
-)
+# The spellings the 2016 form and the romanizations use: PASHICHMI, UTRI, DCHNI.
 COMPASS_ROMANIZED = {
-    "east": r"\bp[uo]+rv[ia]?\b|\bpurabi?\b",
-    "west": r"\bpash?chh?im[ia]?\b|\bpachh?imi?\b",
-    "north": r"\butt?[ae]r[ia]?\b",
-    "south": r"\bdaksh[ai]n[ia]?\b|\bdakchhin\b|\bdakhin\b",
-    "middle": r"\bmadhya\b",
+    "east": r"\bp[uo]+r(?:v[iay]?|wi?|a?[bv](?:i|ee)?)\b",
+    "west": r"\bpa[sc][achi]{0,6}m(?:i|a?ee)?\b|\bpakshimi?\b|\bp0\b",
+    "north": r"\but+[ae]?r(?:i|a|ee)?\b|(?<=\w\s)utta\s*$",
+    "south": r"\bda?(?:ka)?s?[kc][chs]*[ai]?n(?:i|a|ee)?\b|\bdashin\b|\bdsakshin\b",
+    "middle": r"\bmadh(?:ya|ay|y)(?:varti)?\b",
 }
-ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4}
-DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+# Glued to the end of a longer name: ALAMNAGARSOUTH, Karhiyapurvi, Chatrauttar.
+COMPASS_GLUED = {
+    "east": r"(?<=[a-z]{4})(?:east|purvi)\b",
+    "west": r"(?<=[a-z]{4})(?:west|pas?chimi?)\b",
+    "north": r"(?<=[a-z]{4})(?:north|uttari?)\b",
+    "south": r"(?<=[a-z]{4})(?:south|dakshini?)\b",
+    "middle": r"(?<=[a-z]{4})madhya\b",
+}
+# Every way a source writes each direction. A source mixes them: the 2016 form
+# prints "Parsauni south" beside "Parsauni Dakshini".
+COMPASS = {
+    d: "|".join(
+        (COMPASS_ENGLISH[d], COMPASS_HINDI[d], COMPASS_ROMANIZED[d], COMPASS_GLUED[d])
+    )
+    for d in COMPASS_ENGLISH
+}
 CODE_PREFIX = re.compile(r"^\s*\d+\s*-\s*")
 
 
@@ -229,135 +222,160 @@ def qualifiers_conflict(a, b):
     return any((a & f) and (b & f) and (a & f) != (b & f) for f in QUALIFIER_FAMILIES)
 
 
-def fold(name):
-    """Collapse spellings that romanizations of one Hindi name differ by."""
-    text = CODE_PREFIX.sub("", name or "").lower()
-    for pattern, replacement in FOLDS:
-        text = re.sub(pattern, replacement, text)
-    return text
-
-
-def name_key(native, latin):
-    """Folded romanized name, with numbers and directions read from the printed
-    name: the transliterator does not reliably keep digits."""
-    printed = CODE_PREFIX.sub("", native or "").translate(DIGITS).lower()
-    numbers = frozenset(int(n) for n in re.findall(r"\d+", printed))
-    directions = frozenset(d for d, p in DIRECTIONS.items() if re.search(p, printed))
-    return fold(latin), numbers, directions
+def compass(text):
+    return frozenset(d for d, p in COMPASS.items() if re.search(p, text))
 
 
 def twins(text):
-    return frozenset(
-        d for d in ("kalan", "khurd", "buzurg") if re.search(DIRECTIONS[d], text)
-    )
+    return frozenset(d for d, p in TWINS.items() if re.search(p, text))
 
 
-def english_key(name):
-    """`name_key` for a name printed in English, as in Sharan's file."""
-    text = name.lower()
-    compass = frozenset(d for d, p in COMPASS_ENGLISH.items() if re.search(p, text))
-    for pattern in COMPASS_ENGLISH.values():
-        text = re.sub(pattern, " ", text)
-    numbers = {int(n) for n in re.findall(r"\d+", text)}
-    numbers |= {ROMAN[n] for n in re.findall(r"[-\s](i{1,3}|iv)\s*$", text)}
-    text = re.sub(r"[-\s](i{1,3}|iv)\s*$", " ", text)
-    return fold(text), frozenset(numbers), compass | twins(text)
-
-
-def romanized_key(name):
-    """`name_key` for a Hindi name printed in Latin letters, as on the 2016
-    form ("SINGHIYA BUJURG DAKSHANI"), with the compass word taken out of the
-    name so it meets `english_key`. A form may also use the English word."""
-    text = CODE_PREFIX.sub("", name).lower()
-    compass = frozenset(
-        d
-        for d in COMPASS_ENGLISH
-        if re.search(COMPASS_ENGLISH[d], text) or re.search(COMPASS_ROMANIZED[d], text)
-    )
-    for pattern in (*COMPASS_ENGLISH.values(), *COMPASS_ROMANIZED.values()):
-        text = re.sub(pattern, " ", text)
-    numbers = frozenset(int(n) for n in re.findall(r"\d+", text))
-    return fold(text), numbers, compass | twins(text)
-
-
-def hindi_key(native, latin):
-    """`name_key` for a Devanagari name, with its compass word read from the
-    print and taken out of the romanization to match `english_key`. The model
-    romanizes an abbreviation unpredictably (प0 as "0v"), so the word is
-    dropped by its position in the name wherever the words line up."""
-    printed = native.translate(DIGITS)
-    compass = frozenset(d for d, p in COMPASS_HINDI.items() if re.search(p, printed))
-    numbers = frozenset(
-        int(n) for n in re.findall(r"\d+", COMPASS_WORD.sub(" ", printed)) if int(n)
-    )
-    words, romanized = printed.split(), latin.lower().split()
-    if len(words) == len(romanized):
-        stem = " ".join(
-            r
-            for w, r in zip(words, romanized, strict=True)
-            if not COMPASS_WORD.fullmatch(w)
-        )
-    else:
-        stem = latin.lower()
-    return fold(COMPASS_LATIN.sub(" ", stem)), numbers, compass | twins(printed)
-
-
-def similarity(a, b):
-    """Name similarity in [0, 1]; the consonant skeleton forgives vowel
-    spellings at a small cost."""
-    if not a or not b:
-        return 0.0
-    skeleton = fuzz.ratio(re.sub("[aeiou]", "", a), re.sub("[aeiou]", "", b)) - 5
-    return max(fuzz.ratio(a, b), skeleton) / 100
+def without_compass(text):
+    """The name less its direction, unless the direction is the name: Uttra,
+    Dakhin Gaon (gaon is "village")."""
+    rest = text
+    for pattern in COMPASS.values():
+        rest = re.sub(pattern, " ", rest)
+    village = places.letters(rest)
+    return text if village in ("", "gaon", "gaav", "gaanv", "gaamv") else rest
 
 
 @dataclass(frozen=True, slots=True)
-class PlaceName:
-    """preclink comparison on `name_key` tuples."""
+class Source:
+    """One source's GPs: printed names, and the 2016 blocks each may fall in."""
 
-    column: str = "name_key"
-    weight: float = 1.0
-
-    def compare(self, left, right):
-        scores = []
-        for (a, a_num, a_dir), (b, b_num, b_dir) in zip(left, right, strict=True):
-            conflict = (a_num and b_num and a_num != b_num) or qualifiers_conflict(
-                a_dir, b_dir
-            )
-            scores.append(0.0 if conflict else similarity(a, b))
-        return pd.Series(scores, index=left.index)
+    names: dict
+    printed: dict
+    district: dict
+    blocks: dict
 
 
-def link(left, right, block, comparisons, threshold):
-    """Optimal one-to-one pairs within blocks, run one district at a time so the
-    assignment matrix stays the size of a district."""
-    pipeline = (
-        Pipeline()
-        .block(on=block)
-        .score(comparisons=comparisons)
-        .filter(min_score=threshold)
-        .decide(method="hungarian")
-        .build()
-    )
-    found = []
-    for district in sorted(set(left["district_code"]) & set(right["district_code"])):
-        lg = left[left["district_code"] == district].reset_index(drop=True)
-        rg = right[right["district_code"] == district].reset_index(drop=True)
-        matches = pipeline.link(lg, rg).matches
-        if matches.empty:
-            continue
-        found.append(
-            pd.DataFrame(
-                {
-                    "left": lg.loc[matches["left_index"], "key"].to_numpy(),
-                    "right": rg.loc[matches["right_index"], "key"].to_numpy(),
-                    "name_score": matches["name_key_score"].to_numpy(),
-                }
-            )
+def block_crosswalk(source):
+    """Block heading to its 2016 blocks and how they relate."""
+    found = {}
+    table = pl.read_csv(BLOCKS, infer_schema=False).filter(pl.col("source") == source)
+    for r in table.iter_rows(named=True):
+        key = (r["district_code"], r["block_heading"] or "")
+        codes, _ = found.setdefault(key, (set(), r["relation"]))
+        if r["block_code_2016"]:
+            codes.add(r["block_code_2016"])
+    return found
+
+
+def read_names(rows):
+    """`Name` for each (key, heading, printed name, wards). Serials and Roman
+    numerals are judged on all the names under one heading."""
+    listed = defaultdict(list)
+    for _, heading, name, _ in rows:
+        listed[heading].append(CODE_PREFIX.sub("", name or ""))
+    cleaned, sections = {}, {}
+    for heading, names in listed.items():
+        serials = places.prints_serials(names)
+        cleaned[heading] = {n: places.clean(n, listed=serials) for n in names}
+        sections[heading] = places.roman_sections(list(cleaned[heading].values()))
+    out = {}
+    for key, heading, name, wards in rows:
+        text = cleaned[heading][CODE_PREFIX.sub("", name or "")]
+        roman = ()
+        if text in sections[heading]:
+            text, number = sections[heading][text]
+            roman = (number,)
+        rest = without_compass(text)
+        words = tuple(w for w in map(places.letters, rest.split()) if w)
+        out[key] = Name(
+            words=words,
+            whole=places.letters(text),
+            numbers=roman or places.numbers(rest),
+            qualifiers=compass(text) | twins(text),
+            wards=wards,
         )
-    if not found:
-        return pd.DataFrame(columns=["left", "right", "name_score"])
-    return pd.concat(found, ignore_index=True)
+    return out
+
+
+def source(rows, crosswalk=None):
+    """A `Source` from (key, district code, heading, printed name, wards). Without
+    a crosswalk the heading is already a 2016 block code."""
+    kept, blocks = [], {}
+    for key, district, heading, name, wards in rows:
+        codes, relation = (
+            ({heading}, "same")
+            if crosswalk is None
+            else crosswalk[district, heading or ""]
+        )
+        if relation in ("wrong_district", "wrong_office"):
+            continue
+        # None: the source does not separate the district's blocks.
+        blocks[key] = None if relation == "whole_district" else codes
+        kept.append((key, (district, heading), name, wards))
+    return Source(
+        names=read_names(kept),
+        printed={key: name for key, _, name, _ in kept},
+        district={key: heading[0] for key, heading, _, _ in kept},
+        blocks=blocks,
+    )
+
+
+def candidates(left, right):
+    """Pairs whose reviewed 2016 blocks overlap."""
+    by_district = defaultdict(list)
+    for key, district in right.district.items():
+        by_district[district].append((key, right.blocks[key]))
+    return [
+        (a, b)
+        for a, district in left.district.items()
+        for b, blocks in by_district[district]
+        if left.blocks[a] is None or blocks is None or left.blocks[a] & blocks
+    ]
+
+
+def exceptions(link, left, right):
+    """Reviewed decisions for one link. Stops if a listed name has changed, since
+    the decision was about that name."""
+    decided = {"same": [], "different": []}
+    with EXCEPTIONS.open(newline="", encoding="utf-8") as file:
+        for r in csv.DictReader(file):
+            if r["link"] != link:
+                continue
+            for side, place in ((left, "left"), (right, "right")):
+                if side.printed.get(r[f"{place}_key"]) != r[f"{place}_name"]:
+                    raise ValueError(f"Reviewed exception no longer matches: {r}")
+            decided[r["decision"]].append((r["left_key"], r["right_key"]))
+    return decided["same"], set(decided["different"])
+
+
+def link(name, left, right, script="hindi_english"):
+    """Linked pairs and pairs to review."""
+    same, different = exceptions(name, left, right)
+    taken = {a for a, _ in same}, {b for _, b in same}
+    pairs = [
+        (a, b)
+        for a, b in candidates(left, right)
+        if a not in taken[0] and b not in taken[1] and (a, b) not in different
+    ]
+    found = places.decide(
+        places.score_pairs(pairs, left.names, right.names, script, qualifiers_conflict)
+    )
+    reviewed = pl.DataFrame(same, schema=["left", "right"], orient="row").select(
+        pl.col("left", "right").cast(pl.String), link_basis=pl.lit("reviewed")
+    )
+    linked = pl.concat(
+        [found.filter(pl.col("link_basis").is_not_null()), reviewed], how="diagonal"
+    ).select("left", "right", "name_log_odds", "name_share", "link_basis")
+    review = found.filter(pl.col("review_reason").is_not_null()).select(
+        pl.lit(name).alias("link"),
+        pl.col("left").alias("left_key"),
+        pl.col("left").replace_strict(left.printed).alias("left_name"),
+        pl.col("right").alias("right_key"),
+        pl.col("right").replace_strict(right.printed).alias("right_name"),
+        "name_log_odds",
+        "name_share",
+        "review_reason",
+    )
+    return rounded(linked), rounded(review).sort("left_key", "right_key")
+
+
+def rounded(table):
+    return table.with_columns(pl.col("name_log_odds", "name_share").round(3))
 
 
 def transliterations(path=TRANSLITERATIONS):
@@ -426,41 +444,34 @@ def gps_2021(translit):
     )
 
 
-def frame(gps, native, latin):
-    columns = [c for c in ("key", "district_code", "block_code", "wards") if c in gps]
-    out = gps.select(columns).to_pandas()
-    out["name_key"] = [
-        name_key(n, r)
-        for n, r in zip(gps[native].to_list(), gps[latin].to_list(), strict=True)
-    ]
-    return out
+def source_2016():
+    g16 = gps_2016()
+    columns = g16.select("key", "district_code", "block_code", "name", "wards")
+    return g16, source(columns.iter_rows())
+
+
+def source_2021(g21):
+    return source(
+        g21.select(
+            "key",
+            "district_code",
+            pl.concat_str(
+                "block_code", pl.col("block").str.strip_chars(), separator=" "
+            ),
+            "name",
+            "wards",
+        ).iter_rows(),
+        block_crosswalk("2021 SEC portal"),
+    )
 
 
 def link_2016_2021(translit):
-    g16, g21 = gps_2016(), gps_2021(translit)
-    left, right = frame(g16, "name", "name"), frame(g21, "name", "latin")
-    block = ["district_code", "block_code"]
-    first = link(left, right, block, [PlaceName()], NAME_THRESHOLD).assign(
-        link_pass="name"
-    )
-    rest_l = left[~left["key"].isin(first["left"])]
-    rest_r = right[~right["key"].isin(first["right"])]
-    second = link(
-        rest_l,
-        rest_r,
-        block,
-        [PlaceName(), ExactComparison("wards")],
-        WARD_PASS_THRESHOLD,
-    ).assign(link_pass="name_and_wards")
-    pairs = pl.from_pandas(pd.concat([first, second], ignore_index=True))
-    pairs = pairs.with_columns(
-        pl.when(pl.col("link_pass") == "name_and_wards")
-        .then(None)
-        .otherwise(pl.col("name_score"))
-        .alias("name_score_first_pass")
-    )
+    g21 = gps_2021(translit)
+    g16, right = source_2016()
+    left = source_2021(g21)
+    pairs, review = link("2016_2021", left, right)
     out = (
-        pairs.rename({"left": "key_2016", "right": "unit_id_2021"})
+        pairs.rename({"left": "unit_id_2021", "right": "key_2016"})
         .join(
             g16.select(
                 pl.col("key").alias("key_2016"),
@@ -479,100 +490,101 @@ def link_2016_2021(translit):
                 pl.col("name").alias("gp_2021"),
                 pl.col("latin").alias("gp_latin_2021"),
                 pl.col("wards").alias("wards_2021"),
+                pl.col("reserved_raw").alias("reserved_2021"),
             ),
             on="unit_id_2021",
         )
-        .select(
-            "district_code",
-            "block_code",
-            "unit_code",
-            "unit_id_2021",
-            "panchayat_id",
-            "gp_2016",
-            "gp_2021",
-            "gp_latin_2021",
-            method_beside("gp_latin_2021"),
-            "wards_2016",
-            "wards_2021",
-            "name_score",
-            "link_pass",
+        .join(
+            g16.select(
+                pl.col("key").alias("key_2016"),
+                pl.col("reserved_raw").alias("reserved_2016"),
+            ),
+            on="key_2016",
         )
         .sort("district_code", "block_code", "unit_code")
     )
-    first_pass = out.filter(pl.col("link_pass") == "name")
-    agree = (first_pass["wards_2016"] == first_pass["wards_2021"]).mean()
-    shuffled = first_pass.with_columns(
-        pl.col("wards_2021").shuffle(seed=1).over("district_code", "block_code")
+    by_name = out.filter(pl.col("link_basis") == "name")
+    both = out.filter(pl.col("reserved_2016").is_not_null()).with_columns(
+        reservation("reserved_2016"), reservation("reserved_2021")
     )
-    placebo = (shuffled["wards_2016"] == shuffled["wards_2021"]).mean()
+    held, held_chance = agreement(both, "reserved_2016", "reserved_2021")
+    wards, wards_chance = agreement(by_name, "wards_2016", "wards_2021")
     checks = {
         "gps_2016": g16.height,
         "gps_2021": g21.height,
         "linked": out.height,
-        "linked_by_name": first_pass.height,
-        "linked_by_name_and_wards": out.height - first_pass.height,
-        "unlinked_2016": g16.height - out.height,
-        "unlinked_2021": g21.height - out.height,
-        "ward_count_agreement_name_pass": round(agree, 4),
-        "ward_count_agreement_shuffled_within_block": round(placebo, 4),
+        **bases(out),
+        "to_review": review.height,
+        "ward_count_agreement_name_links": wards,
+        "ward_count_agreement_random_pairing": wards_chance,
+        "with_reservation": both.height,
+        "reservation_agreement": held,
+        "reservation_agreement_random_pairing": held_chance,
     }
-    return out, checks
+    columns = (
+        "district_code",
+        "block_code",
+        "unit_code",
+        "unit_id_2021",
+        "panchayat_id",
+        "gp_2016",
+        "gp_2021",
+        "gp_latin_2021",
+        method_beside("gp_latin_2021"),
+        "wards_2016",
+        "wards_2021",
+        "name_log_odds",
+        "name_share",
+        "link_basis",
+    )
+    return out.select(columns), review, checks
 
 
-def blocks_2011():
-    """2011 block headings to 2016 block codes, from the reviewed crosswalk. A
-    block can appear under two headings in one report, so the map is many to one."""
+def reservation(column):
+    """Printed reservation as caste and woman, which 2016 and 2021 space and
+    hyphenate differently ("अनारक्षित(महिला)", "अनारक्षित  (महिला)")."""
     return (
-        pl.read_csv(
-            BLOCKS_2011,
-            schema_overrides={"district_code": pl.String, "block_code_2016": pl.String},
-        )
-        .filter(pl.col("decision") == "linked")
-        .select(
-            pl.concat_str("district_code", "block_2011", separator="|").alias(
-                "block_key"
-            ),
-            pl.col("block_code_2016").alias("block_code"),
-            pl.col("name_score").alias("block_score"),
-        )
+        pl.col(column)
+        .str.replace_all("(अन्य)", "", literal=True)
+        .str.replace_all(r"[\s-]", "")
+        .alias(column)
     )
 
 
+def bases(table):
+    counts = table["link_basis"].value_counts(sort=True)
+    return {f"linked_by_{b}": n for b, n in counts.iter_rows()}
+
+
 def link_2011_2016(translit):
-    g16 = gps_2016()
+    g16, right = source_2016()
     w11 = (
         pl.read_parquet(INPUTS["winners_2011"])
         .filter(~pl.col("seat_label_repeated"))
         .with_columns(
-            district_code=pl.col("district_raw").replace_strict(DISTRICTS_2011),
+            district_2011=pl.col("district_raw").replace_strict(DISTRICTS_2011),
             latin=pl.col("panchayat_raw").replace_strict(translit, default=None),
         )
     )
-    blocks = blocks_2011()
-    w11 = w11.with_columns(
-        block_key=pl.concat_str("district_code", "block_raw", separator="|")
-    ).join(blocks, on="block_key", how="left")
-    located = w11.filter(pl.col("block_code").is_not_null())
-    left = frame(
-        located.with_columns(key=pl.col("record_id"), wards=pl.lit(None)),
-        "panchayat_raw",
-        "latin",
+    left = source(
+        w11.select(
+            "record_id",
+            "district_2011",
+            "block_raw",
+            "panchayat_raw",
+            wards=pl.lit(None, pl.Int64),
+        ).iter_rows(),
+        block_crosswalk("2011 district report"),
     )
-    right = frame(g16, "name", "name")
-    pairs = pl.from_pandas(
-        link(
-            left, right, ["district_code", "block_code"], [PlaceName()], NAME_THRESHOLD
-        )
-    )
+    pairs, review = link("2011_2016", left, right)
     out = (
         pairs.rename({"left": "record_id_2011", "right": "key_2016"})
         .join(
-            located.select(
+            w11.select(
                 pl.col("record_id").alias("record_id_2011"),
                 pl.col("block_raw").alias("block_2011"),
                 pl.col("panchayat_raw").alias("gp_2011"),
                 pl.col("latin").alias("gp_latin_2011"),
-                "block_score",
             ),
             on="record_id_2011",
         )
@@ -596,20 +608,20 @@ def link_2011_2016(translit):
             "gp_latin_2011",
             method_beside("gp_latin_2011"),
             "gp_2016",
-            "block_score",
-            "name_score",
+            "name_log_odds",
+            "name_share",
+            "link_basis",
         )
         .sort("district_code", "block_code", "unit_code")
     )
     checks = {
         "records_2011": pl.read_parquet(INPUTS["winners_2011"]).height,
         "records_2011_unrepeated_labels": w11.height,
-        "records_2011_block_located": located.height,
-        "block_headings_2011": w11["block_key"].n_unique(),
-        "block_headings_linked": blocks.height,
         "linked": out.height,
+        **bases(out),
+        "to_review": review.height,
     }
-    return out, checks
+    return out, review, checks
 
 
 def gps_2006():
@@ -627,50 +639,16 @@ def gps_2006():
     )
 
 
-def link_in_learned_blocks(coded, free):
-    """Pair two lists of gram panchayats that divide a district into blocks
-    differently. `coded` carries `block_code`; `free` carries its own
-    `block_name` (possibly missing). Common names recur across a district's
-    blocks, so a first pass over whole districts is used only to learn which
-    coded block each of `free`'s blocks mostly falls in. `link_pass = "block"`
-    then pairs names inside that block, and `link_pass = "district"` pairs
-    what is left across the district."""
-    comparisons = [PlaceName()]
-    scout = (
-        link(coded, free, ["district_code"], comparisons, NAME_THRESHOLD)
-        .merge(coded[["key", "block_code"]], left_on="left", right_on="key")
-        .merge(
-            free[["key", "district_code", "block_name"]],
-            left_on="right",
-            right_on="key",
-        )
+def source_sharan(sharan):
+    return source(
+        (
+            (str(ugp), DISTRICT_CODES_SHARAN[district], block, name, None)
+            for ugp, district, block, name in sharan.select(
+                "ugp", "district", "block", "gram_panchayat"
+            ).iter_rows()
+        ),
+        block_crosswalk("2006 research roster"),
     )
-    votes = (
-        scout.dropna(subset=["block_name"])
-        .groupby(["district_code", "block_name"])["block_code"]
-        .agg(lambda blocks: blocks.mode().iloc[0])
-    )
-    free = free.assign(
-        block_code=[
-            votes.get((d, b))
-            for d, b in zip(free["district_code"], free["block_name"], strict=True)
-        ]
-    )
-    first = link(
-        coded,
-        free.dropna(subset=["block_code"]),
-        ["district_code", "block_code"],
-        comparisons,
-        NAME_THRESHOLD,
-    ).assign(link_pass="block")
-    second = link(
-        coded[~coded["key"].isin(first["left"])],
-        free[~free["key"].isin(first["right"])].drop(columns="block_code"),
-        ["district_code"],
-        comparisons,
-        NAME_THRESHOLD,
-    ).assign(link_pass="district")
-    return pl.from_pandas(pd.concat([first, second], ignore_index=True))
 
 
 def agreement(table, ours, theirs):
@@ -695,28 +673,11 @@ def link_2006_2016(links_2011):
     should carry its 2011 label. `links_2011` supplies the 2011 record of a
     2016 seat."""
     sharan = pl.read_parquet(INPUTS["sharan_2006"])
-    g16 = gps_2016()
-    coded = pd.DataFrame(
-        {
-            "key": g16["key"].to_list(),
-            "district_code": g16["district_code"].to_list(),
-            "block_code": g16["block_code"].to_list(),
-            "name_key": [romanized_key(n) for n in g16["name"]],
-        }
-    )
-    free = pd.DataFrame(
-        {
-            "key": sharan["ugp"].to_list(),
-            "district_code": [DISTRICT_CODES_SHARAN[d] for d in sharan["district"]],
-            "block_name": sharan["block"].to_list(),
-            "name_key": [english_key(n) for n in sharan["gram_panchayat"]],
-        }
-    )
-    pairs = link_in_learned_blocks(coded, free).with_columns(
-        pl.col("right").cast(pl.Int32)
-    )
+    g16, right = source_2016()
+    found, review = link("2006_2016", source_sharan(sharan), right, "english_english")
+    pairs = found.with_columns(pl.col("left").cast(pl.Int32))
     out = (
-        pairs.rename({"left": "key", "right": "ugp"})
+        pairs.rename({"left": "ugp", "right": "key"})
         .join(
             g16.select(
                 "key",
@@ -770,16 +731,11 @@ def link_2006_2016(links_2011):
         "gps_sharan": sharan.height,
         "gps_2016": g16.height,
         "linked": out.height,
-        "linked_block_pass": out.filter(pl.col("link_pass") == "block").height,
-        "linked_district_pass": out.filter(pl.col("link_pass") == "district").height,
+        **bases(out),
+        "to_review": review.height,
         "with_2011_woman_label": women.height,
         "woman_agreement_2006_2011": woman_same,
         "woman_agreement_random_pairing": woman_chance,
-        "woman_agreement_2006_2011_block_pass": agreement(
-            women.filter(pl.col("link_pass") == "block"),
-            "reserved_woman",
-            "woman_2011",
-        )[0],
         "with_2011_caste_label": caste.height,
         "caste_agreement_2006_2011": caste_same,
         "caste_agreement_random_pairing": caste_chance,
@@ -794,9 +750,11 @@ def link_2006_2016(links_2011):
             "block_sharan",
             "gp_sharan",
             "gp_2016",
-            "name_score",
-            "link_pass",
+            "name_log_odds",
+            "name_share",
+            "link_basis",
         ),
+        review,
         checks,
     )
 
@@ -804,62 +762,53 @@ def link_2006_2016(links_2011):
 def link_2006_sharan(translit):
     """Sharan's English-named gram panchayats to the 2006 mukhiya seats' own.
 
-    The two sources do not divide a district into the same blocks (Sharan's
-    Jainagar has 13 gram panchayats, the SEC's 15), and common names recur
-    across a district's blocks. So a first pass over whole districts is used
-    only to learn which of Sharan's blocks each SEC block mostly falls in;
-    `link_pass = "block"` then pairs names inside that block, and
-    `link_pass = "district"` pairs what is left across the district.
-    """
+    The two sources divide some districts into different blocks (Sharan's
+    Jainagar has 13 gram panchayats, the SEC's 15), so each is placed in 2016
+    blocks by the reviewed crosswalk and compared where those overlap. Where the
+    SEC workbook prints no blocks, the whole district is compared."""
     sharan = pl.read_parquet(INPUTS["sharan_2006"])
     seats = gps_2006()
     if set(seats["district"]) != set(DISTRICTS_SHARAN.values()):
         raise ValueError("2006 districts differ from the fixed table")
     code = {hindi: english for english, hindi in DISTRICTS_SHARAN.items()}
-    left = pd.DataFrame(
-        {
-            "key": sharan["ugp"].to_list(),
-            "district_code": sharan["district"].to_list(),
-            "block_code": sharan["block"].to_list(),
-            "name_key": [english_key(n) for n in sharan["gram_panchayat"]],
-        }
+    left = source(
+        (
+            (str(key), DISTRICT_CODES_SHARAN[code[district]], block, name, None)
+            for key, district, block, name in seats.select(
+                "key", "district", "block", "gram_panchayat"
+            ).iter_rows()
+        ),
+        block_crosswalk("2006 SEC return"),
     )
-    right = pd.DataFrame(
-        {
-            "key": seats["key"].to_list(),
-            "district_code": [code[d] for d in seats["district"]],
-            "block_name": seats["block"].to_list(),
-            "name_key": [hindi_key(n, translit[n]) for n in seats["gram_panchayat"]],
-        }
-    )
-    pairs = link_in_learned_blocks(left, right).with_columns(
-        pl.col("left").cast(pl.Int32), pl.col("right").cast(pl.UInt32)
+    found, review = link("2006_sharan", left, source_sharan(sharan))
+    pairs = found.with_columns(
+        pl.col("left").cast(pl.UInt32), pl.col("right").cast(pl.Int32)
     )
     out = (
         pairs.join(
             sharan.select(
-                pl.col("ugp").alias("left"),
+                pl.col("ugp").alias("right"),
                 pl.col("district").alias("district_sharan"),
                 pl.col("block").alias("block_sharan"),
                 pl.col("gram_panchayat").alias("gp_sharan"),
                 pl.col("reserved_caste").alias("caste_sharan"),
                 pl.col("reserved_woman").alias("woman_sharan"),
             ),
-            on="left",
+            on="right",
         )
-        .join(seats.rename({"key": "right"}), on="right")
+        .join(seats.rename({"key": "left"}), on="left")
         .with_columns(
             gp_latin=pl.col("gram_panchayat").replace_strict(translit, default=None)
         )
-        .rename({"left": "ugp"})
+        .rename({"right": "ugp"})
         .sort("ugp")
     )
     checks = {
         "gps_sharan": sharan.height,
         "gps_2006": seats.height,
         "linked": out.height,
-        "linked_block_pass": out.filter(pl.col("link_pass") == "block").height,
-        "linked_district_pass": out.filter(pl.col("link_pass") == "district").height,
+        **bases(out),
+        "to_review": review.height,
         **notice_agreement(out),
     }
     return (
@@ -873,9 +822,11 @@ def link_2006_sharan(translit):
             "gram_panchayat",
             "gp_latin",
             method_beside("gp_latin"),
-            "name_score",
-            "link_pass",
+            "name_log_odds",
+            "name_share",
+            "link_basis",
         ),
+        review,
         checks,
     )
 
@@ -921,9 +872,6 @@ def notice_agreement(links):
         "notice_gps_linked": both.height,
         "reservation_agreement": round(both.select(same.mean()).item(), 4),
         "reservation_agreement_random_pairing": round(chance, 4),
-        "reservation_agreement_block_pass": round(
-            both.filter(pl.col("link_pass") == "block").select(same.mean()).item(), 4
-        ),
         "caste_agreement": round(
             both.select((pl.col("caste") == pl.col("caste_sharan")).mean()).item(), 4
         ),
@@ -989,10 +937,10 @@ def transliterate(out=TRANSLITERATIONS):
 
 def build(out=OUT):
     translit = transliterations()
-    l1621, c1621 = link_2016_2021(translit)
-    l1116, c1116 = link_2011_2016(translit)
-    l06, c06 = link_2006_sharan(translit)
-    l0616, c0616 = link_2006_2016(l1116)
+    l1621, r1621, c1621 = link_2016_2021(translit)
+    l1116, r1116, c1116 = link_2011_2016(translit)
+    l06, r06, c06 = link_2006_sharan(translit)
+    l0616, r0616, c0616 = link_2006_2016(l1116)
     manifest = {
         "purpose": (
             "Research crosswalks between Mukhiya seats of different elections. "
@@ -1001,13 +949,15 @@ def build(out=OUT):
         ),
         "matcher": {
             "preclink": version("preclink"),
-            "name_threshold": NAME_THRESHOLD,
-            "ward_pass_threshold": WARD_PASS_THRESHOLD,
+            "margin": places.MARGIN,
+            "name_share": places.NAME_SHARE,
+            "letter_costs_sha256": sha(places.COSTS),
         },
         "inputs": {
-            str(p): sha(p) for p in [*INPUTS.values(), TRANSLITERATIONS, BLOCKS_2011]
+            str(p): sha(p)
+            for p in [*INPUTS.values(), TRANSLITERATIONS, BLOCKS, EXCEPTIONS]
         },
-        "code_sha256": sha(__file__),
+        "code_sha256": {Path(f).name: sha(f) for f in (__file__, places.__file__)},
         "validation": {
             "mukhiya_2016_2021": c1621,
             "mukhiya_2011_2016": c1116,
@@ -1021,6 +971,7 @@ def build(out=OUT):
             write(l0616, out / "mukhiya_2006_2016.parquet"),
         ],
     }
+    pl.concat([r1621, r1116, r0616, r06]).write_csv(REVIEW)
     (out / "MANIFEST.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
     )
