@@ -3,7 +3,7 @@ name = "local-elections-bihar"
 version = "1.0.0"
 description = "Bihar panchayat seat reservations, candidates and election outcomes across general elections and by-elections"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 authors = [{ name = "Gaurav Sood" }]
 license = "MIT"
 license-files = ["LICENSE"]
@@ -15,7 +15,7 @@ dependencies = [
     "pdfplumber>=0.11",
     "pillow>=12.3.0",
     "polars>=1.44",
-    "preclink>=1.2",
+    "preclink",
     "pyarrow>=21",
     "pypdf>=6",
     "requests>=2.34.2",
@@ -31,6 +31,7 @@ Issues = "https://github.com/in-rolls/local_elections_bihar/issues"
 
 [tool.uv.sources]
 legacy-devanagari = { git = "https://github.com/in-rolls/legacy_devanagari", rev = "65929fda573eea54b52654c88240264891ac07e2" }
+preclink = { git = "https://github.com/finite-sample/preclink", rev = "5a73d328d7db5b67d509a734c9a6386e10eef621" }
 
 [build-system]
 requires = ["hatchling>=1.25"]
@@ -49,7 +50,7 @@ transliterate = ["indicate>=0.10; python_version >= '3.13'"]
 
 [tool.ruff]
 line-length = 88
-target-version = "py312"
+target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "C4", "UP", "RUF"]

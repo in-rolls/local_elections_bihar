@@ -8,9 +8,9 @@ data/release/2021/byelection_result_rows.parquet,4643,"Source result rows per ca
 data/release/2021/result_rows.parquet,968562,"Source result rows per candidate, distinct from seat results",0860094bcd8e70be6b068ca04651bb137cca059d2c69dba25ba514e784f42c14
 data/release/2021/term_feed_reservations.parquet,247671,Undated current term feed,97287ae014864ffb3b0a10a9cc076d78687be763e4a71468b50f5d6f2bff772b
 data/release/2021/term_feed_winners.parquet,247671,Undated current term feed,af0376186d3a739f07d202c7855eedc3c48836f01a88c5099a0dad2d80089b69
-data/release/linkage/mukhiya_2006_2016.parquet,7917,"Linkage, profile or inference supplement",3f376920a1515111e65a5a5d859bb5bed000d8c7569d2254cf51fa691b13e84b
-data/release/linkage/mukhiya_2006_sharan.parquet,6981,"Linkage, profile or inference supplement",4154bd28e62b3b239d64a1514acd2d9953258f4bdd181babddac3c8e6dfb4ba8
-data/release/linkage/mukhiya_2011_2016.parquet,3340,"Linkage, profile or inference supplement",646bdc7006638b4372f3afc534200033ce1e594b8636b3de1a6688f97a5b9b6a
-data/release/linkage/mukhiya_2016_2021.parquet,7947,"Linkage, profile or inference supplement",fd31d0719d92a2e360ca477470d4326d8963644419e28b99e968b8362f8be967
+data/release/linkage/mukhiya_2006_2016.parquet,8049,"Linkage, profile or inference supplement",dea03ec3323cbe6acaac7f198d3b1f278ab40a008356951b9aafff2e9ea115f8
+data/release/linkage/mukhiya_2006_sharan.parquet,7117,"Linkage, profile or inference supplement",48ec64dd09f62bda4fdf4a79705b4290b6c73d2fbba6a0cd164e555455f346b1
+data/release/linkage/mukhiya_2011_2016.parquet,3496,"Linkage, profile or inference supplement",b051d62656ea372b3be716dcf2052008697a07c570cbb43afac0e5016f819a0d
+data/release/linkage/mukhiya_2016_2021.parquet,8003,"Linkage, profile or inference supplement",afd080ae1d02d05a30bf5b99e35e7994385b40a986df935af08ceb69266ceb31
 data/release/linkage/place_transliterations.parquet,11240,"Linkage, profile or inference supplement",6ce7fea88123bfa31ad937d11e5b49f8a7d099f80df8b74d32d1f3b9f7e067c8
 data/release/linkage/municipal_corporation_ward_2017_2022.parquet,75,Ward transitions,8ecd8de290f419d5c1d3c6815664900a28e68f13c3465e154cede02cb1f04547

@@ -8,7 +8,7 @@ Use these tables to compare the two readings or trace a research link to 2016.
 | --- | --- | --- |
 | [roster.parquet](roster.parquet) | Research-roster entry, including all unmatched entries | `ugp` (8,262 rows) |
 | [official_returns.parquet](official_returns.parquet) | Official 2006 mukhiya return, including vacancies and returns without a roster match | `source_path, source_sheet, source_row` (8,013 rows) |
-| [reservation_disagreements.csv](reservation_disagreements.csv) | Linked official return on which the two sources differ on caste or women's reservation | Official return key (11 rows) |
+| [reservation_disagreements.csv](reservation_disagreements.csv) | Linked official return on which the two sources differ on caste or women's reservation | Official return key (12 rows) |
 | [pooled_links_v0_8_0.parquet](pooled_links_v0_8_0.parquet) | Research-roster entry whose 2016 link appeared in the former national edition | `ugp`, `from_row_id` and `to_row_id` are each unique (7,578 rows) |
 
 ## Join and coverage
@@ -21,42 +21,40 @@ boundary change.
 
 | Official 2006 endpoint | All roster entries | With a state 2016 link | With a former pooled 2016 link |
 | --- | ---: | ---: | ---: |
-| One return with district, block, and panchayat | 6,864 | 6,738 | 6,435 |
-| One return with block missing | 80 | 78 | 76 |
-| Several returns at the linked place | 41 | 40 | 37 |
-| No published or reviewed place link | 1,277 | 1,061 | 1,030 |
-| **Total** | **8,262** | **7,917** | **7,578** |
+| One return with district, block, and panchayat | 7,010 | 6,936 | 6,516 |
+| One return with block missing | 81 | 81 | 76 |
+| Several returns at the linked place | 26 | 25 | 24 |
+| No published or reviewed place link | 1,145 | 1,007 | 962 |
+| **Total** | **8,262** | **8,049** | **7,578** |
 
-Of the 8,013 official returns, 986 have no roster link. Begusarai has 141
-unlinked research entries, Samastipur 138, and Pashchim Champaran 126. A
+Of the 8,013 official returns, 870 have no roster link. Samastipur has 140
+unlinked research entries, Begusarai 137, and Pashchim Champaran 135. A
 missing link describes the evidence available for the join.
 
 The 2016 state crosswalk links into the commission’s seat frame. The older
 national download kept links only when both endpoints had pooled rows. It
-lacks 340 of today's state links: 234 whose target form reports `no_record`, and
-106 whose target form reports `results`, almost all added in January 2027 when the
-matcher learned more spellings of north, south, east and west. One of its links is
-no longer in the state crosswalk. The historical link table
-preserves the exact national row IDs. Of the 6,435 single-return chains in
-that cohort, 6,133 use a within-block match or a notice-reviewed place in
-2006 and a within-block match in 2016. These counts measure recoverable
+lacks 519 of today's state links: 244 whose target form reports `no_record`, and
+275 whose target form reports `results`, most of them added when the matcher changed in
+January 2027. 48 of its links are no longer in the state crosswalk. The historical link table
+preserves the exact national row IDs. Of the 6,516 single-return chains in
+that cohort, 6,498 still have a state link to 2016. These counts measure recoverable
 endpoints, not match accuracy. [Former pooled edition](https://github.com/in-rolls/local_elections/releases/tag/v0.8.0)
 
 ## Reservation comparison
 
 Only Madhubani’s result notices state the 2006 mukhiya seat reservation.
-Of the **345** roster entries linked to one located return with both labels,
-**335 agree on both fields**. Five differ only on caste, four only on the
+Of the **360** roster entries linked to one located return with both labels,
+**349 agree on both fields**. Five differ only on caste, five only on the
 women’s reservation, and one on both. For example, the official Chikna
 notice prints अनारक्षित (unreserved by caste), while the research file
 records SC. The printed rows and the original Stata flags were checked for
 the disagreement list. Retain both readings. The remaining disagreement
 does not by itself identify which source or name link caused it.
 
-The eleventh CSV row is Kalapatti. Two official returns share its place key
+The twelfth CSV row is Kalapatti. Two official returns share its place key
 and give different women’s reservations. Both are in the official table.
 The disagreement list includes the differing return and marks it
-`repeated_place`. Neither return enters the 345-pair comparison.
+`repeated_place`. Neither return enters the 360-pair comparison.
 
 Four [reviewed links](../../manual/crosswalks/mukhiya_2006_places.csv) correct
 two earlier district-wide proposals. Benipatti’s notices name Arer South on page 28

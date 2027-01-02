@@ -2,7 +2,7 @@
 
 Research crosswalks between Mukhiya seats of the 2011, 2016 and 2021 general
 elections, and between the two sources for 2006. A link states that two GP names
-agree inside the same block (or, where marked, the same district). It does not
+agree inside blocks that a reviewed crosswalk treats as the same. It does not
 establish that boundaries are unchanged, and it is not an official identifier.
 
 | File | Row | Key |
@@ -27,108 +27,87 @@ to the mukhiya rows of `release/2006/seats.parquet` on `district, block, gram_pa
 The 2006 workbooks print some gram panchayats twice, so that join can return more than
 one seat.
 
-For comparisons of official 2006 returns with the research roster, use the [reviewed reconciliation](../../checks/mukhiya_2006/). It corrects four Madhubani endpoints and flags repeated returns and incomplete geography in these machine-generated links.
+For comparisons of official 2006 returns with the research roster, use the [reviewed reconciliation](../../checks/mukhiya_2006/). It flags repeated returns and incomplete geography in these machine-generated links.
 
 ## How the links are made
 
-No GP identifier survives between elections. The 2016 form numbers GPs within a
-block and prints romanized names. The 2021 portal uses district-wide panchayat ids
-and Devanagari names. The 2011 reports print Devanagari GP names under romanized
-block headings. District and block codes agree between 2016 and 2021. The 23
-district names of the 2011 reports map to 2016 codes through a fixed table in the
-code. Their 266 block headings map to 2016 block codes through the reviewed
-[`data/manual/crosswalks/block_2011_2016.csv`](../../manual/crosswalks/block_2011_2016.csv). Some blocks
-appear under two headings, e.g. `Pandaul` and `PANDAUL`, or `Chapra_Sadar` for
-Chapra, so the map is many-to-one. Each row records a reason.
+No council identifier survives between elections, and the sources print names in two
+scripts. Each link follows the same steps:
 
-Devanagari names are romanized once with [indicate](https://pypi.org/project/indicate/)'s
-local model, version recorded in `place_transliterations.json`. Names are folded
-to absorb romanization variants: vowel length, `w`/`v`, aspiration, `sh`/`s`.
-[preclink](https://pypi.org/project/preclink/) then pairs them within blocks by
-optimal one-to-one assignment. Numbers, compass words and twin-village qualifiers
-(Kalan, Khurd, Buzurg) are read from the printed name. `Dariyapur-1` never pairs
-with `दरियापुर-2`, `uttar` never pairs with `dakshin`, and Kalan never pairs with
-Khurd. A conflict needs both names to state something from the same family, so a
-missing qualifier does not veto a pair. It costs 0.01, so Sharan's `SISWA WEST` takes
-प0 सिसवा over plain सिसवा.
+1. **Compare only inside reviewed blocks.** Every block heading maps to 2016 blocks in
+   [`blocks_to_2016.csv`](../../manual/crosswalks/blocks_to_2016.csv). One heading can
+   cover several: the 2011 report's Mairwa includes councils of Nautan and Ziradei.
+2. **Set filler aside.** "Gram panchayat", a closing पं0, and the serial a list prints
+   before every name.
+3. **Put both names in one form.** One set of digits, one script by a fixed letter table,
+   and the sources' typing habits (ॉ for ाँ, ङ for ड़). A closing Roman numeral counts as
+   a number only if the block has the same name with another number, or with none.
+4. **Compare numbers and qualifiers exactly.** `Dariyapur-1` never meets `दरियापुर-2`,
+   north never meets south, and Kalan never meets Khurd.
+5. **Score the spelling.** Each letter change costs what it is worth in official
+   Hindi–English name pairs: v/w or a dropped "a" costs little, k/r a lot. Every matching
+   letter adds evidence, so short names need a closer match.
+6. **Require a clear winner from both sides.** Each council must be the other's best
+   candidate, by at least 1 in log odds. A losing council never gets its second choice.
+7. **Apply reviewed exceptions** from
+   [`mukhiya_exceptions.csv`](../../manual/crosswalks/mukhiya_exceptions.csv).
 
-A source writes one direction many ways. The 2016 form alone prints `Parsauni south`,
-`Siswa Pashchimi`, `sahuriya pachmi` and `BEHAT DKSHNI`; the Hindi sources print पूर्वी,
-पुर्वी and पू0. All links read the same list of spellings (`COMPASS` in
-[`linkage/mukhiya.py`](../../../src/local_elections_bihar/linkage/mukhiya.py)). Before
-January 2027 the 2016–2021 link missed the English words, and 19 of its links joined
-councils that state opposite directions.
+`name_log_odds` is the spelling score: the log of how much likelier the two spellings are
+for one name than for two unrelated names. `name_share` divides it by the best score the
+shorter name could reach. `link_basis` says what the link rests on:
 
-The 2016–2021 link runs two passes:
+- `name`: `name_share` is at least 0.3, and neither name has a word, number or direction
+  that the other lacks.
+- `name_and_wards`: the name alone falls short, and both years have the same number of
+  ward seats. Only 2016–2021 has ward counts on both sides.
+- `reviewed`: a listed exception.
 
-- `link_pass = "name"` accepts a name score of at least 0.80.
-- `link_pass = "name_and_wards"` runs on what remains. It requires the same
-  number of ward seats in both years and a name score of at least 0.60.
+Pairs that win on both sides without enough evidence, and ties, are in
+[`mukhiya_links_to_review.csv`](../../checks/mukhiya_links_to_review.csv) with the reason.
 
-## Sharan's 2006 file
-
-Sharan's file names gram panchayats in English, under blocks that are not always the
-SEC's. It is linked twice: to the 2016 seats, and to the gram panchayats the 2006
-mukhiya seats print.
-
-Compass words differ between the sources: `ARER NORTH`, `PAROO [N]` and
-`NORTHI PATJIRAWA` in Sharan's file, `Siswa Pashchimi` on the 2016 form, उत्तरी or उ0
-in the 2006 workbooks. Each side's compass word is read into the key and removed from
-the name before the names are compared.
-
-Common names recur across a district's blocks, so each link runs in three steps:
-
-- A first pass over whole districts only learns which block of one source each block
-  of the other mostly falls in. Its pairs are discarded.
-- `link_pass = "block"` pairs names inside that block, at a name score of at least 0.80.
-- `link_pass = "district"` pairs what is left across the district, with no block to
-  guard the pair.
-
-To 2016, both sides are in Latin letters and 7,909 of 7,917 links are made inside a
-block. To the 2006 seats, the Devanagari names are romanized first, and 439 links are
-district-pass: East Champaran and Jamui, whose 2006 workbooks do not separate blocks,
-account for most of them.
+The steps are in [`linkage/places.py`](../../../src/local_elections_bihar/linkage/places.py).
+[`linkage/letter_costs.py`](../../../src/local_elections_bihar/linkage/letter_costs.py)
+learns the costs from Local Government Directory names in eight Hindi-speaking states,
+without Bihar. The winner rule is [preclink](https://github.com/finite-sample/preclink)'s.
+`gp_latin` columns are [indicate](https://pypi.org/project/indicate/) romanizations for
+display and play no part in the link.
 
 ## Checks
 
-The ward count shares nothing with the name. Among name-pass links, the two years
-agree on the ward count for 97.3% of GPs. Pairing GPs at random within the block
-gives 24.0%. For 2011, a winner's exact name appears among the linked 2016 GP's
-candidates 1.5% of the time, against 0.12% for a random GP in the block. Many 2011
-incumbents could not stand again once 2016 reservations changed, so this check
-confirms the link carries signal. It does not measure precision.
+Reservations play no part in any link, and the law gives a seat the same reservation for
+two consecutive elections: 2006 and 2011, then 2016 and 2021
+(Bihar Panchayat Raj (Amendment) Act, 2009, section 4). A
+right link should therefore carry the same caste and women's reservation.
 
-For Sharan's file the check is the reservation, which plays no part in the link.
-Section 4 of the Bihar Panchayat Raj (Amendment) Act, 2009 rotates a mukhiya seat's
-reservation only after two consecutive general elections, counted from 2006, so a
-2006 gram panchayat should carry its 2011 label. Through `mukhiya_2006_2016` and
-`mukhiya_2011_2016`, Sharan's 2006 women's flag equals the printed 2011 label for
-98.1% of 2,234 gram panchayats; pairing them at random gives 50.0%. The caste
-reservation agrees for 98.1% of 2,544, against 54.6%. The 2011 reports cover 23
-districts and print a women's label in only some.
+| Link | Compared with | Same | Random pairing |
+| --- | --- | ---: | ---: |
+| 2016–2021 | Reservation in the other year, 7,760 councils | 97.3% | 24.4% |
+| 2016–2021, `name` links | Ward count in the other year | 97.4% | 16.2% |
+| 2006–2016 and 2011–2016 | Women's reservation in 2006 and 2011, 2,350 councils | 98.2% | 50.0% |
+| 2006–2016 and 2011–2016 | Caste reservation in 2006 and 2011, 2,697 councils | 98.2% | 54.7% |
+| 2006, both sources | Caste and women's reservation, 360 Madhubani councils | 96.9% | 25.9% |
 
-For the link to the 2006 seats, only Madhubani's result notices state a 2006 mukhiya reservation officially. Of 341
-linked Madhubani pairs, 97.1% carry the same caste and woman reservation in both
-sources, counting the notices' पिछड़ा वर्ग as Sharan's EBC. Pairing the same gram
-panchayats at random gives 25.9%. A disagreement can be a wrong link or the two
-sources differing, and the check cannot tell which. It also covers one district.
+These shares are not error rates. A right link can disagree because a source is wrong or
+the seat changed.
 
-`MANIFEST.json` records input and output hashes, thresholds, package versions and
-these checks. `make verify-linkage` re-checks hashes and one-to-one keys.
+To measure wrong links directly, half the councils on each side of 2016–2021 were hidden,
+so that many had no true partner left. Using names alone, 0.3% of the links made were
+wrong, against 0.8% for the matcher used before January 2027. "Wrong" here means a link
+that neither matcher makes from the full lists. `python -m
+local_elections_bihar.check.mukhiya_links hide` repeats the test. The cutoffs were chosen on
+2016–2021, and Bihar is the only state tested.
+
+`MANIFEST.json` records input and output hashes, cutoffs, package versions and these
+checks. `make verify-linkage` re-checks hashes and one-to-one keys.
 
 ## What is not linked
 
-- **2016–2021:** 453 of 8,400 2016 seats and 120 of 8,067 2021 seats remain
-  unlinked. Two 2016 seats whose form code names two GPs (Siwan, Ziradei 10) are
-  excluded.
-- **2011–2016:** records with repeated seat labels are excluded. All 3,729
-  remaining records have a reviewed block, and 3,340 are linked.
-
-- **2006–2016:** 7,917 of Sharan's 8,262 gram panchayats are linked to the 8,400
-  2016 seats.
-- **2006, Sharan:** 6,981 of Sharan's 8,262 gram panchayats are linked to the 7,895
-  that the 2006 mukhiya seats print. The 2006 workbooks are short in some districts
-  (Begusarai prints 107 seats against Sharan's 217), which caps the link there.
+- **2016–2021:** 397 of 8,400 2016 seats and 64 of 8,067 2021 seats. Two 2016 seats whose
+  form code names two councils (Siwan, Ziradei 10) are excluded.
+- **2011–2016:** 233 of 3,729 records. Records with repeated seat labels are excluded.
+- **2006–2016:** 213 of Sharan's 8,262 councils.
+- **2006, both sources:** 1,145 of Sharan's 8,262 councils. The 2006 workbooks are short in
+  some districts (Begusarai prints 107 seats against Sharan's 217).
 
 Unlinked rows are absent from the files, not matched to a null.
 
@@ -140,4 +119,6 @@ Unlinked rows are absent from the files, not matched to a null.
 uv run --group transliterate --with "indicate==0.10.0" \
   python -m local_elections_bihar.linkage.mukhiya transliterate
 make linkage
+# Only to learn the letter costs again, from in-rolls/lgd data/release/lgd_gram_panchayats.parquet
+uv run python -m local_elections_bihar.linkage.letter_costs lgd_gram_panchayats.parquet
 ```
