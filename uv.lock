@@ -779,8 +779,8 @@ wheels = [
 
 [[package]]
 name = "gp-match"
-version = "0.1.0"
-source = { git = "https://github.com/in-rolls/gp_match?tag=v0.1.0#e3d1a0242e2fe86da7812a7bb3c412c4eccfe5ce" }
+version = "0.2.0"
+source = { git = "https://github.com/in-rolls/gp_match?tag=v0.2.0#b87633dce8a9aee493de361e74344b791a4f5b5d" }
 dependencies = [
     { name = "pandas" },
     { name = "polars" },
@@ -1164,7 +1164,7 @@ transliterate = [
 requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.15.0" },
     { name = "fonttools", specifier = ">=4" },
-    { name = "gp-match", git = "https://github.com/in-rolls/gp_match?tag=v0.1.0" },
+    { name = "gp-match", git = "https://github.com/in-rolls/gp_match?tag=v0.2.0" },
     { name = "legacy-devanagari", git = "https://github.com/in-rolls/legacy_devanagari?rev=65929fda573eea54b52654c88240264891ac07e2" },
     { name = "pandas", specifier = ">=3" },
     { name = "pandera", extras = ["polars"], specifier = ">=0.33" },

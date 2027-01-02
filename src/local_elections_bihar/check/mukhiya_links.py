@@ -59,7 +59,7 @@ def rows_by_source():
 
 def spellings(rows):
     """Distinct letter strings under each heading, by script."""
-    names = mukhiya.read_names(
+    names = gp_match.read_names(
         [(i, (d, heading), name, None) for i, (d, heading, name) in enumerate(rows)]
     )
     out = defaultdict(set)
