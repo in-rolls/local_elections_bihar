@@ -13,9 +13,10 @@ import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 
+import gp_match
 import polars as pl
 
-from local_elections_bihar.linkage import mukhiya, places
+from local_elections_bihar.linkage import mukhiya
 
 CLOSE = 0.6
 
@@ -85,7 +86,7 @@ def check_source(source):
         found = Counter(
             {
                 block: sum(
-                    any(places.name_score(a, b, script)[1] >= CLOSE for b in known)
+                    any(gp_match.name_score(a, b, script)[1] >= CLOSE for b in known)
                     for a in names
                 )
                 for block, known in blocks[district].items()
@@ -110,51 +111,17 @@ def check_blocks():
         print(*pool.map(check_source, rows_by_source()), sep="\n")
 
 
-def hide(shares=(0.1, 0.5), draws=3):
+def hide():
     _, right = mukhiya.source_2016()
     left = mukhiya.source_2021(mukhiya.gps_2021(mukhiya.transliterations()))
-    published = pl.read_parquet(mukhiya.OUT / "mukhiya_2016_2021.parquet")
-    full = set(
-        published.select(
-            "unit_id_2021",
-            pl.concat_str("district_code", "block_code", "unit_code", separator="_"),
-        ).iter_rows()
+    by_name = gp_match.score_pairs(
+        mukhiya.candidates(left, right), left.names, right.names, "hindi_english"
     )
-    pairs = places.score_pairs(
-        mukhiya.candidates(left, right),
-        left.names,
-        right.names,
-        "hindi_english",
-        mukhiya.qualifiers_conflict,
-    ).with_columns(
-        wards_agree=pl.lit(None, pl.Boolean),
-        score=pl.col("name_log_odds") + places.ONE_SIDED * pl.col("one_sided"),
-    )
-    for share in shares:
-        wrong = right_links = possible = 0
-        for seed in range(draws):
-            kept = [
-                pairs[side]
-                .unique()
-                .sort()
-                .sample(fraction=1 - share, seed=seed + extra)
-                for side, extra in (("left", 0), ("right", 50))
-            ]
-            found = places.decide(
-                pairs.filter(
-                    pl.col("left").is_in(kept[0].implode())
-                    & pl.col("right").is_in(kept[1].implode())
-                )
-            ).filter(pl.col("link_basis").is_not_null())
-            links = set(found.select("left", "right").iter_rows())
-            lefts, rights = set(kept[0]), set(kept[1])
-            possible += sum(a in lefts and b in rights for a, b in full)
-            right_links += len(links & full)
-            wrong += len(links - full)
+    for hidden in (0.1, 0.5):
+        n = gp_match.hold_out(by_name, mukhiya.NAME_SHARE, hidden)
         print(
-            f"{share:.0%} hidden on each side: {wrong} of {wrong + right_links} links "
-            f"differ ({wrong / (wrong + right_links):.2%}), "
-            f"{right_links / possible:.1%} of possible links found"
+            f"{hidden:.0%} hidden on each side: {n['wrong']} of {n['links']} links "
+            f"wrong ({n['wrong'] / n['links']:.2%})"
         )
 
 

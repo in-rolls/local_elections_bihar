@@ -1,10 +1,13 @@
 {
   "purpose": "Research crosswalks between Mukhiya seats of different elections. A link asserts that names agree inside the same block, not that boundaries are unchanged.",
   "matcher": {
+    "gp_match": "0.1.0",
     "preclink": "1.2.1",
-    "margin": 1.0,
     "name_share": 0.3,
-    "letter_costs_sha256": "386ac1cf5402cc12a14dbd314f90dc84459b1ca728b4fa5a726ce8880c855ef1"
+    "wards": {
+      "agree": 1.6,
+      "differ": -3.4
+    }
   },
   "inputs": {
     "data/release/2016/seats.parquet": "b6687ac806078cbc5280de07d1d5e7d8938873405785a779ad078066a61fef98",
@@ -18,8 +21,7 @@
     "data/manual/crosswalks/mukhiya_exceptions.csv": "a1cc5dee4a699d610d97b1f07a64f7dccb4c99586d69495fb675ee334c13d431"
   },
   "code_sha256": {
-    "mukhiya.py": "d2b038dab3138cd6491381b5ca6006c1b8bb48dcc4729714b8bcfe5e460c7d02",
-    "places.py": "9f8bc72e71c882ffc5e98e25a2976b067f416665db489cc159a468291b87e5b5"
+    "mukhiya.py": "8a011caa18c413e764b459590631b14a66beb3f9b43b23b088b2b6dbdbee2aaa"
   },
   "validation": {
     "mukhiya_2016_2021": {

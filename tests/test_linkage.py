@@ -2,9 +2,10 @@
 
 import csv
 
+import gp_match
 import pytest
 
-from local_elections_bihar.linkage import mukhiya, places
+from local_elections_bihar.linkage import mukhiya
 
 BLOCK = "001"
 
@@ -47,8 +48,6 @@ def test_numbers_must_be_equal_in_any_script():
 
 
 def test_a_roman_numeral_needs_a_numbered_twin():
-    names = places.roman_sections(["siwan i", "siwan ii", "chikali (vi)", "rampur v"])
-    assert names == {"siwan i": ("siwan", 1), "siwan ii": ("siwan", 2)}
     assert linked(["सिवान 1", "सिवान 2"], ["SIWAN-I", "SIWAN-II"]) == {
         "सिवान 1": "SIWAN-I",
         "सिवान 2": "SIWAN-II",
@@ -62,15 +61,15 @@ def test_a_roman_numeral_after_a_hyphen_needs_no_twin():
 
 
 def test_filler_and_list_serials_come_off():
-    assert places.clean("कोरई पं0") == places.clean("ग्राम पंचायत कोरई")
-    assert read("पं0 पंडारक").qualifiers == {"west"}
+    assert gp_match.clean("कोरई पं0") == gp_match.clean("ग्राम पंचायत कोरई")
+    assert read("पं0 पंडारक").qualifiers == {("direction", "west")}
     listed = ["01 महमदा", "02 सराय", "03 बनसोही", "04 बिठुना", "05 शंकरपुर"]
-    assert places.prints_serials(listed)
-    assert places.clean(listed[0], listed=True) == "महमदा"
-    assert places.clean("लढ29 चौकीहसन", listed=True) == "चौकीहसन"
-    assert places.clean("उ0 भवानीपुर", listed=True) == "उ0 भवानीपुर"
+    assert gp_match.prints_serials(listed)
+    assert gp_match.clean(listed[0], listed=True) == "महमदा"
+    assert gp_match.clean("लढ29 चौकीहसन", listed=True) == "चौकीहसन"
+    assert gp_match.clean("उ0 भवानीपुर", listed=True) == "उ0 भवानीपुर"
     # alone, a leading number may be the name: Rajasthan has 28 Gb
-    assert not places.prints_serials(["28 Gb", "Rampur", "Belwa", "Kurma", "Satha"])
+    assert not gp_match.prints_serials(["28 Gb", "Rampur", "Belwa", "Kurma", "Satha"])
 
 
 def test_short_names_need_a_closer_match():
@@ -99,9 +98,7 @@ def test_word_order_may_differ():
 def test_opposite_qualifiers_never_pair():
     assert linked(["सकरी पश्चिमी"], ["SAKRI EAST"]) == {}
     assert linked(["सकरी पूर्वी"], ["SAKRI EAST"]) == {"सकरी पूर्वी": "SAKRI EAST"}
-    conflict = mukhiya.qualifiers_conflict
-    assert not conflict(frozenset({"kalan"}), frozenset({"north"}))
-    assert conflict(frozenset({"kalan"}), frozenset({"khurd"}))
+    assert linked(["सकरी कला"], ["SAKRI KHURD"]) == {}
 
 
 def test_a_direction_glued_to_the_name_still_matches():
@@ -123,10 +120,10 @@ def test_every_spelling_of_a_direction_is_read():
     }
     for direction, words in spellings.items():
         for word in words.split():
-            assert read(f"Sanha {word}").qualifiers == {direction}, word
-    assert read("E. Saren").qualifiers == {"east"}
+            assert read(f"Sanha {word}").qualifiers == {("direction", direction)}, word
+    assert read("E. Saren").qualifiers == {("direction", "east")}
     for word in ("पशि\u094d च मी", "पश\u094d ि\u25ccचम"):
-        assert read(f"सनहा {word}").qualifiers == {"west"}, word
+        assert read(f"सनहा {word}").qualifiers == {("direction", "west")}, word
 
 
 def test_a_qualifier_glued_to_the_name_is_read():
@@ -143,8 +140,8 @@ def test_a_qualifier_glued_to_the_name_is_read():
         "Samaharkhrud": "khurd",
     }
     for name, qualifier in read_as.items():
-        assert read(name).qualifiers == {qualifier}, name
-    assert read("DEORARH KALA KHURD").qualifiers == {"kalan", "khurd"}
+        assert {q for _, q in read(name).qualifiers} == {qualifier}, name
+    assert {q for _, q in read("DEORARH KALA KHURD").qualifiers} == {"kalan", "khurd"}
     for name in "CHAKLA SHERCHAKLA चकला शेरचकला सकला कलानौर कलापट्टी".split():
         assert read(name).qualifiers == set(), name
 
