@@ -21,7 +21,7 @@
     "data/manual/crosswalks/mukhiya_exceptions.csv": "a1cc5dee4a699d610d97b1f07a64f7dccb4c99586d69495fb675ee334c13d431"
   },
   "code_sha256": {
-    "mukhiya.py": "dfb3c05844d38727bfb160382bee6e1b1b7dcbba607e68fba3e908416892ddb6"
+    "mukhiya.py": "8a011caa18c413e764b459590631b14a66beb3f9b43b23b088b2b6dbdbee2aaa"
   },
   "validation": {
     "mukhiya_2016_2021": {

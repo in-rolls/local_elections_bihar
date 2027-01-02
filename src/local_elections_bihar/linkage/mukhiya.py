@@ -211,7 +211,8 @@ CODE_PREFIX = re.compile(r"^\s*\d+\s*-\s*")
 # 97% of same-council pairs have equal ward counts in 2016 and 2021, and 19% of
 # unrelated pairs in a block do.
 WARDS = Fact("wards", agree=1.6, differ=-3.4)
-# Chosen on 2016-2021 by hiding half the councils on both sides: 0.4% of links were wrong.
+# Chosen on 2016-2021. With half the councils on both sides hidden, 0.4% of links
+# were wrong.
 NAME_SHARE = 0.3
 
 
