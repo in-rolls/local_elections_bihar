@@ -67,10 +67,10 @@ shorter name could reach. `link_basis` says what the link rests on:
 Pairs that win on both sides without enough evidence, and ties, are in
 [`mukhiya_links_to_review.csv`](../../checks/mukhiya_links_to_review.csv) with the reason.
 
-The steps are in [`linkage/places.py`](../../../src/local_elections_bihar/linkage/places.py).
-[`linkage/letter_costs.py`](../../../src/local_elections_bihar/linkage/letter_costs.py)
-learns the costs from Local Government Directory names in eight Hindi-speaking states,
-without Bihar. The winner rule is [preclink](https://github.com/finite-sample/preclink)'s.
+The steps are in [gp_match](https://github.com/in-rolls/gp_match), which every state can
+share. [`linkage/mukhiya.py`](../../../src/local_elections_bihar/linkage/mukhiya.py) adds
+Bihar's blocks, spellings of directions, and cutoff. The letter costs come from Local
+Government Directory names in eight Hindi-speaking states, without Bihar.
 `gp_latin` columns are [indicate](https://pypi.org/project/indicate/) romanizations for
 display and play no part in the link.
 
@@ -93,11 +93,10 @@ These shares are not error rates. A right link can disagree because a source is 
 the seat changed.
 
 To measure wrong links directly, half the councils on each side of 2016–2021 were hidden,
-so that many had no true partner left. Using names alone, 0.3% of the links made were
-wrong, against 0.8% for the matcher used before January 2027. "Wrong" here means a link
-that neither matcher makes from the full lists. `python -m
-local_elections_bihar.check.mukhiya_links hide` repeats the test. The cutoffs were chosen on
-2016–2021, and Bihar is the only state tested.
+so that many had no true partner left. Using names alone, 0.4% of the links made were
+wrong: the full lists do not make them. `python -m
+local_elections_bihar.check.mukhiya_links hide` repeats the test. The cutoff was chosen on
+2016–2021.
 
 `MANIFEST.json` records input and output hashes, cutoffs, package versions and these
 checks. `make verify-linkage` re-checks hashes and one-to-one keys.
@@ -121,6 +120,4 @@ Unlinked rows are absent from the files, not matched to a null.
 uv run --group transliterate --with "indicate==0.10.0" \
   python -m local_elections_bihar.linkage.mukhiya transliterate
 make linkage
-# Only to learn the letter costs again, from in-rolls/lgd data/release/lgd_gram_panchayats.parquet
-uv run python -m local_elections_bihar.linkage.letter_costs lgd_gram_panchayats.parquet
 ```

@@ -6,16 +6,15 @@ ids and Devanagari names, and the 2011 district reports print Devanagari GP name
 under romanized block headings.
 
 Each source's block headings map to 2016 blocks through a reviewed crosswalk, and
-GPs are compared only inside them. `places` decides which names match. Ward counts
-serve as the second fact where both sources have them. Reviewed exceptions come
-first and override the names.
+GPs are compared only inside them. The gp_match package decides which names match.
+Ward counts serve as the second fact where both sources have them. Reviewed exceptions
+come first and override the names.
 
 `gp_latin` columns romanize Devanagari names for display with indicate's local
 model. They play no part in the link.
 """
 
 import argparse
-import csv
 import hashlib
 import json
 import re
@@ -24,10 +23,9 @@ from dataclasses import dataclass
 from importlib.metadata import version
 from pathlib import Path
 
+import gp_match
 import polars as pl
-
-from local_elections_bihar.linkage import places
-from local_elections_bihar.linkage.places import Name
+from gp_match import Fact, Name, clean, letters
 
 DATA = Path("data")
 OUT = DATA / "release" / "linkage"
@@ -210,24 +208,19 @@ COMPASS = {
 CODE_PREFIX = re.compile(r"^\s*\d+\s*-\s*")
 
 
-# A name may state a direction, a twin-village qualifier, both or neither. Two
-# names conflict only when both state one from the same family and they differ.
-QUALIFIER_FAMILIES = (
-    frozenset({"east", "west", "north", "south", "middle"}),
-    frozenset({"kalan", "khurd", "buzurg", "khas"}),
-)
-
-
-def qualifiers_conflict(a, b):
-    return any((a & f) and (b & f) and (a & f) != (b & f) for f in QUALIFIER_FAMILIES)
+# 97% of same-council pairs have equal ward counts in 2016 and 2021, and 19% of
+# unrelated pairs in a block do.
+WARDS = Fact("wards", agree=1.6, differ=-3.4)
+# Chosen on 2016-2021 by hiding half the councils on both sides: 0.4% of links were wrong.
+NAME_SHARE = 0.3
 
 
 def compass(text):
-    return frozenset(d for d, p in COMPASS.items() if re.search(p, text))
+    return frozenset(("direction", d) for d, p in COMPASS.items() if re.search(p, text))
 
 
 def twins(text):
-    return frozenset(d for d, p in TWINS.items() if re.search(p, text))
+    return frozenset(("twin", d) for d, p in TWINS.items() if re.search(p, text))
 
 
 def without_compass(text):
@@ -236,7 +229,7 @@ def without_compass(text):
     rest = text
     for pattern in COMPASS.values():
         rest = re.sub(pattern, " ", rest)
-    village = places.letters(rest)
+    village = letters(rest)
     return text if village in ("", "gaon", "gaav", "gaanv", "gaamv") else rest
 
 
@@ -270,9 +263,9 @@ def read_names(rows):
         listed[heading].append(CODE_PREFIX.sub("", name or ""))
     cleaned, sections = {}, {}
     for heading, names in listed.items():
-        serials = places.prints_serials(names)
-        cleaned[heading] = {n: places.clean(n, listed=serials) for n in names}
-        sections[heading] = places.roman_sections(list(cleaned[heading].values()))
+        serials = gp_match.prints_serials(names)
+        cleaned[heading] = {n: clean(n, listed=serials) for n in names}
+        sections[heading] = gp_match.roman_sections(list(cleaned[heading].values()))
     out = {}
     for key, heading, name, wards in rows:
         text = cleaned[heading][CODE_PREFIX.sub("", name or "")]
@@ -281,13 +274,13 @@ def read_names(rows):
             text, number = sections[heading][text]
             roman = (number,)
         rest = without_compass(text)
-        words = tuple(w for w in map(places.letters, rest.split()) if w)
+        words = tuple(w for w in map(letters, rest.split()) if w)
         out[key] = Name(
             words=words,
-            whole=places.letters(text),
-            numbers=roman or places.numbers(rest),
+            whole=letters(text),
+            numbers=roman or gp_match.numbers(rest),
             qualifiers=compass(text) | twins(text),
-            wards=wards,
+            facts={"wards": wards},
         )
     return out
 
@@ -328,40 +321,22 @@ def candidates(left, right):
     ]
 
 
-def exceptions(link, left, right):
-    """Reviewed decisions for one link. Stops if a listed name has changed, since
-    the decision was about that name."""
-    decided = {"same": [], "different": []}
-    with EXCEPTIONS.open(newline="", encoding="utf-8") as file:
-        for r in csv.DictReader(file):
-            if r["link"] != link:
-                continue
-            for side, place in ((left, "left"), (right, "right")):
-                if side.printed.get(r[f"{place}_key"]) != r[f"{place}_name"]:
-                    raise ValueError(f"Reviewed exception no longer matches: {r}")
-            decided[r["decision"]].append((r["left_key"], r["right_key"]))
-    return decided["same"], set(decided["different"])
-
-
 def link(name, left, right, script="hindi_english"):
     """Linked pairs and pairs to review."""
-    same, different = exceptions(name, left, right)
-    taken = {a for a, _ in same}, {b for _, b in same}
-    pairs = [
-        (a, b)
-        for a, b in candidates(left, right)
-        if a not in taken[0] and b not in taken[1] and (a, b) not in different
-    ]
-    found = places.decide(
-        places.score_pairs(pairs, left.names, right.names, script, qualifiers_conflict)
+    same, different = gp_match.read_exceptions(
+        EXCEPTIONS, name, left.printed, right.printed
     )
-    reviewed = pl.DataFrame(same, schema=["left", "right"], orient="row").select(
-        pl.col("left", "right").cast(pl.String), link_basis=pl.lit("reviewed")
+    linked, review = gp_match.link(
+        candidates(left, right),
+        left.names,
+        right.names,
+        script,
+        facts=[WARDS],
+        name_share=NAME_SHARE,
+        same=same,
+        different=different,
     )
-    linked = pl.concat(
-        [found.filter(pl.col("link_basis").is_not_null()), reviewed], how="diagonal"
-    ).select("left", "right", "name_log_odds", "name_share", "link_basis")
-    review = found.filter(pl.col("review_reason").is_not_null()).select(
+    review = review.select(
         pl.lit(name).alias("link"),
         pl.col("left").alias("left_key"),
         pl.col("left").replace_strict(left.printed).alias("left_name"),
@@ -948,16 +923,16 @@ def build(out=OUT):
             "boundaries are unchanged."
         ),
         "matcher": {
+            "gp_match": version("gp-match"),
             "preclink": version("preclink"),
-            "margin": places.MARGIN,
-            "name_share": places.NAME_SHARE,
-            "letter_costs_sha256": sha(places.COSTS),
+            "name_share": NAME_SHARE,
+            "wards": {"agree": WARDS.agree, "differ": WARDS.differ},
         },
         "inputs": {
             str(p): sha(p)
             for p in [*INPUTS.values(), TRANSLITERATIONS, BLOCKS, EXCEPTIONS]
         },
-        "code_sha256": {Path(f).name: sha(f) for f in (__file__, places.__file__)},
+        "code_sha256": {Path(__file__).name: sha(__file__)},
         "validation": {
             "mukhiya_2016_2021": c1621,
             "mukhiya_2011_2016": c1116,
