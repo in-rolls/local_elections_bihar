@@ -23,9 +23,11 @@ def page(rows=(), number=1, pages=1, message=""):
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
     if pages > 1:
         links = "".join(
-            f"<td><span>{n}</span></td>"
-            if n == number
-            else f'<td><a href="{PAGER}Page${n}\')">{n}</a></td>'
+            (
+                f"<td><span>{n}</span></td>"
+                if n == number
+                else f'<td><a href="{PAGER}Page${n}\')">{n}</a></td>'
+            )
             for n in range(1, pages + 1)
         )
         body += f'<tr><td colspan="14"><table><tr>{links}</tr></table></td></tr>'
@@ -237,3 +239,14 @@ def test_reviewed_rulings_accept_only_robust_leaders():
     assert (accepted["winner_sr_no"] == accepted["leader_sr_no"]).all()
     undecided = joined.filter(pl.col("decision") == "undecided")
     assert (undecided["decision_right"] == "undecided").all()
+
+
+def test_review_reports_a_tie_without_repeated_rows():
+    seats = seats_frame([("02", "TWO")], {"02": "tied_top_vote"})
+    records = seats.select(w.KEY).with_columns(pl.lit("A").alias("winner_name"))
+    candidates = candidates_frame("02", [(1, "A", "F", 10), (2, "B", "G", 10)])
+    (result,) = w.review(records, seats, candidates)
+    assert result["decision"] == "undecided"
+    assert result["proposed_sr_no"] is None
+    assert "tied at 10" in result["reason"]
+    assert "repeated" not in result["reason"]

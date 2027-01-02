@@ -35,8 +35,9 @@ target blocks plus the control block Ramgarhwa, 02/003.
     (USHA KUMARI, the `ovc.aspx` winner) and `/1` (SUNILA DEVI).
 - **Seats with no derivable winner.** For the 41 seats whose `ovc.aspx` rows
   name no winner, `no_winner_review.csv` proposes 28 `supported` and 1
-  `supported_if_same_person`. The other 12 are `undecided`: their outcome
-  depends on whether repeated rows are partial counts or superseded entries.
+  `supported_if_same_person`. Of the 12 `undecided`, 11 have repeated
+  serial numbers. In the other contest two candidates received 1,015 votes
+  each, with no lot winner recorded.
 - **Seat codes.** The number printed at the end of a seat label is not the
   frame code (Bisfi/Bhairva/17 is frame unit 19); 426 rows would land on the
   wrong seat if matched by it. Rows are matched by label to the `ovc.aspx`
@@ -61,10 +62,12 @@ the seats it covers.
 
 `no_winner_review.csv` holds rule-based proposals, not reviewed decisions
 (`review_status = unreviewed`). Rows are grouped into candidates by serial. A
-candidate's floor is the lowest count among its rows. Its ceiling is the sum of
-those rows, the reading in which repeated rows are partial counts to add. A
-`supported` leader wins under any reading, and the winner list names the same
-person. `winners.parquet` is unchanged.
+candidate's floor is the lowest recorded count. Its ceiling is the sum of
+recorded counts, the reading in which repeated rows are partial counts to add. A
+`supported` leader wins under either reading of the recorded counts, and the
+winner list names the same person. Five of the 29 accepted seats have blank
+vote entries alongside numeric counts for the same serial. The rule ignores
+those blanks. It cannot rule out additional unreported votes. `winners.parquet` is unchanged.
 
 ## Reproduce
 

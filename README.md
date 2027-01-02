@@ -81,8 +81,10 @@ not zero, male, unreserved or an inferred winner.
   repeated seat labels remain flagged; counts are not verified unique seats.
 - **2016:** Election-specific reservation labels are available. Some source
   geography codes identify multiple seats; ambiguity is retained in the tables.
-  405 Mukhiya seats have no results record, and the rows of 41 others name no
-  winner. The SEC's [winner list](data/release/2016/winner_list/README.md) fills 8 of
+  405 Mukhiya seat codes have no results record. Of the 54 codes with rows
+  but no derived winner, 13 are marked vacant and 41 are unresolved
+  (40 with conflicting entries for a serial number and one tied vote).
+  The SEC's [winner list](data/release/2016/winner_list/README.md) fills 8 of
   the 405 and gives evidence for reviewing the 41; it is kept separate from
   `winners.parquet`.
 - **2021:** Election results and undated current-term feeds are distinct.
