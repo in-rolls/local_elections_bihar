@@ -54,7 +54,7 @@ def build(raw, seats_path, out):
             message, rows = parse_view(html, f"{path.name}#{index}")
             messages.add(message)
             for number, cells in enumerate(rows, 1):
-                (sr, panchayat, seat, reservation, name, father) = cells[:6]
+                sr, panchayat, seat, reservation, name, father = cells[:6]
                 gender, years, category, education, mobile, address = cells[6:12]
                 if gender not in GENDER:
                     raise ValueError(f"Unknown gender {gender!r} in {path.name}")
