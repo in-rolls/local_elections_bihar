@@ -60,9 +60,10 @@ shorter name could reach. `link_basis` says what the link rests on:
 
 - `name`: `name_share` is at least 0.3, and neither name has a word, number or direction
   that the other lacks.
-- `name_and_wards`: the name alone falls short, and both years have the same number of
-  ward seats. Only 2016–2021 has ward counts on both sides.
-- `reviewed`: a listed exception.
+- `reviewed`: a listed exception. 2016–2021 has 186, which Claude read.
+
+Only 2016–2021 has ward counts on both sides. They help choose between namesakes but
+cannot make up for a weak name. A name scoring under 0.8 goes to review when they differ.
 
 Pairs that win on both sides without enough evidence, and ties, are in
 [`mukhiya_links_to_review.csv`](../../checks/mukhiya_links_to_review.csv) with the reason.
@@ -83,10 +84,10 @@ right link should therefore carry the same caste and women's reservation.
 
 | Link | Compared with | Same | Random pairing |
 | --- | --- | ---: | ---: |
-| 2016–2021 | Reservation in the other year, 7,765 councils | 97.3% | 24.4% |
-| 2016–2021, `name` links | Ward count in the other year | 97.4% | 16.2% |
-| 2006–2016 and 2011–2016 | Women's reservation in 2006 and 2011, 2,362 councils | 98.2% | 50.0% |
-| 2006–2016 and 2011–2016 | Caste reservation in 2006 and 2011, 2,707 councils | 98.2% | 54.7% |
+| 2016–2021 | Reservation in the other year, 7,752 councils | 97.3% | 24.4% |
+| 2016–2021, `name` links | Ward count in the other year | 97.9% | 16.3% |
+| 2006–2016 and 2011–2016 | Women's reservation in 2006 and 2011, 2,363 councils | 98.2% | 50.0% |
+| 2006–2016 and 2011–2016 | Caste reservation in 2006 and 2011, 2,708 councils | 98.2% | 54.7% |
 | 2006, both sources | Caste and women's reservation, 361 Madhubani councils | 97.0% | 25.9% |
 
 These shares are not error rates. A right link can disagree because a source is wrong or
@@ -103,9 +104,9 @@ checks. `make verify-linkage` re-checks hashes and one-to-one keys.
 
 ## What is not linked
 
-- **2016–2021:** 392 of 8,400 2016 seats and 59 of 8,067 2021 seats. Two 2016 seats whose
+- **2016–2021:** 405 of 8,400 2016 seats and 72 of 8,067 2021 seats. Two 2016 seats whose
   form code names two councils (Siwan, Ziradei 10) are excluded.
-- **2011–2016:** 222 of 3,729 records. Records with repeated seat labels are excluded.
+- **2011–2016:** 219 of 3,729 records. Records with repeated seat labels are excluded.
 - **2006–2016:** 205 of Sharan's 8,262 councils.
 - **2006, both sources:** 1,134 of Sharan's 8,262 councils. The 2006 workbooks are short in
   some districts (Begusarai prints 107 seats against Sharan's 217).
