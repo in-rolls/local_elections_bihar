@@ -3,16 +3,16 @@
 import polars as pl
 import pytest
 
+from local_elections_bihar.build.schema_2001 import TABLES
+from local_elections_bihar.common.schema import polars_schema
 from local_elections_bihar.parse import mukhiya_2001
-from local_elections_bihar.parse.schema_2001 import TABLES
-from local_elections_bihar.shared.schema import polars_schema
 
 
 @pytest.fixture(scope="module")
 def table():
     """Parsed fresh from the PDFs, not read from the release."""
-    schema = polars_schema(TABLES["mukhiya_winners"])
-    return pl.DataFrame(mukhiya_2001.build(), schema=schema, orient="row")
+    schema = polars_schema(TABLES["winners"])
+    return pl.DataFrame(mukhiya_2001.table(), schema=schema, orient="row")
 
 
 def row(table, district, block, serial):

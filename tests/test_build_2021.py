@@ -4,13 +4,11 @@ import base64
 import gzip
 import json
 
-import polars as pl
 import pytest
 from pandera.errors import SchemaErrors
 
-from local_elections_bihar.shared.schema import polars_schema
-from local_elections_bihar.year2021 import parse as b
-from local_elections_bihar.year2021.schema import TABLES
+from local_elections_bihar.build.release_2021 import validated
+from local_elections_bihar.parse import sec_portal_2021 as b
 
 URL = "https://sec25.bihar.gov.in/x"
 
@@ -98,14 +96,6 @@ def build(tmp_path, candidates, results):
     return b.build_post([seat()], responses)
 
 
-def validate(name, rows):
-    schema = polars_schema(TABLES[name])
-    frame = pl.DataFrame(
-        [{c: r.get(c) for c in schema} for r in rows], schema=schema, orient="row"
-    )
-    return TABLES[name].validate(frame, lazy=True)
-
-
 def test_partial_flag_result_only_candidate_and_valid_tables(tmp_path):
     # Mirrors samiti d2_b11_s8: IsWin set on one of the winner's panchayat rows,
     # and a candidate present only in the results.
@@ -132,7 +122,7 @@ def test_partial_flag_result_only_candidate_and_valid_tables(tmp_path):
         ("result_rows", results),
         ("winners", winners),
     ]:
-        validate(name, rows)
+        validated(name, rows)
 
 
 def test_unknown_source_field_stops_the_build(tmp_path):
@@ -147,7 +137,7 @@ def test_unknown_gender_and_non_url_links_fail(tmp_path):
     _, candidates, _, _ = build(tmp_path, [candidate(1, "अजय")], [])
     candidates[0]["photo_url"] = "01-Nov-2023"
     with pytest.raises(SchemaErrors):
-        validate("candidates", candidates)
+        validated("candidates", candidates)
 
 
 def test_result_for_other_seat_is_rejected(tmp_path):
@@ -187,7 +177,7 @@ def test_vacant_placeholder_fields_are_not_a_person(tmp_path):
     assert winner["candidate_age"] is None and winner.get("photo_url") is None
     assert winner["placeholder_date"] == "01-Nov-2023"
     assert "MobileNo" not in winner
-    validate("term_feed_winners", [winner])
+    validated("term_feed_winners", [winner])
 
 
 def test_unpublished_votes_stay_null_not_zero(tmp_path):
@@ -203,8 +193,8 @@ def test_unpublished_votes_stay_null_not_zero(tmp_path):
     )
     assert [c["votes"] for c in candidates] == [None, None, None]
     assert winners[0]["votes"] is None
-    validate("candidates", candidates)
-    validate("winners", winners)
+    validated("candidates", candidates)
+    validated("winners", winners)
 
 
 def test_results_without_serial_are_not_pooled(tmp_path):
@@ -220,5 +210,5 @@ def test_results_without_serial_are_not_pooled(tmp_path):
     assert votes == {"उमेश कुमार सिंह": 63, "अली अकबर": 10}
     assert [r["result_serial"] for r in results] == [None, None]
     assert winners[0]["candidate_serial"] == 1 and winners[0]["votes"] == 63
-    validate("candidates", candidates)
-    validate("result_rows", results)
+    validated("candidates", candidates)
+    validated("result_rows", results)

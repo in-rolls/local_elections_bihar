@@ -9,9 +9,9 @@ check:
 	uv run ruff format --check .
 	uv run pytest -q
 	uv run python -m local_elections_bihar.build.fetch_log --check
-	uv run python -m local_elections_bihar.parse.release_2006 --check
-	uv run python -m local_elections_bihar.parse.mukhiya_2001 --check
-	uv run python -m local_elections_bihar.build.profile_year_check
+	uv run python -m local_elections_bihar.build.release_2006 --check
+	uv run python -m local_elections_bihar.build.release_2001 --check
+	uv run python -m local_elections_bihar.check.profile_year_2006
 
 test:
 	uv run pytest -q
@@ -28,29 +28,29 @@ verify:
 	uv run python -m local_elections_bihar.sources verify --year $(YEAR)
 
 verify-2016:
-	uv run python -m local_elections_bihar.year2016.parse --check
+	uv run python -m local_elections_bihar.build.release_2016 --check
 
 verify-2021:
-	uv run python -m local_elections_bihar.year2021.parse --check
+	uv run python -m local_elections_bihar.build.release_2021 --check
 
 build-2016:
 	uv run python -m local_elections_bihar.sources parse --year 2016
 
 audit-2016:
-	uv run python -m local_elections_bihar.year2016.rosters parse
-	uv run python -m local_elections_bihar.year2016.audit
+	uv run python -m local_elections_bihar.parse.sec_rosters_2016
+	uv run python -m local_elections_bihar.check.audit_2016
 
 build-2021:
 	uv run python -m local_elections_bihar.sources parse --year 2021
 
 audit-2021:
-	uv run python -m local_elections_bihar.year2021.audit
+	uv run python -m local_elections_bihar.check.audit_2021
 
 reservation-check-2021:
-	uv run python -m local_elections_bihar.year2021.reservation_check
+	uv run python -m local_elections_bihar.check.reservations_2021
 
 data-summary:
-	uv run python -m local_elections_bihar.reporting.summary
+	uv run python -m local_elections_bihar.build.summary
 
 parse-2011:
 	uv run python -m local_elections_bihar.sources parse --year 2011
@@ -62,10 +62,10 @@ verify-linkage:
 	uv run python -m local_elections_bihar.linkage.mukhiya check
 
 winner-list-2016:
-	uv run python -m local_elections_bihar.year2016.winner_list
+	uv run python -m local_elections_bihar.build.winner_list_2016
 
 verify-winner-list-2016:
-	uv run python -m local_elections_bihar.year2016.winner_list --check
+	uv run python -m local_elections_bihar.build.winner_list_2016 --check
 
 # old SEC and district sites from the Wayback Machine: 2001 winner lists, the
 # 2006 reservation directive, Madhubani's 2006 result notices (network)
@@ -74,17 +74,23 @@ collect-wayback:
 
 # 2006 SEC workbooks: member seats with reservation, mukhiya and sarpanch winners
 parse-2006:
-	uv run python -m local_elections_bihar.parse.release_2006
+	uv run python -m local_elections_bihar.build.release_2006
 
 verify-2006:
-	uv run python -m local_elections_bihar.parse.release_2006 --check
+	uv run python -m local_elections_bihar.build.release_2006 --check
 
 # 2001 mukhiya winners from the SEC site's division lists (Akruti)
 parse-2001:
-	uv run python -m local_elections_bihar.parse.mukhiya_2001
+	uv run python -m local_elections_bihar.build.release_2001
 
 verify-2001:
-	uv run python -m local_elections_bihar.parse.mukhiya_2001 --check
+	uv run python -m local_elections_bihar.build.release_2001 --check
+
+# Patna ward tables for 2017 and 2022 (reads TCPD from ../local_elections)
+.PHONY: municipal
+municipal:
+	uv run python -m local_elections_bihar.build.release_municipal
+	uv run python -m local_elections_bihar.linkage.municipal_ward
 
 .PHONY: year-first
 OUT ?= dist/year-first

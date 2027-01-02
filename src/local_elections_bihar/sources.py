@@ -170,16 +170,20 @@ def extract(archive, data, year):
 
 def frames(year, data, cache):
     if year == "2016":
-        from local_elections_bihar.year2016.collect import write_frame
+        from local_elections_bihar.collect.sec_results_2016 import write_frame
 
         write_frame(data / "raw/2016/statewide", cache / "2016/frame.parquet")
     elif year == "2021":
-        from local_elections_bihar.shared.portal import enumerate_frame, read_saved
-        from local_elections_bihar.year2021 import (
-            collect_byelections,
-            collect_mukhiya,
-            collect_offices,
+        from local_elections_bihar.collect.sec_portal_2021 import (
+            byelections as collect_byelections,
         )
+        from local_elections_bihar.collect.sec_portal_2021 import (
+            mukhiya as collect_mukhiya,
+        )
+        from local_elections_bihar.collect.sec_portal_2021 import (
+            offices as collect_offices,
+        )
+        from local_elections_bihar.common.sec_portal import enumerate_frame, read_saved
 
         raw = data / "raw/2021/statewide"
         output = cache / "2021"
@@ -218,7 +222,7 @@ def verify(spec, year, data):
             [
                 sys.executable,
                 "-m",
-                f"local_elections_bihar.year{year}.parse",
+                f"local_elections_bihar.build.release_{year}",
                 "--check",
                 "--out",
                 str(data / "release" / year),

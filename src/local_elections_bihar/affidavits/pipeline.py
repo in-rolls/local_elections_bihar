@@ -22,13 +22,17 @@ import requests
 from PIL import Image
 from tenacity import Retrying, retry_if_exception_type, stop_after_delay
 
-from local_elections_bihar.shared.portal import TransientError, retry_after, retry_wait
+from local_elections_bihar.common.sec_portal import (
+    TransientError,
+    retry_after,
+    retry_wait,
+)
 
 LOCAL = threading.local()
 KEY = ["district_id", "block_id", "panchayat_id", "candidate_serial"]
 ROOT = Path("data/raw/2021/affidavits")
 CACHE_ROOT = Path("data/build/2021/affidavits")
-AFFIDAVITS = Path("data/release/2021/affidavits")
+AFFIDAVITS = Path("data/release/other_sources/affidavits_2021")
 MIN_FREE_BYTES = 5 * 1024**3
 
 

@@ -90,9 +90,9 @@ printed place and block, independently of the reservation. The original
 From the Bihar checkout, rebuild the comparison from the retained state inputs:
 
 ```sh
-uv run python -m local_elections_bihar.linkage.reconcile_2006
+uv run python -m local_elections_bihar.check.mukhiya_2006
 ```
 
 To also recreate the historical lookup, pass `--pooled-v080 PATH/data/master`
-from the unpacked v0.8.0 national archive. The [builder](../../../src/local_elections_bihar/linkage/reconcile_2006.py)
+from the unpacked v0.8.0 national archive. The [builder](../../../src/local_elections_bihar/check/mukhiya_2006.py)
 checks those two source files against their published hashes.

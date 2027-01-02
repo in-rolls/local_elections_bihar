@@ -28,10 +28,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from local_elections_bihar.paths import SEARCH_LOG
-from local_elections_bihar.year2016.collect_winner_list import URL as WINNER_LIST_URL
+from local_elections_bihar.collect.sec_winner_list_2016 import URL as WINNER_LIST_URL
+from local_elections_bihar.paths import ROOT, SEARCH_LOG
 
-ROOT = Path(__file__).resolve().parents[3]
 RAW = ROOT / "data" / "raw"
 LOG = RAW / "fetch_log.csv"
 DOCUMENTS = RAW / "sec_documents"
@@ -75,7 +74,7 @@ def rows():
                 relative = (log.parent / receipt["file"]).relative_to(ROOT)
             else:
                 relative = Path(receipt["path"])
-                if relative.parts[0] == ROOT.name:
+                if relative.parts[0] == "local_elections_bihar":
                     relative = Path(*relative.parts[1:])
             receipts[relative.as_posix()] = {
                 **receipt,

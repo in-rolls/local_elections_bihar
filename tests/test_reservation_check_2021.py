@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from local_elections_bihar.year2021.reservation_check import audit, category, load, sha
+from local_elections_bihar.check.reservations_2021 import audit, category, load, sha
 
 
 @pytest.fixture(scope="module")
@@ -22,7 +22,7 @@ def run(sources):
 def test_real_source_disagreements_are_preserved(sources):
     checks, flagged = run(sources)
     expected = json.loads(
-        Path("data/release/2021/reservation_check/MANIFEST.json").read_text()
+        Path("data/checks/reservations_2021/MANIFEST.json").read_text()
     )
     assert checks == expected["validation"]
     assert checks["current_minus_official"] == {
@@ -77,7 +77,7 @@ def test_current_winner_disagreement_does_not_recode_2021(sources):
 
 
 def test_published_audit_checksums_and_provenance():
-    root = Path("data/release/2021/reservation_check")
+    root = Path("data/checks/reservations_2021")
     manifest = json.loads((root / "MANIFEST.json").read_text())
     for info in manifest["files"]:
         assert sha(root / info["path"]) == info["sha256"]

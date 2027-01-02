@@ -108,7 +108,10 @@ def test_published_education_matches_reviews_and_source_artifacts():
 
     from local_elections_bihar.affidavits.pipeline import file_hash, read_reviews
 
-    root = Path(__file__).resolve().parents[1] / "data/release/2021/affidavits"
+    root = (
+        Path(__file__).resolve().parents[1]
+        / "data/release/other_sources/affidavits_2021"
+    )
     manifest = json.loads((root / "education.json").read_text())
     assert file_hash(root / "education.parquet") == manifest["output_sha256"]
     assert file_hash(root / "education.csv") == manifest["csv_sha256"]

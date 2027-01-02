@@ -1,0 +1,252 @@
+{
+  "year": 2017,
+  "coverage": "Patna Municipal Corporation ward councilors",
+  "files": [
+    {
+      "path": "winners.parquet",
+      "rows": 75,
+      "sha256": "5a811137e6e454ac129dcfd6500537a524d5dedf8938b09a31d7f78f40f1bbe9",
+      "columns": {
+        "election_year": {
+          "type": "int16",
+          "description": "Election cohort indicated by source"
+        },
+        "city": {
+          "type": "string",
+          "description": "Patna"
+        },
+        "office": {
+          "type": "string",
+          "description": "Ward councilor; excludes mayor and deputy mayor"
+        },
+        "ward_id": {
+          "type": "string",
+          "description": "Ward label; source IDs 73/74/75 mapped to 22A/22B/22C using official UI"
+        },
+        "ward_id_source": {
+          "type": "string",
+          "description": "Unchanged ward ID from source"
+        },
+        "candidate_name": {
+          "type": "string",
+          "description": "Printed original-script name, outer whitespace trimmed"
+        },
+        "relative_name": {
+          "type": "string",
+          "description": "Printed parent or spouse name"
+        },
+        "sex_recorded": {
+          "type": "string",
+          "description": "Explicit source sex; never inferred from reservation or name"
+        },
+        "is_woman": {
+          "type": "bool",
+          "description": "True for explicit female source label; conflict flag must be consulted"
+        },
+        "age_reported": {
+          "type": "int16",
+          "description": "Source integer; 2022 value is dynamic and not election age"
+        },
+        "age_reference": {
+          "type": "string",
+          "description": "Meaning and timing of reported age"
+        },
+        "education_reported": {
+          "type": "string",
+          "description": "Source category or text; null for 2022 official API"
+        },
+        "candidate_category": {
+          "type": "string",
+          "description": "Candidate social category as printed"
+        },
+        "votes": {
+          "type": "int32",
+          "description": "Votes from TCPD; null in official winner extracts"
+        },
+        "position": {
+          "type": "int16",
+          "description": "Source candidate rank; 1 for official winner lists"
+        },
+        "is_winner": {
+          "type": "bool",
+          "description": "Official winner list membership or TCPD position=1"
+        },
+        "reservation_category": {
+          "type": "string",
+          "description": "General/BC/SC from adopted reservation source"
+        },
+        "is_women_reserved": {
+          "type": "bool",
+          "description": "Women reservation from adopted source; distinct from candidate sex"
+        },
+        "sex_reservation_conflict": {
+          "type": "bool",
+          "description": "True if source records male in a women-reserved ward; raw sex preserved"
+        },
+        "reservation_source_raw": {
+          "type": "string",
+          "description": "Original winner-grid/API/TCPD value, including blanks or disagreements with notification"
+        },
+        "reservation_basis": {
+          "type": "string",
+          "description": "Source used to assign adopted reservation"
+        },
+        "source_kind": {
+          "type": "string",
+          "description": "Official grid/API or TCPD release"
+        },
+        "source_file": {
+          "type": "string",
+          "description": "Path from repository root to original source"
+        },
+        "source_sha256": {
+          "type": "string",
+          "description": "SHA-256 of complete original source file"
+        },
+        "source_row": {
+          "type": "int32",
+          "description": "2017 grid printed serial; 2022 API 1-based record; TCPD logical CSV record starting at 2 (header counted)"
+        },
+        "polling_date_reported": {
+          "type": "string",
+          "description": "TCPD reported polling date; not independently verified"
+        },
+        "affidavit_url": {
+          "type": "string",
+          "description": "API-derived public link; document not necessarily retrieved"
+        },
+        "raw_record_json": {
+          "type": "string",
+          "description": "Full original source row, serialized as JSON"
+        }
+      }
+    },
+    {
+      "path": "candidates.parquet",
+      "rows": 1008,
+      "sha256": "f27de07f07e643410fd13eefe4e1345e81f7033ece71144d78d2e9d4fc621dab",
+      "columns": {
+        "election_year": {
+          "type": "int16",
+          "description": "Election cohort indicated by source"
+        },
+        "city": {
+          "type": "string",
+          "description": "Patna"
+        },
+        "office": {
+          "type": "string",
+          "description": "Ward councilor; excludes mayor and deputy mayor"
+        },
+        "ward_id": {
+          "type": "string",
+          "description": "Ward label; source IDs 73/74/75 mapped to 22A/22B/22C using official UI"
+        },
+        "ward_id_source": {
+          "type": "string",
+          "description": "Unchanged ward ID from source"
+        },
+        "candidate_name": {
+          "type": "string",
+          "description": "Printed original-script name, outer whitespace trimmed"
+        },
+        "relative_name": {
+          "type": "string",
+          "description": "Printed parent or spouse name"
+        },
+        "sex_recorded": {
+          "type": "string",
+          "description": "Explicit source sex; never inferred from reservation or name"
+        },
+        "is_woman": {
+          "type": "bool",
+          "description": "True for explicit female source label; conflict flag must be consulted"
+        },
+        "age_reported": {
+          "type": "int16",
+          "description": "Source integer; 2022 value is dynamic and not election age"
+        },
+        "age_reference": {
+          "type": "string",
+          "description": "Meaning and timing of reported age"
+        },
+        "education_reported": {
+          "type": "string",
+          "description": "Source category or text; null for 2022 official API"
+        },
+        "candidate_category": {
+          "type": "string",
+          "description": "Candidate social category as printed"
+        },
+        "votes": {
+          "type": "int32",
+          "description": "Votes from TCPD; null in official winner extracts"
+        },
+        "position": {
+          "type": "int16",
+          "description": "Source candidate rank; 1 for official winner lists"
+        },
+        "is_winner": {
+          "type": "bool",
+          "description": "Official winner list membership or TCPD position=1"
+        },
+        "reservation_category": {
+          "type": "string",
+          "description": "General/BC/SC from adopted reservation source"
+        },
+        "is_women_reserved": {
+          "type": "bool",
+          "description": "Women reservation from adopted source; distinct from candidate sex"
+        },
+        "sex_reservation_conflict": {
+          "type": "bool",
+          "description": "True if source records male in a women-reserved ward; raw sex preserved"
+        },
+        "reservation_source_raw": {
+          "type": "string",
+          "description": "Original winner-grid/API/TCPD value, including blanks or disagreements with notification"
+        },
+        "reservation_basis": {
+          "type": "string",
+          "description": "Source used to assign adopted reservation"
+        },
+        "source_kind": {
+          "type": "string",
+          "description": "Official grid/API or TCPD release"
+        },
+        "source_file": {
+          "type": "string",
+          "description": "Path from repository root to original source"
+        },
+        "source_sha256": {
+          "type": "string",
+          "description": "SHA-256 of complete original source file"
+        },
+        "source_row": {
+          "type": "int32",
+          "description": "2017 grid printed serial; 2022 API 1-based record; TCPD logical CSV record starting at 2 (header counted)"
+        },
+        "polling_date_reported": {
+          "type": "string",
+          "description": "TCPD reported polling date; not independently verified"
+        },
+        "affidavit_url": {
+          "type": "string",
+          "description": "API-derived public link; document not necessarily retrieved"
+        },
+        "raw_record_json": {
+          "type": "string",
+          "description": "Full original source row, serialized as JSON"
+        }
+      }
+    }
+  ],
+  "code_sha256": {
+    "build/release_municipal.py": "ac4f457510bba80e9cbd7a6efa085c4ef0cb134a87bb2d4c5f1aa235147a65d5",
+    "build/municipal_columns.csv": "e370fd5aa5ff92da8b6c1beb6ad175faaf69d4d634663250794607e971012672",
+    "common/municipal.py": "049bbb2354c5b73253dde85163c41c394ed23f1f486e478decec8ddc908be8e9",
+    "parse/sec_ulb_winners_2017.py": "2aff5b9d89c7a3ab24e2b87a2c0307f52429c62ab7e6433c589bc5c30428fc4c",
+    "parse/sec_ulb_winners_2022.py": "c4693a441007bca47c6892427b0f1eb0d0a9fabb22770625d66cb048098529e9",
+    "parse/tcpd_ulb.py": "a0aa8bc63a6ee108164251ffd0148b5fc2f5d7491acf8451f10126346e164e45"
+  }
+}

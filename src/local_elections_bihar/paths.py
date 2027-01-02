@@ -3,6 +3,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+PACKAGE = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 RAW = DATA / "raw"
 RELEASE = DATA / "release"

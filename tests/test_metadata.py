@@ -12,12 +12,14 @@ import pytest
     "folder",
     [
         "release/2016",
-        "release/2016/winner_list",
+        "release/other_sources/sec_winner_list_2016",
         "release/2021",
-        "release/2011/gaya_mukhiya",
-        "release/2011/mukhiya_reports",
-        "release/2011/khajuria_judgment",
-        "release/2021/reservation_check",
+        "release/other_sources/gaya_mukhiya_2011",
+        "release/2011",
+        "release/2017",
+        "release/2022",
+        "release/other_sources/khajuria_judgment_2011",
+        "checks/reservations_2021",
     ],
 )
 def test_manifest_covers_files_and_columns(folder):
@@ -37,7 +39,7 @@ def test_manifest_covers_files_and_columns(folder):
         schema = pq.read_schema(path)
         if "columns" in info:
             columns = info["columns"]
-        elif folder.endswith("gaya_mukhiya"):
+        elif folder.endswith("gaya_mukhiya_2011"):
             columns = manifest["columns"][path.name]
         else:
             columns = manifest["columns"]
@@ -52,7 +54,7 @@ def test_urban_receipts_retain_source_provenance():
 
     records = {row["path"]: row for row in rows()}
     for path in [
-        "data/raw/urban/patna/winners_2022.json",
+        "data/raw/sec_ulb_winners_2022/patna/winners_2022.json",
         "data/raw/urban_expansion/urban_women_2007_rcues.pdf",
     ]:
         row = records[path]

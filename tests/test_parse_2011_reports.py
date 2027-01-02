@@ -10,10 +10,13 @@ from types import SimpleNamespace
 import pyarrow.parquet as pq
 import pytest
 
-from local_elections_bihar.year2011 import parse_gaya as p
-from local_elections_bihar.year2011.parse_reports import release_records, reservation
+from local_elections_bihar.parse import gaya_2011 as p
+from local_elections_bihar.parse.district_reports_2011 import (
+    release_records,
+    reservation,
+)
 
-OUT = Path("data/release/2011/mukhiya_reports")
+OUT = Path("data/release/2011")
 
 
 @pytest.mark.parametrize(
@@ -63,14 +66,14 @@ def test_bad_cell_is_null_with_receipt_or_fails_in_strict_mode(monkeypatch):
 
 
 def test_district_records_and_visual_transcription():
-    rows = pq.read_table(OUT / "winner_records.parquet").to_pylist()
+    rows = pq.read_table(OUT / "winners.parquet").to_pylist()
     assert len(rows) == 3973
     assert len({r["record_id"] for r in rows}) == 3973
     assert len({r["district_raw"] for r in rows}) == 23
     assert {r["election_year"] for r in rows} == {2011}
     assert {r["year_basis"] for r in rows} == {p.YEAR_ASSIGNMENT["year_basis"]}
     assert not any(r["missing_block"] for r in rows)
-    assert sum(r["decode_issue_count"] for r in rows) == 5
+    assert sum(r["decode_issue_count"] for r in rows) == 4
     serials = collections.defaultdict(list)
     for row in rows:
         assert all(
@@ -96,9 +99,11 @@ def test_district_records_and_visual_transcription():
         actual = indexed[(expected["district_raw"], expected["source_serial"])]
         for field, value in expected.items():
             assert str(actual[field]) == value, (expected["source_serial"], field)
-    assert indexed[("BEGUSARAI", "43")]["reserved_raw"] is None
+    repaired = indexed[("BEGUSARAI", "43")]
+    assert repaired["reserved_raw"] == "पिछडा वर्ग अन् य"
+    assert (repaired["reserved_caste"], repaired["reserved_woman"]) == ("BC", 0)
     runners = pq.read_table(
-        "data/release/2011/gaya_mukhiya/runner_up_records.parquet"
+        "data/release/other_sources/gaya_mukhiya_2011/runner_up_records.parquet"
     ).to_pylist()
     by_id = {r["record_id"]: r for r in rows}
     for runner in runners:
@@ -125,8 +130,8 @@ def test_district_records_and_visual_transcription():
 
 
 def test_output_receipts_and_dated_contest():
-    court = Path("data/release/2011/khajuria_judgment")
-    for directory in [OUT, Path("data/release/2011/gaya_mukhiya")]:
+    court = Path("data/release/other_sources/khajuria_judgment_2011")
+    for directory in [OUT, Path("data/release/other_sources/gaya_mukhiya_2011")]:
         manifest = json.loads((directory / "MANIFEST.json").read_text())
         assignment = manifest["year_assignment"]
         evidence = Path(assignment["path"])
@@ -159,7 +164,7 @@ def test_output_receipts_and_dated_contest():
     ] == ["k"]
     receipt = json.loads((court / "MANIFEST.json").read_text())
     match = receipt["matched_report"]
-    report = pq.read_table(OUT / "winner_records.parquet").to_pylist()
+    report = pq.read_table(OUT / "winners.parquet").to_pylist()
     winner = next(r for r in report if r["record_id"] == match["record_id"])
     assert all(winner[k] == v for k, v in match.items())
     assert winner["election_year"] == 2011

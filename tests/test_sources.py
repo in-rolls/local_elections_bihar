@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from local_elections_bihar.shared.portal import read_saved
+from local_elections_bihar.common.sec_portal import read_saved
 from local_elections_bihar.sources import digest, extract, fetch, pack
 
 

@@ -16,14 +16,20 @@
     {
       "path": "seats.parquet",
       "rows": 247671,
-      "bytes": 1210757,
-      "sha256": "690f4e18e5e73558bb578f539b1c957c09dd17469b49726f69961c636b3d1fab",
+      "bytes": 1211605,
+      "sha256": "5ea73d77efcc54b4c5b600657c6fc43d275af2d9dbc967e5f1a4bfd80c27c7cc",
       "columns": {
         "post_id": {
           "type": "Int8",
           "nullable": false,
           "checks": "<Check isin: isin([1, 2, 3, 4, 5, 6])>",
           "description": "SEC post ID; see POSTS."
+        },
+        "office": {
+          "type": "String",
+          "nullable": false,
+          "checks": "<Check isin: isin(['ward_member', 'panch', 'mukhiya', 'sarpanch', 'panchayat_samiti_member', 'zila_parishad_member'])>",
+          "description": "Office elected, named as in the 2016 tables; from post_id."
         },
         "district_id": {
           "type": "Int32",
@@ -130,14 +136,20 @@
     {
       "path": "candidates.parquet",
       "rows": 924708,
-      "bytes": 57002562,
-      "sha256": "e5679156c18bd8ae44d8983484f27fac26fcda1d658d17bf1aff67a8c14f5768",
+      "bytes": 57005239,
+      "sha256": "d8bbe1a4b65bb3d512bb249747dd16bb8d5eaa81bf7e6e979c43d2f172c22d95",
       "columns": {
         "post_id": {
           "type": "Int8",
           "nullable": false,
           "checks": "<Check isin: isin([1, 2, 3, 4, 5, 6])>",
           "description": "SEC post ID."
+        },
+        "office": {
+          "type": "String",
+          "nullable": false,
+          "checks": "<Check isin: isin(['ward_member', 'panch', 'mukhiya', 'sarpanch', 'panchayat_samiti_member', 'zila_parishad_member'])>",
+          "description": "Office elected, named as in the 2016 tables; from post_id."
         },
         "unit_id": {
           "type": "String",
@@ -286,14 +298,20 @@
     {
       "path": "result_rows.parquet",
       "rows": 968562,
-      "bytes": 24164377,
-      "sha256": "369c291ad1ae46eee60585f83480bbaa20474a5aec1bc9799fabc33941d2aea3",
+      "bytes": 24167220,
+      "sha256": "0860094bcd8e70be6b068ca04651bb137cca059d2c69dba25ba514e784f42c14",
       "columns": {
         "post_id": {
           "type": "Int8",
           "nullable": false,
           "checks": "<Check isin: isin([1, 2, 3, 4, 5, 6])>",
           "description": "SEC post ID."
+        },
+        "office": {
+          "type": "String",
+          "nullable": false,
+          "checks": "<Check isin: isin(['ward_member', 'panch', 'mukhiya', 'sarpanch', 'panchayat_samiti_member', 'zila_parishad_member'])>",
+          "description": "Office elected, named as in the 2016 tables; from post_id."
         },
         "unit_id": {
           "type": "String",
@@ -425,14 +443,20 @@
     {
       "path": "winners.parquet",
       "rows": 244475,
-      "bytes": 5314342,
-      "sha256": "28674c909f05c179cfaf93c942cfed17561f6ea1ba10251b083d290db2f3d9f6",
+      "bytes": 5315200,
+      "sha256": "fe6f1ea965470d1e52af6d49fe16b468435800ea0c23cb7ca5684abb5a9752d5",
       "columns": {
         "post_id": {
           "type": "Int8",
           "nullable": false,
           "checks": "<Check isin: isin([1, 2, 3, 4, 5, 6])>",
           "description": "SEC post ID."
+        },
+        "office": {
+          "type": "String",
+          "nullable": false,
+          "checks": "<Check isin: isin(['ward_member', 'panch', 'mukhiya', 'sarpanch', 'panchayat_samiti_member', 'zila_parishad_member'])>",
+          "description": "Office elected, named as in the 2016 tables; from post_id."
         },
         "unit_id": {
           "type": "String",
@@ -503,14 +527,20 @@
     {
       "path": "term_feed_winners.parquet",
       "rows": 247671,
-      "bytes": 13269235,
-      "sha256": "3c1044399c66b6d5965302117f7b1b7d525aac1def93e0543a33190d9bd95cb6",
+      "bytes": 13270088,
+      "sha256": "af0376186d3a739f07d202c7855eedc3c48836f01a88c5099a0dad2d80089b69",
       "columns": {
         "post_id": {
           "type": "Int8",
           "nullable": false,
           "checks": "<Check isin: isin([1, 2, 3, 4, 5, 6])>",
           "description": "SEC post ID."
+        },
+        "office": {
+          "type": "String",
+          "nullable": false,
+          "checks": "<Check isin: isin(['ward_member', 'panch', 'mukhiya', 'sarpanch', 'panchayat_samiti_member', 'zila_parishad_member'])>",
+          "description": "Office elected, named as in the 2016 tables; from post_id."
         },
         "unit_id": {
           "type": "String",
@@ -677,14 +707,20 @@
     {
       "path": "term_feed_reservations.parquet",
       "rows": 247671,
-      "bytes": 1903613,
-      "sha256": "45341aeecf7157e8028e4d96275d2f62b596da0d36190d6cbb4012c30347c142",
+      "bytes": 1904464,
+      "sha256": "97287ae014864ffb3b0a10a9cc076d78687be763e4a71468b50f5d6f2bff772b",
       "columns": {
         "post_id": {
           "type": "Int8",
           "nullable": false,
           "checks": "<Check isin: isin([1, 2, 3, 4, 5, 6])>",
           "description": "SEC post ID."
+        },
+        "office": {
+          "type": "String",
+          "nullable": false,
+          "checks": "<Check isin: isin(['ward_member', 'panch', 'mukhiya', 'sarpanch', 'panchayat_samiti_member', 'zila_parishad_member'])>",
+          "description": "Office elected, named as in the 2016 tables; from post_id."
         },
         "unit_id": {
           "type": "String",
@@ -779,14 +815,20 @@
     {
       "path": "byelection_seats.parquet",
       "rows": 5749,
-      "bytes": 113676,
-      "sha256": "a6bf0939e4e50c79161efb0d03b6425a7499b792a676d4f6db77049f817b6aef",
+      "bytes": 114263,
+      "sha256": "5b49248e97ed38ae581a665f95db7b4324ef594bffdeefa580196527dded4a55",
       "columns": {
         "post_id": {
           "type": "Int8",
           "nullable": false,
           "checks": "<Check isin: isin([1, 2, 3, 4, 5, 6])>",
           "description": "SEC post ID; see POSTS."
+        },
+        "office": {
+          "type": "String",
+          "nullable": false,
+          "checks": "<Check isin: isin(['ward_member', 'panch', 'mukhiya', 'sarpanch', 'panchayat_samiti_member', 'zila_parishad_member'])>",
+          "description": "Office elected, named as in the 2016 tables; from post_id."
         },
         "district_id": {
           "type": "Int32",
@@ -900,14 +942,20 @@
     {
       "path": "byelection_candidates.parquet",
       "rows": 8449,
-      "bytes": 751755,
-      "sha256": "50831b96610dea643b2921971f7834c514d9fbaa9a1e76761f06b8a879a8b48f",
+      "bytes": 752347,
+      "sha256": "4f713938dc7f3685de66d7abb7e1523578dca02e9c11e87d8a1cefaea1be147d",
       "columns": {
         "post_id": {
           "type": "Int8",
           "nullable": false,
           "checks": "<Check isin: isin([1, 2, 3, 4, 5, 6])>",
           "description": "SEC post ID."
+        },
+        "office": {
+          "type": "String",
+          "nullable": false,
+          "checks": "<Check isin: isin(['ward_member', 'panch', 'mukhiya', 'sarpanch', 'panchayat_samiti_member', 'zila_parishad_member'])>",
+          "description": "Office elected, named as in the 2016 tables; from post_id."
         },
         "unit_id": {
           "type": "String",
@@ -1062,14 +1110,20 @@
     {
       "path": "byelection_result_rows.parquet",
       "rows": 4643,
-      "bytes": 193150,
-      "sha256": "5f29cf8519c15e059a5e4c5d5975305807c1a5a6e9a9c162d922a396b65c9ce5",
+      "bytes": 193740,
+      "sha256": "a448b66638addb07c216ddf133d91be9d16cdcd1f2d6b788b625ebf91951366a",
       "columns": {
         "post_id": {
           "type": "Int8",
           "nullable": false,
           "checks": "<Check isin: isin([1, 2, 3, 4, 5, 6])>",
           "description": "SEC post ID."
+        },
+        "office": {
+          "type": "String",
+          "nullable": false,
+          "checks": "<Check isin: isin(['ward_member', 'panch', 'mukhiya', 'sarpanch', 'panchayat_samiti_member', 'zila_parishad_member'])>",
+          "description": "Office elected, named as in the 2016 tables; from post_id."
         },
         "unit_id": {
           "type": "String",
@@ -1208,14 +1262,20 @@
     {
       "path": "byelection_winners.parquet",
       "rows": 5749,
-      "bytes": 132857,
-      "sha256": "268ef4591436f02abd989c55b60d6de13255c2540e61d168d3490f41c676c90b",
+      "bytes": 133444,
+      "sha256": "94df42287f81c30c2d420073efdc5df892cca511e489fdb128c37ac0ea9caecd",
       "columns": {
         "post_id": {
           "type": "Int8",
           "nullable": false,
           "checks": "<Check isin: isin([1, 2, 3, 4, 5, 6])>",
           "description": "SEC post ID."
+        },
+        "office": {
+          "type": "String",
+          "nullable": false,
+          "checks": "<Check isin: isin(['ward_member', 'panch', 'mukhiya', 'sarpanch', 'panchayat_samiti_member', 'zila_parishad_member'])>",
+          "description": "Office elected, named as in the 2016 tables; from post_id."
         },
         "unit_id": {
           "type": "String",
@@ -1306,10 +1366,11 @@
   },
   "source_digest_method": "SHA-256 of sorted relative ledger paths + NUL + each file SHA-256 digest",
   "code_sha256": {
-    "year2021/parse.py": "9ac647642f08cbe5cfc7eca4f50c35e20ac15b08d3b38ae12abcc5717890c3a6",
-    "year2021/schema.py": "6b140041bfdf4eff6cedf6cd992ccbcaf0a27bd5d39e909deb1bf3fc70cbbc10",
-    "shared/matching.py": "eb4b553c6be1265febb7fbe30553b863cf3900c7be88da88a4b8fd80373e7aaa",
-    "shared/portal.py": "86b17b78ffb4b665e4840e4c9d685d58ed2efc9a366e1444f38cd9447620ffdb",
-    "shared/schema.py": "3b0307cb663e280b3ad31cdbade45b8013c1a7a618496377d302272fcea8e87c"
+    "build/release_2021.py": "e20468a87478922336011be43faa7b85cad7729bd80d9571ed602b13837b5f87",
+    "parse/sec_portal_2021.py": "d1f97ed74cc5dc2be8310f63578a25d794a125d45bfd50a4c029e63b61d7aff2",
+    "build/schema_2021.py": "21c5fd4e5b2501a236e1ce2ca737bb1bdc717553079ca174abc3f82dbb6a3ff2",
+    "common/matching.py": "eb4b553c6be1265febb7fbe30553b863cf3900c7be88da88a4b8fd80373e7aaa",
+    "common/sec_portal.py": "86b17b78ffb4b665e4840e4c9d685d58ed2efc9a366e1444f38cd9447620ffdb",
+    "common/schema.py": "3b0307cb663e280b3ad31cdbade45b8013c1a7a618496377d302272fcea8e87c"
   }
 }

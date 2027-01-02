@@ -8,10 +8,11 @@ from types import SimpleNamespace
 import pyarrow.parquet as pq
 import pytest
 
-from local_elections_bihar.year2011 import parse_gaya as p
-from local_elections_bihar.year2011.hindi import cell_text, kruti_text, logical_text
+from local_elections_bihar.build import gaya_2011
+from local_elections_bihar.common.hindi import cell_text, kruti_text, logical_text
+from local_elections_bihar.parse import gaya_2011 as p
 
-PILOT = Path("data/release/2011/gaya_mukhiya")
+PILOT = Path("data/release/other_sources/gaya_mukhiya_2011")
 REVIEW = Path("tests/fixtures/2011/gaya_visual_review.csv")
 
 
@@ -85,9 +86,7 @@ def test_last_row_with_missing_vertical_rule():
 def check_review():
     rows = {
         r["source_serial"]: r
-        for r in pq.read_table(
-            "data/release/2011/mukhiya_reports/winner_records.parquet"
-        ).to_pylist()
+        for r in pq.read_table("data/release/2011/winners.parquet").to_pylist()
         if r["district_raw"] == "GAYA"
     }
     with REVIEW.open() as f:
@@ -127,7 +126,7 @@ def test_published_transcription_and_years():
     reason="Original Gaya sources are not restored",
 )
 def test_local_source_extraction(tmp_path):
-    p.run(p.ROOT, tmp_path)
+    gaya_2011.build(p.ROOT, tmp_path)
     report = json.loads((tmp_path / "MANIFEST.json").read_text())["validation"]
     assert report["spreadsheet_rows"] == 331
     assert report["runner_name_rows"] == 338

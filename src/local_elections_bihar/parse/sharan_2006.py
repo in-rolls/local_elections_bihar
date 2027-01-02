@@ -75,6 +75,7 @@ def rows(path=SOURCE):
                 "block": row["SubDistrictName"],
                 "gram_panchayat": clean(row["GramPanchayatName"]),
                 "gram_panchayat_raw": row["GramPanchayatName"],
+                "office": "mukhiya",
                 "reserved_caste": caste,
                 "reserved_woman": int(row[WOMAN]),
                 "source_path": relative,

@@ -3,15 +3,21 @@
   "source": "sec.bih.nic.in division lists, via the Wayback Machine (data/raw/sec_bih_nic_in/mukhiya/)",
   "files": [
     {
-      "path": "mukhiya_winners.parquet",
+      "path": "winners.parquet",
       "rows": 8426,
-      "sha256": "c17659ebc6ea7f9bd2e55afef4010edbbe17b753e48df118a380dc3f208916e4",
+      "sha256": "bf37d48a1467132474fdc0d1113c6e6f8da7c28057a978c3fd72529f3edf5be8",
       "columns": {
         "year": {
           "type": "Int16",
           "nullable": false,
           "checks": "<Check isin: isin([2001])>",
           "description": "Election year, printed in each list's title."
+        },
+        "office": {
+          "type": "String",
+          "nullable": false,
+          "checks": "<Check isin: isin(['mukhiya'])>",
+          "description": "Office won."
         },
         "division": {
           "type": "String",
@@ -89,7 +95,8 @@
     }
   ],
   "code_sha256": {
-    "parse/mukhiya_2001.py": "a7d0d0bb044c9d7d6b467e3c93f660dcecae0c2fa8fdaca7a63c612361e93e6a",
-    "parse/schema_2001.py": "a59522190271e498b149214370164e60157a1807df1180eb3b144124105b49a5"
+    "build/release_2001.py": "13818d14a8d64d7d64c8969d2f04fc7f36085bc2c38bdff5d0eb5b5936e8fc66",
+    "build/schema_2001.py": "161ea4e864cd810946134b07b9dc9e39ad19919b2734b9d4ff9b3f31c9b00f36",
+    "parse/mukhiya_2001.py": "4d01be91275651c4ea6aa15b533b6ff1b8143ed950944740bd5e2d740fba284a"
   }
 }
