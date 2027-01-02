@@ -40,17 +40,11 @@ link,left_key,left_name,right_key,right_name,name_log_odds,name_share,review_rea
 2011_2016,KATIHAR_mukhiya_0022,तेधडा,10_007_22,TEGHRA,4.478,0.276,weak_name
 2011_2016,KATIHAR_mukhiya_0027,गायघद्गा,10_007_27,GAYGHATTA,4.547,0.173,weak_name
 2011_2016,KATIHAR_mukhiya_0140,परमेली,10_004_05,PARBHELI,4.472,0.201,weak_name
-2011_2016,KATIHAR_mukhiya_0197,उत्तरी मुरादपुर,10_014_01,UTTRI MURADPUR,21.545,0.929,close_rival
 2011_2016,KATIHAR_mukhiya_0201,पु0 मुरादपुर,10_014_05,PURVI MURADPUR,21.545,0.929,close_rival
-2011_2016,KATIHAR_mukhiya_0203,उ0 मुरादपुर,10_014_01,UTTRI MURADPUR,21.545,0.929,close_rival
 2011_2016,KATIHAR_mukhiya_0206,पू0 मुरादपुर,10_014_05,PURVI MURADPUR,21.545,0.929,close_rival
 2011_2016,KATIHAR_mukhiya_0226,नीया,10_015_11,NEEMA,2.579,0.206,weak_name
 2011_2016,KHAGARIA_mukhiya_0009,रामपुर,21_001_12,RAMPUR ALAULI,12.198,0.902,extra_words
 2011_2016,KHAGARIA_mukhiya_0015,चॉंदपुरा ख् ◌ार्द,21_001_17,CHANDRAPURA KHURD,23.066,0.526,one_sided_qualifier
-2011_2016,KHAGARIA_mukhiya_0094,माड़र उत् तरी,21_002_15,MARAR UTTARI,10.17,0.925,close_rival
-2011_2016,KHAGARIA_mukhiya_0094,माड़र उत् तरी,21_002_16,UTTAR MARAR,10.17,0.925,close_rival
-2011_2016,KHAGARIA_mukhiya_0096,उत् तर माड़र,21_002_15,MARAR UTTARI,10.17,0.925,close_rival
-2011_2016,KHAGARIA_mukhiya_0096,उत् तर माड़र,21_002_16,UTTAR MARAR,10.17,0.925,close_rival
 2011_2016,KHAGARIA_mukhiya_0105,पश्चिमी ठाठा,21_003_06,PACHAMAEE THATHA196,13.396,0.89,one_sided_qualifier
 2011_2016,KISHANGANJ_mukhiya_0013,भुरादह,08_003_13,Bharadha,5.19,0.288,weak_name
 2011_2016,KISHANGANJ_mukhiya_0014,बनगामा,08_003_14,Bangawa,8.191,0.46,close_rival

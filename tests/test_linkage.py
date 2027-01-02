@@ -22,7 +22,7 @@ def linked(left, right, script="hindi_english", wards=(None, None)):
 
 
 def read(name):
-    return mukhiya.read_names([("k", BLOCK, name, None)])["k"]
+    return gp_match.read_names([("k", BLOCK, name, {})], listed=True)["k"]
 
 
 def test_usual_respellings_link():

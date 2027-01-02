@@ -25,7 +25,7 @@ from pathlib import Path
 
 import gp_match
 import polars as pl
-from gp_match import Fact, Name, clean, letters
+from gp_match import Fact
 
 DATA = Path("data")
 OUT = DATA / "release" / "linkage"
@@ -66,17 +66,6 @@ DISTRICTS_2011 = {
     "SARAN": "17",
     "SIWAN": "16",
     "W.CHAMPARAN": "01",
-}
-# Twin villages are distinguished by these; "Kalan" is not "Khurd". Sources glue
-# them to the name ("Badwankala", "Tiyarakhurd") and shorten Kalan to Kala, Kla.
-# Chakla is a word of its own.
-# The Devanagari patterns avoid \b, which Python does not see after a vowel sign.
-TWINS = {
-    "kalan": r"\bkal[ae]?n\b|\bkalaan\b|(?<=[a-z]{3})(?<!cha)\s?k(?:al|l)a\s*$"
-    r"|(?<=[a-z]{3}\s)kala\b"
-    r"|(?:\s|(?<=[\u0900-\u097f]{2})(?<!च))कला[ंँ]?(?![\u0900-\u097f])|\sकाला\s*$",
-    "khurd": r"kh(?:ur|ura|ru)dh?\b|ख[ुू]?र्द",
-    "buzurg": r"\bbuzurg\b|\bbujurg\b|ब[ुू](?:ज़?[ुू]र्|र्ज[ुू]?)ग",
 }
 # Sharan's file names its districts in English; the 2006 workbooks in Hindi.
 DISTRICTS_SHARAN = {
@@ -160,51 +149,6 @@ DISTRICT_CODES_SHARAN = {
     "SUPAUL": "06",
     "VAISHALI": "18",
 }
-# Sharan's file writes compass words in English ("ARER NORTH", "PAROO [N]",
-# even "NORTHI" for उत्तरी) where the 2006 workbooks print the Hindi word or its
-# abbreviation (उ0). Each side's word is read into the key and taken out of the
-# name, so the rest of the name is compared like with like.
-COMPASS_ENGLISH = {
-    "east": r"\beast(?:i|ri)?\b|\bpoorav\b|[\[(]\s*e\s*[\])]|^e\.\s",
-    "west": r"\bwest[i]?\b|[\[(]\s*w\s*[\])]|^w\.\s",
-    "north": r"\bnorth[i]?\b|[\[(]\s*n\s*[\])]|^n\.\s",
-    "south": r"\bsouth[i]?\b|[\[(]\s*s\s*[\])]|^s\.\s",
-    "middle": r"\bmiddle\b|[\[(]\s*m\s*[\])]",
-}
-# Includes the misspellings the sources print: पुर्वी, पशिचमी, दक्षणी. Short ones
-# must stand alone, since पुरवा (hamlet) ends many names.
-COMPASS_HINDI = {
-    "east": r"प[ुू]र्[वब]ी?|पूर[वब]ी?|(?<!\S)(?:पुर[वब]ी?|पूवीँ?|पर्वी|पु0)(?!\S)|पू0",
-    "west": r"पं?श[ि्]*\s*[चव][ि्]*(?:\s*मी?(?!\S)|मी?)|^पं0(?=\s)|पच्छिमी?|प0",
-    "north": r"उत्\s*तर[ीा]?|उतर(?![ैेथ])ी?|उ0",
-    "south": r"दक्ष[िीं]*[णन]ी?|द[खछ]िन|द0",
-    "middle": r"म[धघ]्य(?:वर्ती)?|(?<!\S)मद्य(?!\S)|म0\s*$",
-}
-COMPASS_WORD = re.compile("|".join(COMPASS_HINDI.values()))
-# The spellings the 2016 form and the romanizations use: PASHICHMI, UTRI, DCHNI.
-COMPASS_ROMANIZED = {
-    "east": r"\bp[uo]+r(?:v[iay]?|wi?|a?[bv](?:i|ee)?)\b",
-    "west": r"\bpa[sc][achi]{0,6}m(?:i|a?ee)?\b|\bpakshimi?\b|\bp0\b",
-    "north": r"\but+[ae]?r(?:i|a|ee)?\b|(?<=\w\s)utta\s*$",
-    "south": r"\bda?(?:ka)?s?[kc][chs]*[ai]?n(?:i|a|ee)?\b|\bdashin\b|\bdsakshin\b",
-    "middle": r"\bmadh(?:ya|ay|y)(?:varti)?\b",
-}
-# Glued to the end of a longer name: ALAMNAGARSOUTH, Karhiyapurvi, Chatrauttar.
-COMPASS_GLUED = {
-    "east": r"(?<=[a-z]{4})(?:east|purvi)\b",
-    "west": r"(?<=[a-z]{4})(?:west|pas?chimi?)\b",
-    "north": r"(?<=[a-z]{4})(?:north|uttari?)\b",
-    "south": r"(?<=[a-z]{4})(?:south|dakshini?)\b",
-    "middle": r"(?<=[a-z]{4})madhya\b",
-}
-# Every way a source writes each direction. A source mixes them: the 2016 form
-# prints "Parsauni south" beside "Parsauni Dakshini".
-COMPASS = {
-    d: "|".join(
-        (COMPASS_ENGLISH[d], COMPASS_HINDI[d], COMPASS_ROMANIZED[d], COMPASS_GLUED[d])
-    )
-    for d in COMPASS_ENGLISH
-}
 CODE_PREFIX = re.compile(r"^\s*\d+\s*-\s*")
 
 
@@ -214,24 +158,6 @@ WARDS = Fact("wards", agree=1.6, differ=-3.4)
 # Chosen on 2016-2021. With half the councils on both sides hidden, 0.4% of links
 # were wrong.
 NAME_SHARE = 0.3
-
-
-def compass(text):
-    return frozenset(("direction", d) for d, p in COMPASS.items() if re.search(p, text))
-
-
-def twins(text):
-    return frozenset(("twin", d) for d, p in TWINS.items() if re.search(p, text))
-
-
-def without_compass(text):
-    """The name less its direction, unless the direction is the name: Uttra,
-    Dakhin Gaon (gaon is "village")."""
-    rest = text
-    for pattern in COMPASS.values():
-        rest = re.sub(pattern, " ", rest)
-    village = letters(rest)
-    return text if village in ("", "gaon", "gaav", "gaanv", "gaamv") else rest
 
 
 @dataclass(frozen=True, slots=True)
@@ -256,40 +182,10 @@ def block_crosswalk(source):
     return found
 
 
-def read_names(rows):
-    """`Name` for each (key, heading, printed name, wards). Serials and Roman
-    numerals are judged on all the names under one heading."""
-    listed = defaultdict(list)
-    for _, heading, name, _ in rows:
-        listed[heading].append(CODE_PREFIX.sub("", name or ""))
-    cleaned, sections = {}, {}
-    for heading, names in listed.items():
-        serials = gp_match.prints_serials(names)
-        cleaned[heading] = {n: clean(n, listed=serials) for n in names}
-        sections[heading] = gp_match.roman_sections(list(cleaned[heading].values()))
-    out = {}
-    for key, heading, name, wards in rows:
-        text = cleaned[heading][CODE_PREFIX.sub("", name or "")]
-        roman = ()
-        if text in sections[heading]:
-            text, number = sections[heading][text]
-            roman = (number,)
-        rest = without_compass(text)
-        words = tuple(w for w in map(letters, rest.split()) if w)
-        out[key] = Name(
-            words=words,
-            whole=letters(text),
-            numbers=roman or gp_match.numbers(rest),
-            qualifiers=compass(text) | twins(text),
-            facts={"wards": wards},
-        )
-    return out
-
-
 def source(rows, crosswalk=None):
     """A `Source` from (key, district code, heading, printed name, wards). Without
     a crosswalk the heading is already a 2016 block code."""
-    kept, blocks = [], {}
+    kept, blocks, printed = [], {}, {}
     for key, district, heading, name, wards in rows:
         codes, relation = (
             ({heading}, "same")
@@ -300,10 +196,12 @@ def source(rows, crosswalk=None):
             continue
         # None: the source does not separate the district's blocks.
         blocks[key] = None if relation == "whole_district" else codes
-        kept.append((key, (district, heading), name, wards))
+        place = CODE_PREFIX.sub("", name or "")
+        kept.append((key, (district, heading), place, {"wards": wards}))
+        printed[key] = name
     return Source(
-        names=read_names(kept),
-        printed={key: name for key, _, name, _ in kept},
+        names=gp_match.read_names(kept, listed=True),
+        printed=printed,
         district={key: heading[0] for key, heading, _, _ in kept},
         blocks=blocks,
     )
