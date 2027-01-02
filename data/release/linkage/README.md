@@ -81,7 +81,7 @@ right link should therefore carry the same caste and women's reservation.
 
 | Link | Compared with | Same | Random pairing |
 | --- | --- | ---: | ---: |
-| 2016–2021 | Reservation in the other year, 7,760 councils | 97.3% | 24.4% |
+| 2016–2021 | Reservation in the other year, 7,765 councils | 97.3% | 24.4% |
 | 2016–2021, `name` links | Ward count in the other year | 97.4% | 16.2% |
 | 2006–2016 and 2011–2016 | Women's reservation in 2006 and 2011, 2,350 councils | 98.2% | 50.0% |
 | 2006–2016 and 2011–2016 | Caste reservation in 2006 and 2011, 2,697 councils | 98.2% | 54.7% |
@@ -102,7 +102,7 @@ checks. `make verify-linkage` re-checks hashes and one-to-one keys.
 
 ## What is not linked
 
-- **2016–2021:** 397 of 8,400 2016 seats and 64 of 8,067 2021 seats. Two 2016 seats whose
+- **2016–2021:** 392 of 8,400 2016 seats and 59 of 8,067 2021 seats. Two 2016 seats whose
   form code names two councils (Siwan, Ziradei 10) are excluded.
 - **2011–2016:** 233 of 3,729 records. Records with repeated seat labels are excluded.
 - **2006–2016:** 213 of Sharan's 8,262 councils.

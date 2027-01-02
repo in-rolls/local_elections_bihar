@@ -15,7 +15,7 @@
     "data/release/2006/reservations.parquet": "f9d1bd35bd8eb29596b5cdf52cf3a55a018500a306d09ffbc77402aee9271c1d",
     "data/release/linkage/place_transliterations.parquet": "6ce7fea88123bfa31ad937d11e5b49f8a7d099f80df8b74d32d1f3b9f7e067c8",
     "data/manual/crosswalks/blocks_to_2016.csv": "dfdca3dbf498df19aefccd94e60d89b103babb9a2aedf28722267a6674ffe888",
-    "data/manual/crosswalks/mukhiya_exceptions.csv": "7ee0318fc8409bde77af4c8a281fce476475bbe4a6b5af033dfdb4e9e2459632"
+    "data/manual/crosswalks/mukhiya_exceptions.csv": "a1cc5dee4a699d610d97b1f07a64f7dccb4c99586d69495fb675ee334c13d431"
   },
   "code_sha256": {
     "mukhiya.py": "47acebd4ac0f157f10fcbb95a299f9dcc35eb76145a34e534e6569db0cc37837",
@@ -25,16 +25,16 @@
     "mukhiya_2016_2021": {
       "gps_2016": 8400,
       "gps_2021": 8067,
-      "linked": 8003,
+      "linked": 8008,
       "linked_by_name": 7850,
       "linked_by_name_and_wards": 131,
-      "linked_by_reviewed": 22,
+      "linked_by_reviewed": 27,
       "to_review": 2,
       "ward_count_agreement_name_links": 0.9738,
       "ward_count_agreement_random_pairing": 0.1622,
-      "with_reservation": 7760,
-      "reservation_agreement": 0.9727,
-      "reservation_agreement_random_pairing": 0.2435
+      "with_reservation": 7765,
+      "reservation_agreement": 0.9726,
+      "reservation_agreement_random_pairing": 0.2434
     },
     "mukhiya_2011_2016": {
       "records_2011": 3973,
@@ -73,8 +73,8 @@
   "files": [
     {
       "path": "mukhiya_2016_2021.parquet",
-      "rows": 8003,
-      "sha256": "afd080ae1d02d05a30bf5b99e35e7994385b40a986df935af08ceb69266ceb31"
+      "rows": 8008,
+      "sha256": "e9747407fbeeb909bd05f120b98e82514e99c75cd0d9fb3aebc6aeaa02692a8f"
     },
     {
       "path": "mukhiya_2011_2016.parquet",
