@@ -3,7 +3,7 @@ name = "local-elections-bihar"
 version = "1.0.0"
 description = "Bihar panchayat seat reservations, candidates and election outcomes across general elections and by-elections"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 authors = [{ name = "Gaurav Sood" }]
 license = "MIT"
 license-files = ["LICENSE"]
@@ -48,11 +48,11 @@ ocr = [
     "opencv-python-headless>=4.10",
 ]
 test = ["pytest>=8"]
-transliterate = ["indicate>=0.10; python_version >= '3.13'"]
+transliterate = ["indicate>=0.10"]
 
 [tool.ruff]
 line-length = 88
-target-version = "py313"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "C4", "UP", "RUF"]
