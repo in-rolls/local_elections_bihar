@@ -49,7 +49,15 @@ optimal one-to-one assignment. Numbers, compass words and twin-village qualifier
 (Kalan, Khurd, Buzurg) are read from the printed name. `Dariyapur-1` never pairs
 with `दरियापुर-2`, `uttar` never pairs with `dakshin`, and Kalan never pairs with
 Khurd. A conflict needs both names to state something from the same family, so a
-missing qualifier does not veto a pair.
+missing qualifier does not veto a pair. It costs 0.01, so Sharan's `SISWA WEST` takes
+प0 सिसवा over plain सिसवा.
+
+A source writes one direction many ways. The 2016 form alone prints `Parsauni south`,
+`Siswa Pashchimi`, `sahuriya pachmi` and `BEHAT DKSHNI`; the Hindi sources print पूर्वी,
+पुर्वी and पू0. All links read the same list of spellings (`COMPASS` in
+[`linkage/mukhiya.py`](../../../src/local_elections_bihar/linkage/mukhiya.py)). Before
+January 2027 the 2016–2021 link missed the English words, and 19 of its links joined
+councils that state opposite directions.
 
 The 2016–2021 link runs two passes:
 
@@ -76,8 +84,8 @@ Common names recur across a district's blocks, so each link runs in three steps:
 - `link_pass = "district"` pairs what is left across the district, with no block to
   guard the pair.
 
-To 2016, both sides are in Latin letters and 7,797 of 7,809 links are made inside a
-block. To the 2006 seats, the Devanagari names are romanized first, and 440 links are
+To 2016, both sides are in Latin letters and 7,909 of 7,917 links are made inside a
+block. To the 2006 seats, the Devanagari names are romanized first, and 439 links are
 district-pass: East Champaran and Jamui, whose 2006 workbooks do not separate blocks,
 account for most of them.
 
@@ -85,7 +93,7 @@ account for most of them.
 
 The ward count shares nothing with the name. Among name-pass links, the two years
 agree on the ward count for 97.3% of GPs. Pairing GPs at random within the block
-gives 23.9%. For 2011, a winner's exact name appears among the linked 2016 GP's
+gives 24.0%. For 2011, a winner's exact name appears among the linked 2016 GP's
 candidates 1.5% of the time, against 0.12% for a random GP in the block. Many 2011
 incumbents could not stand again once 2016 reservations changed, so this check
 confirms the link carries signal. It does not measure precision.
@@ -95,14 +103,14 @@ Section 4 of the Bihar Panchayat Raj (Amendment) Act, 2009 rotates a mukhiya sea
 reservation only after two consecutive general elections, counted from 2006, so a
 2006 gram panchayat should carry its 2011 label. Through `mukhiya_2006_2016` and
 `mukhiya_2011_2016`, Sharan's 2006 women's flag equals the printed 2011 label for
-98.0% of 2,212 gram panchayats; pairing them at random gives 50.0%. The caste
-reservation agrees for 98.1% of 2,520, against 54.5%. The 2011 reports cover 23
+98.1% of 2,234 gram panchayats; pairing them at random gives 50.0%. The caste
+reservation agrees for 98.1% of 2,544, against 54.6%. The 2011 reports cover 23
 districts and print a women's label in only some.
 
-For the link to the 2006 seats, only Madhubani's result notices state a 2006 mukhiya reservation officially. Of 343
-linked Madhubani pairs, 96.5% carry the same caste and woman reservation in both
+For the link to the 2006 seats, only Madhubani's result notices state a 2006 mukhiya reservation officially. Of 341
+linked Madhubani pairs, 97.1% carry the same caste and woman reservation in both
 sources, counting the notices' पिछड़ा वर्ग as Sharan's EBC. Pairing the same gram
-panchayats at random gives 25.8%. A disagreement can be a wrong link or the two
+panchayats at random gives 25.9%. A disagreement can be a wrong link or the two
 sources differing, and the check cannot tell which. It also covers one district.
 
 `MANIFEST.json` records input and output hashes, thresholds, package versions and
@@ -110,15 +118,15 @@ these checks. `make verify-linkage` re-checks hashes and one-to-one keys.
 
 ## What is not linked
 
-- **2016–2021:** 455 of 8,400 2016 seats and 122 of 8,067 2021 seats remain
+- **2016–2021:** 453 of 8,400 2016 seats and 120 of 8,067 2021 seats remain
   unlinked. Two 2016 seats whose form code names two GPs (Siwan, Ziradei 10) are
   excluded.
 - **2011–2016:** records with repeated seat labels are excluded. All 3,729
-  remaining records have a reviewed block, and 3,342 are linked.
+  remaining records have a reviewed block, and 3,340 are linked.
 
-- **2006–2016:** 7,809 of Sharan's 8,262 gram panchayats are linked to the 8,400
+- **2006–2016:** 7,917 of Sharan's 8,262 gram panchayats are linked to the 8,400
   2016 seats.
-- **2006, Sharan:** 6,954 of Sharan's 8,262 gram panchayats are linked to the 7,895
+- **2006, Sharan:** 6,981 of Sharan's 8,262 gram panchayats are linked to the 7,895
   that the 2006 mukhiya seats print. The 2006 workbooks are short in some districts
   (Begusarai prints 107 seats against Sharan's 217), which caps the link there.
 

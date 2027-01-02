@@ -89,12 +89,8 @@ FOLDS = [
     (r"y", "i"),
     (r"(.)\1", r"\1"),
 ]
-DIRECTIONS = {
-    "east": r"purv|poorv|पूर्व|पूरब|purab",
-    "west": r"pash?chim|pachim|पश्चिम|पच्छिम",
-    "north": r"uttar|utter|उत्\s*तर|उतर",
-    "south": r"daksh[ai]n|dakchhin|dakhin|दक्षिण|दक्षिनी|दछिन",
-    # Twin villages are distinguished by these; "Kalan" is not "Khurd".
+# Twin villages are distinguished by these; "Kalan" is not "Khurd".
+TWINS = {
     "kalan": r"\bkal[ae]?n\b|\bkalaan\b|कलां|कला\b",
     "khurd": r"\bkhurd\b|\bkhurad\b|खुर्द",
     "buzurg": r"\bbuzurg\b|\bbujurg\b|बुजुर्ग|बुज़ुर्ग",
@@ -186,31 +182,35 @@ DISTRICT_CODES_SHARAN = {
 # abbreviation (उ0). Each side's word is read into the key and taken out of the
 # name, so the rest of the name is compared like with like.
 COMPASS_ENGLISH = {
-    "east": r"\beast[i]?\b|\bpoorav\b|[\[(]\s*e\s*[\])]",
-    "west": r"\bwest[i]?\b|[\[(]\s*w\s*[\])]",
-    "north": r"\bnorth[i]?\b|[\[(]\s*n\s*[\])]",
-    "south": r"\bsouth[i]?\b|[\[(]\s*s\s*[\])]",
+    "east": r"\beast[i]?\b|\bpoorav\b|[\[(]\s*e\s*[\])]|^e\.\s",
+    "west": r"\bwest[i]?\b|[\[(]\s*w\s*[\])]|^w\.\s",
+    "north": r"\bnorth[i]?\b|[\[(]\s*n\s*[\])]|^n\.\s",
+    "south": r"\bsouth[i]?\b|[\[(]\s*s\s*[\])]|^s\.\s",
     "middle": r"\bmiddle\b",
 }
+# Includes the misspellings the sources print: पुर्वी, पशिचमी, दक्षणी. Short ones
+# must stand alone, since पुरवा (hamlet) ends many names.
 COMPASS_HINDI = {
-    "east": r"पूर्वी?|पूरबी?|पू0",
-    "west": r"पश्चिमी?|पच्छिमी?|प0",
-    "north": r"उत्\s*तर[ीा]?|उतर[ी]?|उ0",
-    "south": r"दक्षिण[ी]?|दक्षिनी|दछिन|द0",
+    "east": r"प[ुू]र्[वब]ी?|पूर[वब]ी?|(?<!\S)(?:पुर[वब]ी?|पूवी|पु0)(?!\S)|पू0",
+    "west": r"पश[ि्]*\s*[चव][ि्]*मी?|पच्छिमी?|प0",
+    "north": r"उत्\s*तर[ीा]?|उतर(?![ैेथ])ी?|उ0",
+    "south": r"दक्ष[िीं]*[णन]ी?|द[खछ]िन|द0",
     "middle": r"मध्य",
 }
 COMPASS_WORD = re.compile("|".join(COMPASS_HINDI.values()))
-# Used only when the romanization does not keep the print's word boundaries.
-COMPASS_LATIN = re.compile(
-    r"\b(p[uo]+rv[ia]?|purabi?|pash?chh?im[ia]?|pachh?imi?|utt?[ae]r[ia]?"
-    r"|daksh[ai]n[ia]?|dakchhin|dakhin|madhya)\b"
-)
+# The spellings the 2016 form and the romanizations use: PASHICHMI, UTRI, DCHNI.
 COMPASS_ROMANIZED = {
-    "east": r"\bp[uo]+rv[ia]?\b|\bpurabi?\b",
-    "west": r"\bpash?chh?im[ia]?\b|\bpachh?imi?\b",
-    "north": r"\butt?[ae]r[ia]?\b",
-    "south": r"\bdaksh[ai]n[ia]?\b|\bdakchhin\b|\bdakhin\b",
-    "middle": r"\bmadhya\b",
+    "east": r"\bp[uo]+r(?:v[iay]?|wi?|a?[bv](?:i|ee)?)\b",
+    "west": r"\bpa[sc][achi]{0,6}m(?:i|a?ee)?\b|\bp0\b",
+    "north": r"\but+[ae]?r(?:i|a|ee)?\b",
+    "south": r"\bda?(?:ka)?s?[kc][chs]*[ai]?n(?:i|a|ee)?\b|\bdashin\b",
+    "middle": r"\bmadh(?:ya|ay|y)\b",
+}
+# Every way a source writes each direction. A source mixes them: the 2016 form
+# prints "Parsauni south" beside "Parsauni Dakshini".
+COMPASS = {
+    d: "|".join((COMPASS_ENGLISH[d], COMPASS_HINDI[d], COMPASS_ROMANIZED[d]))
+    for d in COMPASS_ENGLISH
 }
 ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4}
 DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
@@ -223,6 +223,11 @@ QUALIFIER_FAMILIES = (
     frozenset({"east", "west", "north", "south", "middle"}),
     frozenset({"kalan", "khurd", "buzurg", "khas"}),
 )
+
+
+# Siswa West fits "West Siswa" and plain "Siswa" equally once the direction is
+# set aside; the name that states it should win.
+SILENT_QUALIFIER = 0.01
 
 
 def qualifiers_conflict(a, b):
@@ -240,28 +245,42 @@ def fold(name):
 def name_key(native, latin):
     """Folded romanized name, with numbers and directions read from the printed
     name: the transliterator does not reliably keep digits."""
-    printed = CODE_PREFIX.sub("", native or "").translate(DIGITS).lower()
+    printed = CODE_PREFIX.sub("", printed_form(native)).lower()
     numbers = frozenset(int(n) for n in re.findall(r"\d+", printed))
-    directions = frozenset(d for d, p in DIRECTIONS.items() if re.search(p, printed))
-    return fold(latin), numbers, directions
+    return fold(latin), numbers, compass(printed) | twins(printed)
+
+
+def compass(text):
+    return frozenset(d for d, p in COMPASS.items() if re.search(p, text))
 
 
 def twins(text):
-    return frozenset(
-        d for d in ("kalan", "khurd", "buzurg") if re.search(DIRECTIONS[d], text)
-    )
+    return frozenset(d for d, p in TWINS.items() if re.search(p, text))
+
+
+def without_compass(text):
+    """The name less its direction, unless the direction is the name: Uttra,
+    Dakhin Gaon (gaon is "village")."""
+    rest = text
+    for pattern in COMPASS.values():
+        rest = re.sub(pattern, " ", rest)
+    return text if fold(rest) in ("", "gaon") else rest
+
+
+def printed_form(native):
+    """Devanagari without the invisible joiners some sources type inside words."""
+    return re.sub("[\u200c\u200d]", "", native or "").translate(DIGITS)
 
 
 def english_key(name):
     """`name_key` for a name printed in English, as in Sharan's file."""
     text = name.lower()
-    compass = frozenset(d for d, p in COMPASS_ENGLISH.items() if re.search(p, text))
-    for pattern in COMPASS_ENGLISH.values():
-        text = re.sub(pattern, " ", text)
+    directions = compass(text)
+    text = without_compass(text)
     numbers = {int(n) for n in re.findall(r"\d+", text)}
     numbers |= {ROMAN[n] for n in re.findall(r"[-\s](i{1,3}|iv)\s*$", text)}
     text = re.sub(r"[-\s](i{1,3}|iv)\s*$", " ", text)
-    return fold(text), frozenset(numbers), compass | twins(text)
+    return fold(text), frozenset(numbers), directions | twins(text)
 
 
 def romanized_key(name):
@@ -269,15 +288,10 @@ def romanized_key(name):
     form ("SINGHIYA BUJURG DAKSHANI"), with the compass word taken out of the
     name so it meets `english_key`. A form may also use the English word."""
     text = CODE_PREFIX.sub("", name).lower()
-    compass = frozenset(
-        d
-        for d in COMPASS_ENGLISH
-        if re.search(COMPASS_ENGLISH[d], text) or re.search(COMPASS_ROMANIZED[d], text)
-    )
-    for pattern in (*COMPASS_ENGLISH.values(), *COMPASS_ROMANIZED.values()):
-        text = re.sub(pattern, " ", text)
+    directions = compass(text)
+    text = without_compass(text)
     numbers = frozenset(int(n) for n in re.findall(r"\d+", text))
-    return fold(text), numbers, compass | twins(text)
+    return fold(text), numbers, directions | twins(text)
 
 
 def hindi_key(native, latin):
@@ -285,8 +299,7 @@ def hindi_key(native, latin):
     print and taken out of the romanization to match `english_key`. The model
     romanizes an abbreviation unpredictably (प0 as "0v"), so the word is
     dropped by its position in the name wherever the words line up."""
-    printed = native.translate(DIGITS)
-    compass = frozenset(d for d, p in COMPASS_HINDI.items() if re.search(p, printed))
+    printed = printed_form(native)
     numbers = frozenset(
         int(n) for n in re.findall(r"\d+", COMPASS_WORD.sub(" ", printed)) if int(n)
     )
@@ -299,7 +312,11 @@ def hindi_key(native, latin):
         )
     else:
         stem = latin.lower()
-    return fold(COMPASS_LATIN.sub(" ", stem)), numbers, compass | twins(printed)
+    return (
+        fold(without_compass(stem)),
+        numbers,
+        compass(printed) | twins(printed),
+    )
 
 
 def similarity(a, b):
@@ -324,7 +341,9 @@ class PlaceName:
             conflict = (a_num and b_num and a_num != b_num) or qualifiers_conflict(
                 a_dir, b_dir
             )
-            scores.append(0.0 if conflict else similarity(a, b))
+            silent = bool(a_dir) != bool(b_dir)
+            score = similarity(a, b) - SILENT_QUALIFIER * silent
+            scores.append(0.0 if conflict else max(score, 0.0))
         return pd.Series(scores, index=left.index)
 
 

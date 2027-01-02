@@ -96,6 +96,81 @@ def test_opposite_compass_words_never_pair():
     assert len(link(left, right, ["block_code"], [PlaceName()], 0.5)) == 1
 
 
+def test_every_spelling_of_a_direction_is_read():
+    # each is printed by one of the sources
+    spellings = {
+        "east": ["East", "Purwi", "Purbee", "Purw", "पुर्वी", "पुरब", "E. Saren"],
+        "west": [
+            "West",
+            "Pashichmi",
+            "Pachmi",
+            "PACHAMAEE",
+            "पशिचमी",
+            "पश्चमी",
+            "पश्विम",
+            "प0",
+            "p0",
+        ],
+        "north": ["North", "utari", "Utri", "Uttri", "उत\u094d\u200dतर", "उतरी", "उ0"],
+        "south": [
+            "South",
+            "DKSHNI",
+            "Dchni",
+            "dachhin",
+            "DASKHINI",
+            "DASHIN",
+            "दक्षणी",
+            "द0",
+        ],
+        "middle": ["Middle", "Madhay", "Madhy", "मध्य"],
+    }
+    for direction, words in spellings.items():
+        for word in words:
+            assert name_key(word, word)[2] == {direction}, word
+
+
+def test_names_that_only_resemble_a_direction_are_left_alone():
+    for name in [
+        "Pachrukhi",
+        "Purwa",
+        "Puraina",
+        "Utesara",
+        "Madhopur",
+        "रामपुरवा",
+        "उतरैन",
+    ]:
+        assert name_key(name, name)[2] == set(), name
+    assert english_key("UTTRA")[0] == fold("uttra")
+    assert english_key("DAKHIN GAON")[0] == fold("dakhingaon")
+
+
+def test_english_and_hindi_twins_link_by_direction():
+    # 2016 form against the 2021 roster, block 05-013
+    left = frame(
+        [
+            ("n", "Tisi Narsam North", "Tisi Narsam North", 14),
+            ("s", "Tisi Narsam South", "Tisi Narsam South", 13),
+        ]
+    )
+    right = frame(
+        [
+            ("उ", "तीसी नरसाम उत्तरी", "tisi narsam uttari", 14),
+            ("द", "तीसी नरसाम दक्षिणी", "tisi narsam dakshini", 13),
+        ]
+    )
+    pairs = link(left, right, ["block_code"], [PlaceName()], 0.6)
+    assert dict(zip(pairs["left"], pairs["right"], strict=True)) == {"n": "उ", "s": "द"}
+
+
+def test_a_stated_direction_outranks_a_missing_one():
+    left = frame([("w", "", "", 1)])
+    right = frame([("plain", "", "", 1), ("west", "", "", 1)])
+    left["name_key"] = [english_key("SISWA WEST")]
+    right["name_key"] = [hindi_key("सिसवा", "siswa"), hindi_key("प0 सिसवा", "0v siswa")]
+    pairs = link(left, right, ["block_code"], [PlaceName()], 0.8)
+    assert pairs["right"].to_list() == ["west"]
+
+
 def test_romanized_compass_words_meet_english_ones():
     # the 2016 form prints the Hindi word in Latin letters
     assert romanized_key("05 - Siswa Pashchimi") == english_key("SISWA WEST")
